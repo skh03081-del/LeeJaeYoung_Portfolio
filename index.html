@@ -1,786 +1,1220 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEE JAE YOUNG | FREESTYLE FOOTBALL 2 GAME DESIGNER</title>
-    
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://skh03081-del.github.io/LeeJaeYoung_Portfolio/">
-    <meta property="og:title" content="이재영 | 프리스타일 풋볼 2 게임 기획자 포트폴리오">
-    <meta property="og:description" content="축구 게임에 대한 깊은 이해와 스토리, BM을 결합하는 콘텐츠 기획자, 이재영입니다.">
-    <meta property="og:image" content="https://skh03081-del.github.io/LeeJaeYoung_Portfolio/S.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이재영 | Game Designer Portfolio (5v5 Starting VI · Content & BM)</title>
 
-    <!-- 프리스타일 풋볼 2 전용 스포티/택티컬 폰트 -->
-    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600;700&family=Oswald:wght@600;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            /* 눈이 편안한 에메랄드 잔디 그린 & 차분한 앰버 톤 */
-            --fsf-green: #10B981;
-            --fsf-green-glow: rgba(16, 185, 129, 0.15);
-            --fsf-orange: #F59E0B;
-            --fsf-gold: #EAB308;
-            --fsf-dark-pitch: #0B131B;
-            --fsf-card: #14202C;
-            --fsf-card-hover: #1C2B3B;
-            --fsf-border: rgba(16, 185, 129, 0.25);
-            --fsf-border-bright: #10B981;
-            
-            --text-main: #F1F5F9;
-            --text-sub: #94A3B8;
-        }
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307101E' stroke='%23D4AF37' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2338BDF8' stroke-width='2.5'/%3E%3Cpolygon points='32,19 41,26 37,37 27,37 23,26' fill='%23FBBF24'/%3E%3C/svg%3E">
 
-        * { box-sizing: border-box; }
-        body, button, input { font-family: 'Teko', 'Noto Sans KR', sans-serif; }
-        
-        /* 야간 축구장 스태디움 배경 연출 */
-        body { 
-            background-color: var(--fsf-dark-pitch); color: var(--text-main); 
-            margin: 0; padding: 0; line-height: 1.5; overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.1) 0%, transparent 60%),
-                radial-gradient(circle at 50% 100%, rgba(245, 158, 11, 0.04) 0%, transparent 50%),
-                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 100% 40px;
-        }
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://skh03081-del.github.io/">
+  <meta property="og:title" content="이재영 | 게임 기획자 포트폴리오 (컨텐츠 · 시나리오 · BM)">
+  <meta property="og:description" content="15년 축구 게임 챔피언스 통찰과 EA·컴투스 라이브 실무, 사운드 엔진 구현·VBA 테이블 관리로 캐릭터의 Look&Feel과 BM 상품성을 설계하는 기획자 이재영입니다.">
+  <meta property="og:image" content="https://skh03081-del.github.io/S.png">
 
-        /* --- 1. STADIUM MATCH HUD TOP BAR (상하 수직 정렬 정밀 교정) --- */
-        .fsf-top-bar {
-            width: 100%; height: 50px; background: rgba(11, 19, 27, 0.95);
-            border-bottom: 2px solid var(--fsf-green); display: flex;
-            align-items: center; justify-content: space-between; padding: 0 30px;
-            font-family: 'Teko', sans-serif; position: sticky; top: 0; z-index: 9999;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-        }
-        .top-nav { display: flex; align-items: center; gap: 25px; font-weight: 700; font-size: 1.25rem; letter-spacing: 1px; height: 100%; }
-        .top-nav span { 
-            color: var(--text-sub); cursor: pointer; transition: 0.2s; 
-            display: inline-flex; align-items: center; gap: 8px; line-height: 1;
-            padding-top: 3px; /* Teko 폰트 특성상 위로 치우치는 현상 수정 */
-        }
-        .top-nav span i { display: inline-block; font-size: 1.1rem; transform: translateY(-1px); }
-        .top-nav span.active, .top-nav span:hover { color: var(--fsf-green); }
-        
-        /* 우측 상단 뱃지 상하 정중앙 정렬 교정 */
-        .top-user-stats { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.15rem; height: 100%; }
-        .stat-badge { 
-            display: inline-flex; align-items: center; justify-content: center;
-            height: 32px; background: rgba(16, 185, 129, 0.08); border: 1px solid var(--fsf-border); 
-            padding: 4px 14px 0 14px; /* 위쪽에 4px 패딩을 주어 텍스트 수직 중앙 정렬 */
-            border-radius: 2px; color: #fff; line-height: 1;
-            font-family: 'Teko', sans-serif; letter-spacing: 0.8px; box-sizing: border-box;
-        }
-        .stat-badge .val { color: var(--fsf-orange); margin-left: 6px; font-weight: 700; }
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-        /* --- 2. MATCH TICKER STRIP --- */
-        .ticker-strip {
-            width: 100%; background: rgba(5, 10, 15, 0.85); border-bottom: 1px solid rgba(16, 185, 129, 0.15);
-            padding: 5px 0; text-align: center; font-family: 'Teko', sans-serif;
-            font-size: 1.1rem; font-weight: 700; letter-spacing: 5px; color: var(--text-sub);
-            user-select: none;
-        }
-        .ticker-strip .highlight { color: var(--fsf-green); }
+  <style>
+    :root {
+      --bg-dark: #060B14;
+      --bg-panel: #0B1322;
+      --card-bg: #0F1A2C;
+      --card-hover: #16253E;
+      --accent-gold: #FBBF24;
+      --accent-gold-bright: #FDE047;
+      --accent-gold-metal: #D4AF37;
+      --accent-gold-soft: rgba(251, 191, 36, 0.16);
+      --accent-sky: #38BDF8;
+      --accent-sky-hover: #7DD3FC;
+      --accent-sky-soft: rgba(56, 189, 248, 0.15);
+      --accent-green: #10B981;
+      --accent-green-bright: #34D399;
+      --accent-green-soft: rgba(16, 185, 129, 0.16);
+      --accent-red: #FB7185;
+      --text-main: #FFFFFF;
+      --text-sub: #E2E8F0;
+      --text-muted: #94A3B8;
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --border-gold: rgba(212, 175, 55, 0.45);
+      --border-sky: rgba(56, 189, 248, 0.42);
+    }
 
-        /* --- 3. HERO SECTION --- */
-        .hero { 
-            position: relative; width: 100%; height: 290px; display: flex; align-items: center; justify-content: center; overflow: hidden; 
-            border-bottom: 3px solid var(--fsf-green);
-            background: radial-gradient(circle at center, #132230 0%, var(--fsf-dark-pitch) 85%);
-        }
-        .hero-bg-marquee { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
-        .hero-bg-marquee.visible { opacity: 0.3; }
-        .marquee-track { display: flex; width: max-content; animation: scroll-left 55s linear infinite; }
-        .marquee-item { width: 450px; height: 290px; flex-shrink: 0; }
-        .marquee-item img { width: 100%; height: 100%; object-fit: cover; filter: blur(1px) brightness(0.7); }
-        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        
-        .hero-content { position: relative; z-index: 2; text-align: center; max-width: 950px; padding: 10px 0; }
-        
-        .winner-banner {
-            background: var(--fsf-green); color: #000; font-family: 'Oswald', sans-serif;
-            font-size: 1.35rem; font-weight: 900; padding: 5px 26px; letter-spacing: 3px;
-            display: inline-flex; align-items: center; justify-content: center;
-            margin-bottom: 14px; transform: skewX(-12deg) scale(1.8);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-            border: 1px solid #FFFFFF; text-transform: uppercase;
-            opacity: 0; filter: blur(8px);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease, filter 0.4s ease;
-            line-height: 1.2;
-        }
-        .winner-banner.visible { opacity: 1; filter: blur(0); transform: skewX(-12deg) scale(1); }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body, button, input {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+      letter-spacing: -0.015em;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tactical-font { font-family: 'Chakra Petch', 'Pretendard', sans-serif; }
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.58;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
 
-        .hero-content h1 { 
-            font-family: 'Oswald', sans-serif; font-size: 3.2rem; color: #fff; margin: 0; 
-            letter-spacing: 2px; font-weight: 700; text-transform: uppercase;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-        }
-        .cursor-blink { display: inline-block; width: 12px; animation: blink 0.8s step-end infinite; color: var(--fsf-green); }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-        
-        .main-slogan-text { 
-            margin-top: 16px; padding: 10px 24px; background: rgba(20, 32, 44, 0.95); 
-            border: 1px solid var(--fsf-green); display: inline-flex; align-items: center; justify-content: center;
-            font-size: 1.05rem; color: #fff; font-family: 'Noto Sans KR', sans-serif;
-            font-weight: 700; opacity: 0; transition: 0.8s; letter-spacing: 0.5px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); line-height: 1.4;
-        }
+    /* 0. KICKOFF INTRO SPLASH */
+    body.intro-active { overflow: hidden; }
+    .intro-splash {
+      position: fixed; inset: 0; z-index: 95000;
+      background: radial-gradient(circle at 50% 45%, rgba(22, 59, 122, 0.32) 0%, rgba(6, 11, 20, 0.98) 65%), var(--bg-dark);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; padding: 24px; cursor: pointer;
+      opacity: 1; visibility: visible;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .intro-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro-kicker-badge {
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em;
+      color: var(--accent-gold); background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold); padding: 5px 15px; border-radius: 999px;
+      text-align: center;
+    }
+    .intro-typing-title {
+      margin: 0; font-size: clamp(2.1rem, 4.8vw, 3.8rem); font-weight: 800; color: #FFFFFF;
+      letter-spacing: 3px; line-height: 1.18; text-align: center; user-select: none;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+    }
+    .intro-sub-role {
+      font-size: 0.88rem; font-weight: 700; color: var(--accent-sky);
+      letter-spacing: 0.04em; text-align: center;
+    }
+    .intro-gold-line { width: 180px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-gold), transparent); }
+    .intro-skip-hint { margin-top: 6px; font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+    .top-hud-bar { opacity: 1; transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hero-intro, .squad-section, .capabilities-section, .site-footer {
+      opacity: 1; transform: none;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.intro-active .top-hud-bar { opacity: 0; pointer-events: none; }
+    body.intro-active .hero-intro, body.intro-active .squad-section,
+    body.intro-active .capabilities-section, body.intro-active .site-footer {
+      opacity: 0; transform: translateY(16px); pointer-events: none;
+    }
 
-        .reveal-section { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
-        .reveal-section.active { opacity: 1; transform: translateY(0); }
+    /* 1. TOP HUD BAR */
+    .top-hud-bar {
+      position: sticky; top: 0; z-index: 8000; width: 100%; height: 54px;
+      background: rgba(6, 11, 20, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+    .hud-nav { display: flex; align-items: center; gap: 22px; }
+    .hud-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1rem; color: #FFFFFF; text-decoration: none; }
+    .hud-brand i { color: var(--accent-gold); }
+    .hud-links { display: flex; align-items: center; gap: 18px; }
+    .hud-links a { color: var(--text-sub); text-decoration: none; font-size: 0.86rem; font-weight: 700; transition: color 0.2s; }
+    .hud-links a:hover { color: var(--accent-gold); }
+    .hud-badges { display: flex; align-items: center; gap: 8px; }
+    .hud-portfolio-btn {
+      background: linear-gradient(135deg, var(--accent-gold) 0%, #EAB308 100%);
+      border: 1px solid var(--accent-gold-bright); color: #090D16;
+      font-size: 0.78rem; font-weight: 800; padding: 5px 12px; border-radius: 5px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.18s; box-shadow: 0 2px 12px rgba(251, 191, 36, 0.28);
+    }
+    .hud-portfolio-btn:hover { background: var(--accent-gold-bright); }
+    .hud-stat-pill {
+      background: rgba(15, 26, 44, 0.92); border: 1px solid var(--border-subtle);
+      padding: 4px 10px; border-radius: 4px; font-size: 0.74rem; font-weight: 700; color: var(--text-muted);
+    }
+    .hud-stat-pill strong { color: var(--accent-sky); margin-left: 5px; }
+    .hud-stat-pill.gold strong { color: var(--accent-gold); }
+    .hud-contact-btn {
+      background: var(--accent-sky-soft); border: 1px solid var(--border-sky); color: var(--accent-sky);
+      font-size: 0.76rem; font-weight: 800; padding: 5px 11px; border-radius: 5px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
+    }
+    .hud-contact-btn:hover { background: var(--accent-sky); color: #061220; }
 
-        /* --- 4. SECTION HEADER & FILTERS --- */
-        .section-header { 
-            max-width: 1250px; margin: 40px auto 16px; padding: 0 20px; display: flex; 
-            align-items: center; justify-content: space-between; border-bottom: 1px solid var(--fsf-border);
-            padding-bottom: 10px;
-        }
-        .section-title-box { display: flex; align-items: center; gap: 14px; }
-        .section-title-box h2 { font-family: 'Oswald', sans-serif; font-size: 1.6rem; color: #fff; margin: 0; letter-spacing: 1.5px; }
-        
-        .pubg-tag-icon { 
-            background: var(--fsf-green); color: #000; font-family: 'Oswald', sans-serif;
-            font-weight: 900; padding: 4px 14px; font-size: 1.1rem; border-radius: 2px; 
-            letter-spacing: 1.5px;
-        }
+    /* 2. HERO SECTION */
+    .hero-intro {
+      position: relative; width: 100%; overflow: hidden; padding: 34px 24px 32px;
+      border-bottom: 2px solid var(--accent-gold-metal);
+      background:
+        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.13) 0%, transparent 46%),
+        radial-gradient(circle at 82% 28%, rgba(212, 175, 55, 0.11) 0%, transparent 46%),
+        linear-gradient(180deg, #0C1729 0%, #060B14 100%);
+    }
+    .hero-marquee { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.13; overflow: hidden; }
+    .marquee-track { display: flex; width: max-content; height: 100%; animation: heroScroll 65s linear infinite; }
+    .marquee-item { width: 400px; height: 340px; flex-shrink: 0; }
+    .marquee-item img { width: 100%; height: 100%; object-fit: cover; filter: blur(1.5px) brightness(0.52); }
+    @keyframes heroScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        .project-filter-bar { max-width: 1250px; margin: 0 auto 25px; padding: 0 20px; display: flex; gap: 8px; flex-wrap: wrap; }
-        .filter-btn {
-            background: var(--fsf-card); border: 1px solid var(--fsf-border);
-            color: var(--text-sub); padding: 6px 18px; font-size: 1.05rem; font-weight: 700;
-            cursor: pointer; transition: 0.2s; letter-spacing: 1px;
-        }
-        .filter-btn:hover { border-color: var(--fsf-green); color: #fff; }
-        .filter-btn.active { background: var(--fsf-green); color: #000; font-weight: 900; border-color: var(--fsf-green); }
+    .hero-container {
+      position: relative; z-index: 3; max-width: 1320px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 705px) minmax(0, 555px);
+      justify-content: center; gap: 20px; align-items: center;
+    }
+    .profile-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: linear-gradient(90deg, var(--accent-gold) 0%, #EAB308 100%);
+      color: #090E17; font-size: 0.74rem; font-weight: 800; padding: 4px 13px;
+      border-radius: 3px; letter-spacing: 0.05em; margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.24);
+    }
+    .hero-name-en {
+      margin: 0; font-size: 2.38rem; font-weight: 800; color: #FFFFFF;
+      letter-spacing: 2px; line-height: 1.15; text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+    }
+    .cursor-blink { color: var(--accent-gold); animation: blinkCursor 0.85s step-end infinite; }
+    @keyframes blinkCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    .hero-slogan-box {
+      margin-top: 10px; display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(13, 23, 39, 0.95); border: 1px solid var(--border-sky);
+      border-left: 4px solid var(--accent-sky); padding: 8px 16px; border-radius: 4px;
+      font-size: 0.96rem; font-weight: 700; color: #FFFFFF;
+    }
+    .hero-slogan-box span { color: var(--accent-sky); }
+    .fc-career-strip { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 7px; }
+    .fc-career-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18) 0%, rgba(15, 26, 44, 0.95) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.55); color: #FEF3C7;
+      font-size: 0.81rem; font-weight: 700; padding: 5px 12px; border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .fc-career-pill i { color: var(--accent-gold); font-size: 0.84rem; }
+    .fc-career-pill strong { color: #FDE047; font-weight: 800; }
+    .hero-bio-text {
+      margin: 14px 0 0 0; font-size: 0.955rem; color: var(--text-sub);
+      line-height: 1.72; width: 100%; display: flex; flex-direction: column; gap: 8px;
+    }
+    .hero-bio-text .bio-para { margin: 0; }
+    .hero-bio-text strong { color: #FFFFFF; font-weight: 800; }
+    .hero-bio-text .gold-hl { color: #FDE047; font-weight: 800; }
+    .hero-action-row { margin-top: 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-open-portfolio-pdf {
+      background: linear-gradient(135deg, #163B7A 0%, #1E40AF 100%);
+      color: #FFFFFF; border: 2px solid var(--accent-gold); border-radius: 8px;
+      padding: 10px 20px; font-size: 0.92rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 6px 20px rgba(22, 59, 122, 0.5); transition: all 0.2s ease;
+    }
+    .btn-open-portfolio-pdf i { color: var(--accent-gold); }
+    .btn-open-portfolio-pdf:hover {
+      background: linear-gradient(135deg, #1E4B9B 0%, #2563EB 100%);
+      border-color: var(--accent-gold-bright); box-shadow: 0 8px 24px rgba(251, 191, 36, 0.28);
+    }
+    .btn-scroll-squad {
+      background: rgba(255, 255, 255, 0.06); color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px;
+      padding: 10px 17px; font-size: 0.88rem; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px; transition: all 0.18s;
+    }
+    .btn-scroll-squad:hover { border-color: var(--accent-sky); background: var(--accent-sky-soft); }
 
-        /* --- 5. PROJECT CARDS --- */
-        .project-container { 
-            max-width: 1250px; margin: 0 auto 70px; padding: 0 20px; 
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; 
-        }
+    .career-profile-card {
+      background: rgba(13, 22, 37, 0.95); border: 1px solid rgba(255, 255, 255, 0.15);
+      border-top: 3px solid var(--accent-gold); border-radius: 11px; padding: 16px 20px;
+      backdrop-filter: blur(10px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+    .cp-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; margin-bottom: 11px; border-bottom: 1px solid var(--border-subtle);
+    }
+    .cp-header-title { font-size: 0.86rem; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; gap: 7px; }
+    .cp-header-title i { color: var(--accent-gold); }
+    .cp-exp-badge { font-size: 0.72rem; font-weight: 800; color: #090D14; background: var(--accent-gold); padding: 2px 9px; border-radius: 4px; }
+    .cp-timeline { display: flex; flex-direction: column; gap: 7px; margin-bottom: 11px; }
+    .cp-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 7px; padding: 7px 11px;
+    }
+    .cp-item.current-career {
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.15) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border-color: rgba(251, 191, 36, 0.52);
+    }
+    .cp-item.highlight-career {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.13) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+    .cp-item.solo-career {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border-color: rgba(52, 211, 153, 0.36);
+    }
+    .cp-tag {
+      font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 4px;
+      flex-shrink: 0; margin-top: 2px; min-width: 54px; text-align: center;
+    }
+    .cp-tag.now { background: var(--accent-gold); color: #090D14; }
+    .cp-tag.work { background: var(--accent-sky); color: #051322; }
+    .cp-tag.solo { background: rgba(16, 185, 129, 0.2); color: var(--accent-green-bright); border: 1px solid rgba(52, 211, 153, 0.48); }
+    .cp-tag.edu { background: rgba(56, 189, 248, 0.16); color: var(--accent-sky); border: 1px solid rgba(56, 189, 248, 0.38); }
+    .cp-tag.univ { background: rgba(255, 255, 255, 0.1); color: var(--text-sub); }
+    .cp-body { flex: 1; min-width: 0; }
+    .cp-top-line { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .cp-body strong { font-size: 0.88rem; color: #FFFFFF; font-weight: 800; }
+    .cp-period { font-family: 'Chakra Petch', sans-serif; font-size: 0.75rem; font-weight: 700; color: var(--accent-gold); }
+    .cp-period.live-dot { color: var(--accent-green-bright); display: inline-flex; align-items: center; gap: 5px; }
+    .cp-period.live-dot::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent-green-bright); box-shadow: 0 0 8px var(--accent-green-bright); display: inline-block;
+    }
+    .cp-desc { font-size: 0.78rem; color: var(--text-muted); display: block; margin-top: 2px; line-height: 1.4; }
+    .cp-contact-row {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 8px;
+      padding-top: 10px; border-top: 1px solid var(--border-subtle);
+    }
+    .contact-copy-btn {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-sub); border-radius: 6px; padding: 7px 10px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px; transition: all 0.18s;
+    }
+    .contact-copy-btn:hover { border-color: var(--accent-gold); background: var(--accent-gold-soft); color: #FFFFFF; }
+    .contact-copy-btn span { display: inline-flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .contact-copy-btn i.lead-ic { color: var(--accent-sky); }
+    .contact-copy-btn i.copy-ic { color: var(--text-muted); font-size: 0.72rem; }
 
-        .project-card { 
-            background: var(--fsf-card); 
-            border: 1px solid var(--fsf-border); 
-            border-left: 4px solid var(--fsf-green);
-            border-radius: 2px; cursor: pointer; 
-            transition: all 0.25s ease; 
-            overflow: hidden; position: relative; 
-            display: flex; flex-direction: row; height: 215px; 
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-        }
+    /* 3. 5v5 (2-1-2 + AI GK) TACTICAL PITCH & FILTERS */
+    .squad-section { max-width: 1400px; margin: 26px auto 54px; padding: 0 20px; scroll-margin-top: 58px; }
+    .squad-header-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .squad-title-wrap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .squad-title-wrap h2 { margin: 0; font-size: 1.36rem; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; gap: 9px; }
+    .squad-badge { font-size: 0.75rem; font-weight: 800; background: var(--accent-gold); color: #090D14; padding: 3px 10px; border-radius: 4px; }
+    .squad-subhint { margin: 0; font-size: 0.84rem; color: var(--text-muted); }
+    .view-controls { display: flex; align-items: center; gap: 8px; }
+    .view-toggle-btn {
+      background: var(--card-bg); border: 1px solid var(--border-subtle); color: var(--text-sub);
+      padding: 7px 14px; border-radius: 7px; font-size: 0.83rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
+    }
+    .view-toggle-btn:hover { border-color: var(--accent-gold); color: #FFFFFF; }
+    .view-toggle-btn.active { background: var(--accent-gold); color: #090D14; border-color: var(--accent-gold); font-weight: 800; }
 
-        .project-card::before { content: "⚽"; position: absolute; top: 4px; left: 6px; color: var(--fsf-green); font-size: 0.75rem; opacity: 0.8; z-index: 5; }
+    .spotlight-filter-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: rgba(15, 26, 44, 0.88); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 8px 14px; margin-bottom: 14px;
+    }
+    .sf-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sf-label { font-size: 0.75rem; font-weight: 800; color: var(--accent-gold); margin-right: 4px; display: inline-flex; align-items: center; gap: 6px; }
+    .sf-divider { width: 1px; height: 16px; background: rgba(255, 255, 255, 0.16); margin: 0 3px; }
+    .sf-btn {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-sub); font-size: 0.79rem; font-weight: 700; padding: 5px 11px;
+      border-radius: 999px; cursor: pointer; transition: all 0.18s;
+    }
+    .sf-btn:hover { border-color: var(--accent-sky); color: #FFFFFF; }
+    .sf-btn.active {
+      background: var(--accent-sky); color: #051322; border-color: var(--accent-sky);
+      font-weight: 800; box-shadow: 0 0 14px rgba(56, 189, 248, 0.32);
+    }
+    .sf-btn.team-filter-btn { border-color: rgba(52, 211, 153, 0.42); color: #A7F3D0; }
+    .sf-btn.team-filter-btn.active {
+      background: var(--accent-green-bright); color: #041A11; border-color: var(--accent-green-bright);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.38);
+    }
+    .sf-btn.solo-filter-btn { border-color: rgba(56, 189, 248, 0.38); }
+    .sf-right-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .viewed-progress-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.13);
+      padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; color: var(--text-sub);
+    }
+    .viewed-progress-pill strong { color: var(--accent-gold); font-family: 'Chakra Petch', sans-serif; }
+    .viewed-reset-btn { background: none; border: none; color: var(--text-muted); font-size: 0.72rem; font-weight: 700; cursor: pointer; padding: 0 2px; text-decoration: underline; }
+    .viewed-reset-btn:hover { color: #FFFFFF; }
 
-        .project-card:hover { 
-            transform: translateY(-4px); 
-            border-color: var(--fsf-green); 
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6); 
-            background: var(--fsf-card-hover);
-        }
+    /* 5v5 (2-1-2 + GK) STADIUM PITCH */
+    .stadium-pitch {
+      position: relative; width: 100%; min-height: 660px;
+      border-radius: 18px; padding: 30px 38px 26px;
+      border: 2px solid var(--border-gold); box-shadow: 0 22px 56px rgba(0, 0, 0, 0.75);
+    }
+    .pitch-turf-backdrop {
+      position: absolute; inset: 0; border-radius: 16px; overflow: hidden; z-index: 0; pointer-events: none;
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.55);
+      background:
+        radial-gradient(circle at 44% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 52%),
+        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08) 0%, rgba(3, 12, 8, 0.52) 86%),
+        repeating-linear-gradient(90deg, #0E2D1E 0%, #0E2D1E 6.25%, #123826 6.25%, #123826 12.5%);
+    }
+    .pitch-formation-watermark {
+      position: absolute; top: 14px; left: 22px; z-index: 2; pointer-events: none;
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.74rem; font-weight: 800;
+      letter-spacing: 0.08em; color: rgba(251, 191, 36, 0.85);
+      background: rgba(6, 12, 22, 0.76); border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 3px 11px; border-radius: 999px;
+    }
+    .pitch-markings-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 
-        .card-img-box { 
-            width: 40%; height: 100%; 
-            background: radial-gradient(circle at center, #1B2B3A 0%, #0B131B 100%); 
-            border-right: 1px solid var(--fsf-border); 
-            overflow: hidden; position: relative; flex-shrink: 0;
-            display: flex; align-items: center; justify-content: center;
-            padding: 10px; box-sizing: border-box;
-        }
+    .formation-columns {
+      position: relative; z-index: 10; width: 100%; height: 100%; min-height: 600px;
+      display: grid; grid-template-columns: 1.06fr 1.02fr 1.06fr 0.94fr; align-items: stretch; gap: 16px;
+    }
+    .pitch-col { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; height: 100%; }
+    .pitch-col:hover { z-index: 100; }
+    .pitch-col.fw-col { justify-content: space-around; padding: 18px 0; }
+    .pitch-col.mf-col { justify-content: center; }
+    .pitch-col.df-col { justify-content: space-around; padding: 18px 0; }
+    .pitch-col.gk-col { justify-content: center; }
 
-        .card-img-box img { 
-            max-width: 100%; max-height: 100%; object-fit: contain; 
-            border-radius: 2px; transition: transform 0.3s ease; 
-            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.8));
-        }
+    .slot-node { position: relative; z-index: 1; }
+    .slot-node:hover { z-index: 200; }
+    .slot-rf, .slot-lf { left: 6px; }
+    .slot-cm { left: -6px; }
+    .slot-rdf, .slot-ldf { left: 4px; }
+    .slot-gk { left: 4px; }
 
-        .project-card:hover .card-img-box img { transform: scale(1.08); }
-        
-        .tag { 
-            display: inline-block; font-size: 0.75rem; color: #000; font-weight: 800; 
-            background: var(--fsf-green); padding: 2px 8px; border-radius: 2px; 
-            margin-bottom: 6px; letter-spacing: 0.5px; font-family: 'Oswald', sans-serif;
-        }
-        
-        .card-info-box { 
-            width: 60%; padding: 16px 18px; text-align: left; 
-            display: flex; flex-direction: column; justify-content: space-between; 
-            box-sizing: border-box;
-        }
+    .player-float-wrap { display: block; position: relative; }
+    .player-float-wrap:hover { z-index: 220; }
 
-        .card-info-box h3 { 
-            font-size: 1.15rem; margin: 0; color: #fff; 
-            font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;
-            line-height: 1.3; font-family: 'Noto Sans KR', sans-serif;
-        }
+    .player-card {
+      width: 264px; background: #0F1929; border: 2px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px; padding: 9px 10px 10px; cursor: pointer; user-select: none;
+      position: relative; top: 0;
+      transition: top 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, opacity 0.22s ease, filter 0.22s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.78); text-align: left;
+    }
+    .player-card.captain-card {
+      background: linear-gradient(165deg, #17263D 0%, #0D1626 100%);
+      border: 2px solid rgba(251, 191, 36, 0.88);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.82), 0 0 20px rgba(251, 191, 36, 0.22);
+    }
+    .player-card.team-collab-card {
+      background: linear-gradient(165deg, #112A28 0%, #0D1826 100%);
+      border: 2px solid rgba(52, 211, 153, 0.92);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.84), 0 0 22px rgba(16, 185, 129, 0.3);
+    }
+    .player-card:hover {
+      top: -5px; background: #16253D; border-color: var(--accent-sky);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.92), 0 0 24px rgba(56, 189, 248, 0.48);
+    }
+    .player-card.captain-card:hover {
+      border-color: #FDE047;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.92), 0 0 26px rgba(251, 191, 36, 0.6);
+    }
+    .player-card.team-collab-card:hover {
+      border-color: #6EE7B7;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.92), 0 0 28px rgba(52, 211, 153, 0.65);
+    }
+    .player-card.filter-dimmed { opacity: 0.22; filter: grayscale(0.8); }
+    .player-card.filter-dimmed:hover { opacity: 0.95; filter: grayscale(0); }
+    .player-card.filter-spotlight {
+      border-color: var(--accent-sky);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 22px rgba(56, 189, 248, 0.52);
+    }
+    .player-card.captain-card.filter-spotlight {
+      border-color: #FDE047;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 24px rgba(251, 191, 36, 0.6);
+    }
+    .player-card.team-collab-card.filter-spotlight {
+      border-color: #34D399;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 26px rgba(52, 211, 153, 0.68);
+    }
 
-        .card-summary-list {
-            margin: 6px 0 0; padding-left: 14px;
-            color: var(--text-sub); font-size: 0.85rem; line-height: 1.45;
-            font-family: 'Noto Sans KR', sans-serif;
-        }
-        .card-summary-list li { margin-bottom: 3px; }
-        .card-summary-list li::marker { color: var(--fsf-green); }
+    .pc-pos-cluster { display: inline-flex; align-items: center; gap: 5px; }
+    .captain-armband {
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.66rem; font-weight: 800;
+      background: linear-gradient(135deg, #FDE047 0%, #D97706 100%); color: #090D14;
+      padding: 1px 6px; border-radius: 3px; letter-spacing: 0.02em;
+      box-shadow: 0 2px 6px rgba(251, 191, 36, 0.3);
+    }
 
-        .card-more-btn {
-            font-size: 0.9rem; color: var(--fsf-green);
-            font-family: 'Teko', sans-serif; font-weight: 700;
-            margin-top: 6px; display: flex; align-items: center; gap: 6px; letter-spacing: 1px;
-        }
+    .work-type-chip {
+      position: absolute; top: 6px; left: 6px; z-index: 13;
+      font-size: 0.64rem; font-weight: 800; padding: 2px 7px; border-radius: 4px;
+      line-height: 1.25; pointer-events: none; letter-spacing: -0.02em;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+    }
+    .work-type-chip.solo {
+      background: rgba(7, 20, 38, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.72);
+      color: #BAE6FD;
+    }
+    .work-type-chip.solo-dev {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.94) 0%, rgba(8, 28, 52, 0.95) 100%);
+      border: 1px solid #38BDF8;
+      color: #F0F9FF;
+    }
+    .work-type-chip.team {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      border: 1px solid #A7F3D0;
+      color: #03160E;
+      font-weight: 900;
+    }
 
-        /* --- 6. PLAYER STATS / LOADOUT --- */
-        .loadout-wrapper { max-width: 1250px; margin: 0 auto 80px; padding: 0 20px; }
-        .loadout-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        .gear-card {
-            background: var(--fsf-card); border: 1px solid var(--fsf-border);
-            border-top: 3px solid var(--fsf-green); padding: 16px 20px; position: relative;
-        }
-        .gear-card-header {
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid var(--fsf-border); padding-bottom: 8px; margin-bottom: 12px;
-        }
-        .gear-title { font-family: 'Oswald', sans-serif; font-size: 1.05rem; color: #fff; display: flex; align-items: center; gap: 8px; }
-        .gear-title i { color: var(--fsf-green); }
-        .gear-lvl { background: rgba(16, 185, 129, 0.12); color: var(--fsf-green); font-weight: 800; padding: 1px 6px; font-size: 0.75rem; border: 1px solid var(--fsf-border); }
+    .viewed-check-chip {
+      display: none; position: absolute; bottom: 6px; right: 6px; z-index: 13;
+      background: rgba(6, 18, 32, 0.93); border: 1px solid var(--accent-gold);
+      color: var(--accent-gold); font-size: 0.63rem; font-weight: 800;
+      padding: 1px 6px; border-radius: 4px; pointer-events: none;
+    }
+    .player-card.is-viewed .viewed-check-chip { display: inline-flex; align-items: center; gap: 3px; }
 
-        .gear-skill-list { display: flex; flex-direction: column; gap: 8px; }
-        .gear-skill-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-family: 'Noto Sans KR', sans-serif; }
-        .gear-skill-item span { color: #fff; font-weight: 500; display: flex; align-items: center; gap: 8px; }
-        .gear-skill-item i { color: var(--fsf-green); width: 16px; text-align: center; }
-        .gear-skill-item .stat-val { font-family: 'Teko', sans-serif; font-weight: 700; color: var(--fsf-orange); font-size: 1.15rem; }
+    .pc-hover-tooltip {
+      position: absolute; left: -10px; bottom: calc(100% + 6px); width: 284px;
+      background: rgba(8, 14, 24, 0.98); border: 2px solid var(--accent-sky);
+      border-radius: 9px; padding: 10px 13px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.94);
+      pointer-events: none; opacity: 0; visibility: hidden;
+      transition: opacity 0.18s ease, bottom 0.18s ease, visibility 0.18s; z-index: 300;
+    }
+    .player-card.captain-card .pc-hover-tooltip { border-color: var(--accent-gold); }
+    .player-card.team-collab-card .pc-hover-tooltip { border-color: var(--accent-green-bright); }
+    .pc-hover-tooltip::after {
+      content: ""; position: absolute; top: 100%; left: 134px;
+      border-width: 6px; border-style: solid; border-color: var(--accent-sky) transparent transparent transparent;
+    }
+    .player-card.captain-card .pc-hover-tooltip::after { border-color: var(--accent-gold) transparent transparent transparent; }
+    .player-card.team-collab-card .pc-hover-tooltip::after { border-color: var(--accent-green-bright) transparent transparent transparent; }
+    .player-card:hover .pc-hover-tooltip { opacity: 1; visibility: visible; bottom: calc(100% + 10px); }
 
-        /* --- 7. MODAL VIEW --- */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 8, 12, 0.92); z-index: 10005; justify-content: center; align-items: center; backdrop-filter: blur(8px); cursor: pointer; }
-        .modal-content { background: var(--fsf-dark-pitch); border: 1px solid var(--fsf-green); border-radius: 2px; width: 96%; max-width: 1300px; height: 92vh; overflow: hidden; position: relative; display: flex; flex-direction: column; cursor: default; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8); }
-        
-        .project-header-top { width: 100%; height: 100px; position: relative; overflow: hidden; flex-shrink: 0; border-bottom: 2px solid var(--fsf-green); display: flex; align-items: center; justify-content: space-between; padding: 0 30px; box-sizing: border-box; background: #14202C; }
-        .header-bg-blur { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; filter: blur(6px) brightness(0.3); opacity: 1; transform: scale(1.1); z-index: 1; }
-        .header-info-content { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 4px; }
-        #modalTag { font-family: 'Teko', sans-serif; font-size: 1.1rem; color: var(--fsf-green); font-weight: 700; letter-spacing: 1px; }
-        #modalTitle { margin: 0; font-size: 1.6rem; color: #fff; font-family: 'Noto Sans KR', sans-serif; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.8); } 
-        
-        .close-system-btn { 
-            position: relative; z-index: 3; background: #14202C; color: var(--fsf-green); border: 1px solid var(--fsf-green); 
-            padding: 4px 16px; font-size: 1rem; cursor: pointer; transition: 0.3s; font-weight: 700; font-family: 'Teko', sans-serif;
-        }
-        .close-system-btn:hover { background: var(--fsf-green); color: #000; }
+    .tip-sub { display: block; font-size: 0.72rem; font-weight: 800; color: var(--accent-sky); margin-bottom: 3px; }
+    .player-card.captain-card .tip-sub { color: var(--accent-gold); }
+    .player-card.team-collab-card .tip-sub { color: var(--accent-green-bright); }
+    .tip-desc { margin: 0; font-size: 0.79rem; color: #F1F5F9; line-height: 1.46; }
 
-        .modal-body-scroll { flex-grow: 1; overflow-y: auto; scroll-behavior: smooth; }
-        .modal-inner-content { padding: 20px 30px 10px; } 
-        
-        .game-desc-panel { background: var(--fsf-card); border-left: 4px solid var(--fsf-green); padding: 14px 18px; margin-bottom: 15px; text-align: left; font-size: 0.92rem; font-family: 'Noto Sans KR', sans-serif; }
-        .mission-log { border: 1px solid var(--fsf-border); border-top: 3px solid var(--fsf-green); padding: 16px 20px; margin-bottom: 20px; background: var(--fsf-card); text-align: left; font-family: 'Noto Sans KR', sans-serif; }
-        .mission-log h4 { color: var(--fsf-green); margin-bottom: 10px; font-size: 1rem; font-weight: 700; }
-        .mission-log li { margin-bottom: 8px; color: var(--text-main); position: relative; padding-left: 24px; list-style: none; font-size: 0.88rem; line-height: 1.45; }
-        .mission-log li::before { content: "⚽"; position: absolute; left: 0; font-size: 0.85rem; top: 1px; }
-        .highlight-title { color: var(--fsf-green); font-size: 0.95rem; font-weight: 700; display: block; margin-bottom: 2px; }
+    .pc-header-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-bottom: 6px; }
+    .pos-badge {
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.72rem; font-weight: 800;
+      padding: 2px 8px; border-radius: 4px; letter-spacing: 0.4px; line-height: 1.3;
+    }
+    .pos-badge.fw { background: #FB7185; color: #190408; }
+    .pos-badge.mf { background: #34D399; color: #03170C; }
+    .pos-badge.df { background: #38BDF8; color: #041521; }
+    .pos-badge.gk { background: #FBBF24; color: #1A1102; }
 
-        .asset-selector { display: flex; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; z-index: 1000; background: var(--fsf-dark-pitch); padding: 10px 0; border-bottom: 1px solid var(--fsf-border); margin-bottom: 15px; }
-        .asset-btn { padding: 4px 16px; background: var(--fsf-card); border: 1px solid var(--fsf-border); color: var(--text-sub); cursor: pointer; font-size: 1.05rem; font-weight: 700; transition: 0.2s; font-family: 'Teko', sans-serif; }
-        .asset-btn.active { background: var(--fsf-green); color: #000; border-color: var(--fsf-green); }
+    .doc-badge {
+      font-size: 0.68rem; font-weight: 800; color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 1px 7px; border-radius: 4px;
+    }
+    .doc-badge.gold { color: #FDE68A; background: rgba(251, 191, 36, 0.18); border-color: rgba(251, 191, 36, 0.55); }
 
-        .viewer-container { width: 100%; background: #070B10; padding: 15px 0 0; border-top: 1px solid var(--fsf-border); border-bottom: none; text-align: center; }
-        
-        .pdf-viewer { width: 95%; height: 680px; aspect-ratio: 16 / 9; display: none; margin: 0 auto 0; border: 1px solid var(--fsf-border); box-shadow: 0 10px 30px rgba(0,0,0,0.8); background: #14202C; }
-        .pdf-viewer.narrow { width: 58% !important; height: 720px !important; aspect-ratio: auto !important; } 
-        .pdf-viewer.active { display: block; }
-        
-        .video-container { width: 95%; aspect-ratio: 16 / 9; display: none; margin: 0 auto 0; border: 1px solid var(--fsf-green); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
-        .video-container.active { display: block; }
-        .video-container iframe { width: 100%; height: 100%; border: none; }
+    .pc-thumb {
+      position: relative; width: 100%; height: 118px;
+      background: radial-gradient(circle at center, #20334C 0%, #09101B 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 7px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      padding: 4px; margin-bottom: 7px; transition: border-color 0.18s ease;
+    }
+    .player-card:hover .pc-thumb { border-color: rgba(56, 189, 248, 0.55); }
+    .player-card.captain-card:hover .pc-thumb { border-color: rgba(251, 191, 36, 0.65); }
+    .player-card.team-collab-card:hover .pc-thumb { border-color: rgba(52, 211, 153, 0.72); }
+    .pc-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
-        .excel-combined-container { display: none; flex-direction: column; align-items: center; width: 95%; margin: 0 auto 0; gap: 20px; }
-        .excel-combined-container.active { display: flex !important; }
-        .combined-video-frame { width: 100% !important; aspect-ratio: 16/9; border: 1px solid var(--fsf-green); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
-        .combined-video-frame iframe { width: 100%; height: 100%; border: none; }
-        
-        .data-access-card { width: 100%; padding: 28px; background: var(--fsf-card); border: 1px solid var(--fsf-border); border-top: 3px solid var(--fsf-green); text-align: center; position: relative; }
-        .data-access-card p { margin-bottom: 16px; font-weight: 700; color: #fff; font-size: 0.95rem; font-family: 'Noto Sans KR', sans-serif; }
+    .mlb-mini-fallback {
+      display: none; width: 100%; height: 100%; border-radius: 5px;
+      background: linear-gradient(135deg, #173766 0%, #0C1A30 100%);
+      flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: #FFFFFF; font-size: 0.78rem; font-weight: 800; line-height: 1.28;
+    }
+    .mlb-mini-fallback i { color: var(--accent-sky); font-size: 1.25rem; margin-bottom: 3px; }
 
-        .btn-pixel { padding: 8px 24px; background: var(--fsf-green); color: #000; border: none; cursor: pointer; font-weight: 800; text-decoration: none; display: inline-block; font-family: 'Teko', sans-serif; font-size: 1.1rem; letter-spacing: 1px; }
-        .btn-pixel:hover { background: #fff; color: #000; }
+    .pc-title {
+      margin: 0 0 5px 0; font-size: 0.94rem; font-weight: 800; color: #FFFFFF;
+      line-height: 1.28; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
 
-        @media (max-width: 900px) { 
-            .project-container { grid-template-columns: 1fr; }
-            .loadout-grid { grid-template-columns: 1fr; }
-            .project-card { flex-direction: column; height: auto; }
-            .card-img-box { width: 100%; height: 180px; border-right: none; border-bottom: 1px solid var(--fsf-border); }
-            .card-info-box { width: 100%; padding: 16px; }
-            .pdf-viewer, .video-container, .excel-combined-container, .data-access-card { width: 100% !important; } 
-        }
-    </style>
+    /* 통합 수록작 바로가기 칩 (마우스 오버 시 썸네일 전환 & 클릭 시 해당 탭 직행) */
+    .pc-bundle-chips {
+      display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px;
+    }
+    .pc-sub-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #CBD5E1; font-size: 0.67rem; font-weight: 700;
+      padding: 2px 6px; border-radius: 4px; cursor: pointer;
+      transition: all 0.15s ease; line-height: 1.3;
+    }
+    .pc-sub-chip:hover {
+      background: var(--accent-gold); border-color: var(--accent-gold-bright);
+      color: #090D14; font-weight: 800;
+    }
+    .player-card.team-collab-card .pc-sub-chip:hover {
+      background: var(--accent-green-bright); border-color: #A7F3D0; color: #041A11;
+    }
+
+    .pc-bottom-line { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .pc-metric {
+      margin: 0; font-size: 0.76rem; font-weight: 600; color: #E2E8F0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .pc-arrow { font-size: 0.71rem; font-weight: 800; color: var(--accent-sky); flex-shrink: 0; }
+    .player-card.captain-card .pc-arrow { color: var(--accent-gold); }
+    .player-card.team-collab-card .pc-arrow { color: var(--accent-green-bright); }
+
+    /* 3-B. LIST VIEW (6 Cards -> Symmetrical 3x2 Grid) */
+    .squad-list-view { display: none; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .squad-list-view.active-view { display: grid; }
+    .stadium-pitch.hidden-view { display: none; }
+    .list-card {
+      background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 12px;
+      display: flex; overflow: hidden; cursor: pointer; position: relative; top: 0;
+      transition: top 0.18s ease, border-color 0.18s ease, background 0.18s ease, opacity 0.2s ease;
+      min-height: 184px;
+    }
+    .list-card.team-list-card { border-color: rgba(52, 211, 153, 0.48); background: linear-gradient(135deg, rgba(16, 44, 41, 0.65) 0%, var(--card-bg) 100%); }
+    .list-card.filter-dimmed { opacity: 0.28; filter: grayscale(0.7); }
+    .list-card:hover { top: -3px; background: var(--card-hover); border-color: var(--accent-gold); opacity: 1; filter: none; }
+    .list-thumb {
+      width: 200px; background: #0A1220; border-right: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: center; padding: 12px; flex-shrink: 0;
+    }
+    .list-thumb img { max-width: 100%; max-height: 152px; object-fit: contain; }
+    .list-body { padding: 14px 18px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+    .list-body h3 { margin: 6px 0 5px; font-size: 1.05rem; font-weight: 800; color: #FFFFFF; }
+    .list-sub-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .list-bullets { margin: 0; padding-left: 16px; font-size: 0.84rem; color: var(--text-sub); line-height: 1.5; }
+    .list-bullets li { margin-bottom: 3px; }
+    .list-work-chip {
+      display: inline-flex; align-items: center; gap: 4px; margin-left: 6px;
+      font-size: 0.69rem; font-weight: 800; padding: 1px 8px; border-radius: 4px;
+    }
+    .list-work-chip.solo, .list-work-chip.solo-dev {
+      background: var(--accent-sky-soft); border: 1px solid var(--border-sky); color: #BAE6FD;
+    }
+    .list-work-chip.team {
+      background: rgba(16, 185, 129, 0.2); border: 1px solid #34D399; color: #6EE7B7;
+    }
+    .list-card .list-viewed-chip {
+      display: none; margin-left: 6px; background: var(--accent-gold-soft);
+      border: 1px solid var(--border-gold); color: var(--accent-gold);
+      font-size: 0.68rem; font-weight: 800; padding: 1px 7px; border-radius: 4px;
+    }
+    .list-card.is-viewed .list-viewed-chip { display: inline-block; }
+
+    /* 4. INTERACTIVE CAPABILITIES & TOOLKIT */
+    .capabilities-section { max-width: 1400px; margin: 0 auto 68px; padding: 0 20px; scroll-margin-top: 60px; }
+    .cap-role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 16px; }
+    .cap-role-card {
+      background: linear-gradient(180deg, #121E33 0%, #0C1524 100%);
+      border: 1px solid var(--border-subtle); border-top: 3px solid var(--accent-sky);
+      border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    }
+    .cap-role-card.gold-accent { border-top-color: var(--accent-gold); }
+    .cap-role-card.green-accent { border-top-color: var(--accent-green-bright); }
+    .cap-role-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 11px; border-bottom: 1px solid var(--border-subtle); }
+    .cap-role-title-group { display: flex; align-items: center; gap: 10px; }
+    .cap-role-icon {
+      width: 36px; height: 36px; border-radius: 8px; background: var(--accent-sky-soft); color: var(--accent-sky);
+      display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+    }
+    .cap-role-card.gold-accent .cap-role-icon { background: var(--accent-gold-soft); color: var(--accent-gold); }
+    .cap-role-card.green-accent .cap-role-icon { background: var(--accent-green-soft); color: var(--accent-green-bright); }
+    .cap-role-head h3 { margin: 0; font-size: 1.03rem; font-weight: 800; color: #FFFFFF; }
+    .cap-role-sub { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.04em; display: block; }
+    .cap-points-list { display: flex; flex-direction: column; gap: 11px; margin: 0; padding: 0; list-style: none; }
+    .cap-points-list li.cap-interactive {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px; padding: 10px 12px; cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .cap-points-list li.cap-interactive:hover { background: rgba(56, 189, 248, 0.08); border-color: var(--accent-gold); }
+    .cap-point-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .cap-point-head strong { font-size: 0.9rem; color: #FFFFFF; font-weight: 700; }
+    .cap-proof-tag {
+      font-size: 0.69rem; font-weight: 800; color: var(--accent-sky); background: var(--accent-sky-soft);
+      padding: 1px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .cap-role-card.gold-accent .cap-proof-tag { color: var(--accent-gold); background: var(--accent-gold-soft); }
+    .cap-role-card.green-accent .cap-proof-tag { color: var(--accent-green-bright); background: var(--accent-green-soft); }
+    .cap-points-list p { margin: 0; font-size: 0.83rem; color: var(--text-sub); line-height: 1.5; }
+    .cap-jump-link {
+      margin-top: 6px; font-size: 0.73rem; font-weight: 800; color: var(--text-muted);
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px; transition: color 0.16s;
+    }
+    .cap-points-list li.cap-interactive:hover .cap-jump-link { color: var(--accent-gold); }
+
+    .toolkit-strip {
+      margin-top: 18px; background: linear-gradient(180deg, #111C2E 0%, #0C1422 100%);
+      border: 1px solid var(--border-subtle); border-radius: 12px; padding: 16px 20px;
+      display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .toolkit-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle);
+    }
+    .toolkit-label { font-size: 0.86rem; font-weight: 800; color: var(--accent-gold); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .toolkit-sub { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .toolkit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+    .tool-pill {
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px; padding: 10px 14px; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; min-width: 0; transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .tool-pill:hover { background: rgba(255, 255, 255, 0.06); border-color: var(--border-gold); }
+    .tool-main { display: inline-flex; align-items: center; gap: 9px; font-size: 0.84rem; color: #FFFFFF; font-weight: 800; white-space: nowrap; }
+    .tool-main i {
+      width: 26px; height: 26px; border-radius: 6px; background: var(--accent-gold-soft); color: var(--accent-gold);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; flex-shrink: 0;
+    }
+    .tool-role {
+      color: var(--text-sub); font-weight: 600; font-size: 0.76rem;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 3px 9px; border-radius: 5px; white-space: nowrap;
+    }
+
+    .site-footer { border-top: 1px solid var(--border-subtle); background: #040810; padding: 24px 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); }
+    .footer-contact-links { margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .footer-copy-chip {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle); color: var(--text-sub);
+      padding: 5px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.18s;
+    }
+    .footer-copy-chip:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+
+    /* 5. PROJECT MODAL + ROLE & CONTRIBUTION BREAKDOWN GAUGES */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 99999;
+      background: rgba(3, 6, 12, 0.94); backdrop-filter: blur(8px);
+      justify-content: center; align-items: center; padding: 12px; cursor: pointer;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-panel {
+      background: var(--bg-panel); border: 1px solid var(--border-gold); border-radius: 14px;
+      width: 100%; max-width: 1480px; height: 94vh; max-height: 1020px;
+      display: flex; flex-direction: column; overflow: hidden; cursor: default;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95);
+    }
+    .modal-top {
+      background: #101A2C; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-shrink: 0; flex-wrap: wrap;
+    }
+    .modal-title-inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    #modalPosTag {
+      font-size: 0.74rem; font-weight: 800; color: var(--accent-gold);
+      background: var(--accent-gold-soft); border: 1px solid var(--border-gold);
+      padding: 2px 9px; border-radius: 4px;
+    }
+    #modalTitle { margin: 0; font-size: 1.15rem; font-weight: 800; color: #FFFFFF; }
+    .modal-top-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; flex-wrap: wrap; }
+    .pos-nav-cluster {
+      display: inline-flex; align-items: center; background: #080E18;
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px; padding: 2px; gap: 2px;
+    }
+    .pos-nav-btn {
+      background: transparent; border: none; color: var(--text-sub); font-size: 0.78rem;
+      font-weight: 700; padding: 5px 10px; border-radius: 5px; cursor: pointer; transition: all 0.16s; white-space: nowrap;
+    }
+    .pos-nav-btn:hover { background: var(--accent-sky-soft); color: var(--accent-sky); }
+    .pos-nav-idx {
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.78rem; font-weight: 800; color: var(--accent-gold);
+      padding: 0 7px; border-left: 1px solid rgba(255, 255, 255, 0.1); border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .share-link-btn, .toggle-sidebar-btn {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-sub); font-size: 0.8rem; font-weight: 700; padding: 6px 12px;
+      border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
+    }
+    .share-link-btn:hover, .toggle-sidebar-btn:hover { border-color: var(--accent-gold); color: #FFFFFF; }
+    .modal-close-btn {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF; font-size: 0.84rem; font-weight: 700; padding: 6px 14px; border-radius: 7px; cursor: pointer;
+    }
+    .modal-close-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .modal-doc-deck {
+      display: none; background: linear-gradient(180deg, #162338 0%, #0F1929 100%);
+      border-bottom: 2px solid var(--accent-gold); padding: 8px 18px 9px; flex-shrink: 0;
+    }
+    .modal-doc-deck.has-multi { display: block; }
+    .deck-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .deck-tabs-grid { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+    .asset-tab-btn {
+      background: #18273E; border: 1.5px solid rgba(251, 191, 36, 0.42); color: #FFFFFF;
+      padding: 5px 11px; border-radius: 7px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; text-align: left; transition: all 0.18s ease;
+    }
+    .asset-tab-btn:hover { background: #213452; border-color: var(--accent-sky); }
+    .tab-num-box {
+      width: 21px; height: 21px; border-radius: 5px; background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.55); color: var(--accent-gold);
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.74rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .tab-main-title { font-size: 0.82rem; font-weight: 800; color: #FFFFFF; }
+    .asset-tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-gold) 0%, #EAB308 100%);
+      border-color: #FFFFFF; color: #090D14; box-shadow: 0 4px 14px rgba(251, 191, 36, 0.35);
+    }
+    .asset-tab-btn.active .tab-num-box { background: #090D14; border-color: #090D14; color: var(--accent-gold); }
+    .asset-tab-btn.active .tab-main-title { color: #090D14; }
+    .deck-step-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .deck-step-btn {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF; font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 6px; cursor: pointer;
+    }
+    .deck-step-btn.next-emph { background: rgba(251, 191, 36, 0.18); border-color: var(--accent-gold); color: var(--accent-gold); font-weight: 800; }
+    .deck-step-btn.next-emph:hover { background: var(--accent-gold); color: #090D14; }
+    .deck-page-num { font-family: 'Chakra Petch', sans-serif; font-size: 0.84rem; font-weight: 800; color: var(--accent-gold); min-width: 40px; text-align: center; }
+
+    .modal-cockpit-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 356px 1fr; overflow: hidden; }
+    .modal-cockpit-body.sidebar-collapsed { grid-template-columns: 1fr; }
+    .modal-cockpit-body.sidebar-collapsed .modal-left-info { display: none; }
+
+    .modal-left-info {
+      height: 100%; background: linear-gradient(180deg, #0B1424 0%, #080E1A 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.11); padding: 14px 15px;
+      overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .modal-role-board {
+      flex-shrink: 0;
+      background: linear-gradient(160deg, rgba(16, 33, 56, 0.94) 0%, rgba(10, 19, 34, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-top: 3px solid var(--accent-sky);
+      border-radius: 10px; padding: 11px 13px;
+      display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+    .modal-role-board.is-team {
+      background: linear-gradient(160deg, rgba(14, 43, 41, 0.94) 0%, rgba(10, 21, 35, 0.98) 100%);
+      border-color: rgba(52, 211, 153, 0.5);
+      border-top-color: var(--accent-green-bright);
+    }
+    .rb-head-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      padding-bottom: 7px; border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .rb-mode-badge {
+      font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 4px;
+      background: var(--accent-sky-soft); border: 1px solid var(--border-sky); color: #BAE6FD;
+    }
+    .modal-role-board.is-team .rb-mode-badge {
+      background: rgba(16, 185, 129, 0.22); border-color: #34D399; color: #6EE7B7;
+    }
+    .rb-total-pill {
+      font-family: 'Chakra Petch', 'Pretendard', sans-serif;
+      font-size: 0.72rem; font-weight: 800; color: var(--accent-gold);
+      background: var(--accent-gold-soft); border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 2px 8px; border-radius: 4px;
+    }
+    .rb-team-meta {
+      font-size: 0.75rem; font-weight: 700; color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.04); border-radius: 6px; padding: 5px 9px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .rb-gauge-list { display: flex; flex-direction: column; gap: 7px; }
+    .rb-gauge-item { display: flex; flex-direction: column; gap: 3px; }
+    .rb-gauge-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.75rem; }
+    .rb-gauge-label { color: #F1F5F9; font-weight: 700; line-height: 1.3; }
+    .rb-gauge-pct {
+      font-family: 'Chakra Petch', 'Pretendard', sans-serif;
+      font-size: 0.72rem; font-weight: 800; color: var(--accent-sky); white-space: nowrap; flex-shrink: 0;
+    }
+    .modal-role-board.is-team .rb-gauge-pct { color: #6EE7B7; }
+    .rb-gauge-track {
+      width: 100%; height: 6px; background: rgba(255, 255, 255, 0.09);
+      border-radius: 999px; overflow: hidden;
+    }
+    .rb-gauge-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-sky) 0%, #60A5FA 100%);
+    }
+    .modal-role-board.is-team .rb-gauge-fill {
+      background: linear-gradient(90deg, #10B981 0%, var(--accent-gold) 100%);
+    }
+
+    .modal-summary-box {
+      flex: 0.75 0 auto; display: flex; flex-direction: column; justify-content: center;
+      background: linear-gradient(160deg, rgba(22, 39, 64, 0.78) 0%, rgba(14, 24, 41, 0.94) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.28); border-left: 3.5px solid var(--accent-gold);
+      border-radius: 10px; padding: 11px 13px; font-size: 0.83rem; color: var(--text-main);
+      line-height: 1.55; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    .modal-ach-stack {
+      flex: 2.6 0 auto; display: grid; grid-template-rows: repeat(3, minmax(min-content, 1fr)); gap: 8px;
+    }
+    .ach-card {
+      display: flex; flex-direction: column; justify-content: center;
+      background: linear-gradient(165deg, #111E33 0%, #0C1525 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1); border-left: 3px solid rgba(56, 189, 248, 0.55);
+      border-radius: 9px; padding: 10px 12px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .ach-card.active-ach, .ach-card:hover {
+      border-color: rgba(251, 191, 36, 0.55); border-left-color: var(--accent-gold);
+      background: linear-gradient(165deg, #172844 0%, #0F1B30 100%);
+    }
+    .ach-step {
+      align-self: flex-start; display: inline-block; font-size: 0.64rem; font-weight: 800;
+      letter-spacing: 0.04em; color: var(--accent-gold); background: var(--accent-gold-soft);
+      border: 1px solid rgba(251, 191, 36, 0.28); padding: 1px 6px; border-radius: 4px; margin-bottom: 4px;
+    }
+    .ach-card strong { display: block; font-size: 0.86rem; color: #FFFFFF; line-height: 1.34; margin-bottom: 3px; }
+    .ach-card p { margin: 0; font-size: 0.785rem; color: var(--text-sub); line-height: 1.47; }
+
+    .modal-kbd-hint {
+      flex-shrink: 0; margin-top: 0; background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 8px 10px;
+      font-size: 0.73rem; line-height: 1.42; color: var(--text-muted); text-align: center;
+    }
+    .modal-kbd-hint strong { color: var(--accent-gold); }
+
+    .modal-right-stage {
+      background: #050911; display: flex; flex-direction: column;
+      min-width: 0; min-height: 0; height: 100%; overflow: hidden;
+    }
+    .asset-view-pane { display: none; width: 100%; height: 100%; flex-direction: column; min-height: 0; }
+    .asset-view-pane.active { display: flex; }
+    .stage-control-bar {
+      background: linear-gradient(90deg, rgba(22, 59, 122, 0.36) 0%, rgba(15, 25, 41, 0.98) 100%);
+      border-bottom: 1px solid var(--border-sky); padding: 8px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; flex-wrap: wrap;
+    }
+    .stage-doc-info { display: flex; align-items: center; gap: 9px; font-size: 0.9rem; font-weight: 700; color: #FFFFFF; }
+    .stage-right-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .fit-mode-switch { display: inline-flex; background: #09101C; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 6px; overflow: hidden; }
+    .fit-mode-btn {
+      background: transparent; border: none; color: var(--text-sub); font-size: 0.79rem;
+      font-weight: 700; padding: 6px 12px; cursor: pointer; transition: all 0.15s;
+    }
+    .fit-mode-btn.active { background: var(--accent-sky-soft); color: var(--accent-sky); font-weight: 800; }
+    .btn-large-orig {
+      display: inline-flex; align-items: center; gap: 7px; background: var(--accent-gold); color: #090D14;
+      font-size: 0.88rem; font-weight: 800; padding: 7px 16px; border-radius: 7px; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.3); transition: all 0.18s;
+    }
+    .btn-large-orig:hover { background: var(--accent-gold-bright); }
+
+    .mobile-pdf-banner {
+      display: none; background: rgba(22, 59, 122, 0.45); border-bottom: 1px solid var(--border-gold);
+      padding: 8px 14px; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 0.78rem; color: #FEF3C7;
+    }
+    .mobile-pdf-banner a {
+      background: var(--accent-gold); color: #090D14; font-weight: 800; padding: 5px 11px;
+      border-radius: 5px; text-decoration: none; font-size: 0.76rem; white-space: nowrap;
+    }
+    @media (max-width: 1040px), (hover: none) and (pointer: coarse) { .mobile-pdf-banner { display: flex; } }
+
+    .stage-canvas-center {
+      flex: 1; min-height: 0; width: 100%; padding: 8px 12px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .pdf-frame-holder {
+      position: relative; width: 100%; height: 100%; container-type: size;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pdf-loading-overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 10px; background: rgba(9, 15, 26, 0.88);
+      z-index: 5; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .pdf-loading-overlay.is-loaded { opacity: 0; }
+    .tactical-spinner {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 3px solid rgba(251, 191, 36, 0.2); border-top-color: var(--accent-gold);
+      animation: spinLoader 0.8s linear infinite;
+    }
+    @keyframes spinLoader { to { transform: rotate(360deg); } }
+    .pdf-loading-overlay span { font-size: 0.82rem; font-weight: 700; color: var(--text-sub); }
+    .pdf-embed-frame {
+      position: relative; z-index: 2; width: 100%; height: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 8px; background: #121B2B; display: block;
+    }
+    .pdf-embed-frame.portrait-default { width: 730px; width: min(100%, calc(85cqh + 36px)); }
+    .pdf-embed-frame.portrait-fullpage { width: 610px; width: min(100%, calc(71cqh + 36px)); }
+
+    .video-stage-inner {
+      width: 100%; height: 100%; padding: 16px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px; overflow-y: auto;
+    }
+    .video-embed-box {
+      width: 100%; max-width: 960px; max-height: 100%; aspect-ratio: 16 / 9;
+      border-radius: 8px; overflow: hidden; border: 1px solid var(--border-gold); background: #000;
+    }
+    .video-embed-box.with-dl { max-width: 820px; }
+    .video-embed-box iframe { width: 100%; height: 100%; border: none; }
+    .file-action-card {
+      width: 100%; max-width: 820px; background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.16); border-left: 4px solid var(--accent-gold);
+      border-radius: 10px; padding: 14px 20px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .file-action-text h4 { margin: 0 0 3px 0; font-size: 0.98rem; color: #FFFFFF; }
+    .file-action-text p { margin: 0; font-size: 0.84rem; color: var(--text-sub); }
+
+    /* WEB SIMULATORS */
+    .websim-wrap { width: 100%; height: 100%; padding: 20px; overflow-y: auto; display: flex; justify-content: center; align-items: flex-start; }
+    .websim-board {
+      width: 100%; max-width: 920px; background: linear-gradient(180deg, #111D30 0%, #0B1422 100%);
+      border: 1px solid var(--border-gold); border-radius: 12px; padding: 20px 24px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .websim-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; }
+    .websim-head h3 { margin: 0; font-size: 1.08rem; color: #FFFFFF; }
+    .websim-head p { margin: 3px 0 0; font-size: 0.82rem; color: var(--text-muted); }
+    .websim-controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .sim-ctrl-box { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 8px; padding: 11px 14px; }
+    .sim-ctrl-label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: var(--text-sub); margin-bottom: 7px; }
+    .sim-ctrl-label strong { color: var(--accent-gold); font-family: 'Chakra Petch', sans-serif; }
+    .sim-ctrl-box input[type="range"] { width: 100%; accent-color: var(--accent-gold); cursor: pointer; }
+    .websim-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .sim-kpi-card { background: rgba(6, 11, 20, 0.72); border: 1px solid rgba(255, 255, 255, 0.11); border-top: 3px solid var(--accent-sky); border-radius: 9px; padding: 12px 14px; }
+    .sim-kpi-card.gold { border-top-color: var(--accent-gold); }
+    .sim-kpi-card span { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; display: block; }
+    .sim-kpi-card strong { font-family: 'Chakra Petch', sans-serif; font-size: 1.38rem; color: #FFFFFF; display: block; margin-top: 3px; }
+    .sim-kpi-card small { font-size: 0.75rem; color: var(--accent-gold); font-weight: 700; }
+    .sim-bars-panel { display: flex; flex-direction: column; gap: 10px; background: rgba(6, 11, 20, 0.55); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 14px 16px; }
+    .sim-bar-row { display: flex; flex-direction: column; gap: 4px; }
+    .sim-bar-top { display: flex; justify-content: space-between; font-size: 0.81rem; font-weight: 700; }
+    .sim-bar-track { width: 100%; height: 11px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
+    .sim-bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+    .sim-run-btn { background: var(--accent-gold); color: #090D14; border: none; border-radius: 7px; padding: 8px 15px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+    .sim-run-btn:hover { background: var(--accent-gold-bright); }
+
+    .copy-toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #0D1E38; border: 1.5px solid var(--accent-gold); color: #FFFFFF;
+      font-size: 0.88rem; font-weight: 800; padding: 10px 20px; border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8); z-index: 100005;
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .copy-toast i { color: var(--accent-gold); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1260px) {
+      .hero-container { grid-template-columns: 1.2fr 0.98fr; gap: 18px; }
+      .bio-br { display: none; }
+      .modal-cockpit-body { grid-template-columns: 326px 1fr; }
+      .player-card { width: 232px; }
+      .pc-thumb { height: 106px; }
+    }
+    @media (max-width: 1120px) {
+      .toolkit-grid { grid-template-columns: repeat(2, 1fr); }
+      .player-card { width: 214px; }
+    }
+    @media (max-width: 1040px) {
+      .hero-container { grid-template-columns: 1fr; max-width: 780px; }
+      .cap-role-grid, .squad-list-view { grid-template-columns: 1fr; }
+      .pc-hover-tooltip { display: none !important; }
+      .stadium-pitch { min-height: auto; padding: 44px 16px 28px; }
+      .pitch-turf-backdrop { background: repeating-linear-gradient(180deg, #0E2D1E 0px, #0E2D1E 64px, #123826 64px, #123826 128px); }
+      .pitch-markings-svg { display: none; }
+      .formation-columns { min-height: auto; display: flex; flex-direction: column; gap: 22px; }
+      .pitch-col { flex-direction: row; flex-wrap: wrap; justify-content: center !important; gap: 16px; padding: 0 !important; }
+      .slot-rf, .slot-lf, .slot-cm, .slot-rdf, .slot-ldf, .slot-gk { left: 0; }
+      .player-card { width: 268px; }
+      .pc-thumb { height: 118px; }
+      .modal-panel { max-height: none; height: 95vh; }
+      .toggle-sidebar-btn { display: none; }
+      .modal-cockpit-body { display: flex; flex-direction: column; overflow-y: auto; }
+      .modal-left-info { height: auto; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.1); overflow-y: visible; flex-shrink: 0; }
+      .modal-summary-box { flex: none; }
+      .modal-ach-stack { flex: none; grid-template-rows: auto; }
+      .modal-right-stage { height: 75vh; min-height: 75vh; flex-shrink: 0; }
+    }
+    @media (max-width: 720px) {
+      .toolkit-grid, .websim-controls, .websim-metrics { grid-template-columns: 1fr; }
+      .sf-divider { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hud-links, .hud-badges { display: none; }
+      .hero-name-en { font-size: 1.85rem; }
+      .cp-contact-row { grid-template-columns: 1fr; }
+      .player-card { width: 100%; max-width: 300px; }
+      .pc-thumb { height: 126px; }
+      .list-card { flex-direction: column; }
+      .list-thumb { width: 100%; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+      .tool-pill { flex-wrap: wrap; }
+      .btn-large-orig { width: 100%; justify-content: center; }
+      .pdf-embed-frame.portrait-default, .pdf-embed-frame.portrait-fullpage { width: 100%; }
+    }
+  </style>
 </head>
-<body>
+<body class="intro-active">
 
-    <!-- 1. STADIUM MATCH HUD TOP BAR -->
-    <div class="fsf-top-bar">
-        <div class="top-nav">
-            <span class="active"><i class="fas fa-futbol"></i> MATCH PORTFOLIO</span>
-            <span onclick="document.getElementById('stage-section').scrollIntoView({behavior:'smooth'})"><i class="fas fa-list-ol"></i> CONTENT LOGS</span>
-            <span onclick="document.getElementById('loadout-section').scrollIntoView({behavior:'smooth'})"><i class="fas fa-id-card"></i> PLAYER STATS</span>
-        </div>
-        <div class="top-user-stats">
-            <div class="stat-badge">POSITION <span class="val">CONTENT & BM</span></div>
-            <div class="stat-badge">FOOTBALL IQ <span class="val">MAX</span></div>
-            <div class="stat-badge">UNREAL 5 <span class="val">READY</span></div>
-        </div>
+  <!-- 0. 킥오프 타이핑 인트로 스플래시 -->
+  <div id="introSplash" class="intro-splash" onclick="finishIntro(false)" title="클릭하면 바로 시작합니다">
+    <span class="intro-kicker-badge tactical-font">WOORE · FREESTYLE FOOTBALL 2 · GAME DESIGNER</span>
+    <div class="intro-typing-title tactical-font">
+      <span id="introTypingName"></span><span class="cursor-blink">_</span>
+    </div>
+    <div class="intro-sub-role">CONTENT & SCENARIO · BM PRODUCT · SOUND & ITEM TABLE</div>
+    <div class="intro-gold-line"></div>
+    <span class="intro-skip-hint">화면을 클릭하거나 ESC를 누르면 바로 열립니다</span>
+  </div>
+
+  <!-- 1. TOP HUD BAR -->
+  <nav class="top-hud-bar">
+    <div class="hud-nav">
+      <a href="#top-profile" class="hud-brand tactical-font">
+        <i class="fas fa-futbol"></i> LEE JAE YOUNG
+      </a>
+      <div class="hud-links">
+        <a href="#top-profile">PROFILE & 경력</a>
+        <a href="#squad-pitch-section">5v5 STARTING SQUAD (6)</a>
+        <a href="#capabilities-section">컨텐츠·BM 핵심 역량</a>
+      </div>
+    </div>
+    <div class="hud-badges tactical-font">
+      <button type="button" class="hud-portfolio-btn" onclick="openMasterPortfolio()">
+        <i class="fas fa-file-pdf"></i> 종합 포트폴리오 PDF
+      </button>
+      <span class="hud-stat-pill gold">CAREER <strong>EA KOREA · COM2US</strong></span>
+      <span class="hud-stat-pill gold">FOOTBALL & PVP <strong>15Y+ · CHAMPIONS</strong></span>
+      <button type="button" class="hud-contact-btn" onclick="copyText('skh03081@naver.com', '이메일 주소(skh03081@naver.com)가 복사되었습니다!')">
+        <i class="fas fa-envelope"></i> skh03081@naver.com
+      </button>
+    </div>
+  </nav>
+
+  <!-- 2. HERO / SELF-INTRODUCTION & CAREER SECTION -->
+  <header class="hero-intro" id="top-profile">
+    <div class="hero-marquee">
+      <div class="marquee-track">
+        <div class="marquee-item"><img src="P4.png" alt=""></div>
+        <div class="marquee-item"><img src="P3.png" alt=""></div>
+        <div class="marquee-item"><img src="P2.png" alt=""></div>
+        <div class="marquee-item"><img src="P1.png" alt=""></div>
+        <div class="marquee-item"><img src="P7.png" alt=""></div>
+        <div class="marquee-item"><img src="P9.jpg" alt=""></div>
+        <div class="marquee-item"><img src="P6_1.PNG" alt=""></div>
+        <div class="marquee-item"><img src="P8.png" alt=""></div>
+        <div class="marquee-item"><img src="P10.png" alt=""></div>
+        <div class="marquee-item"><img src="P5.png" alt=""></div>
+        <div class="marquee-item"><img src="P4.png" alt=""></div>
+        <div class="marquee-item"><img src="P3.png" alt=""></div>
+        <div class="marquee-item"><img src="P2.png" alt=""></div>
+        <div class="marquee-item"><img src="P1.png" alt=""></div>
+      </div>
     </div>
 
-    <!-- 2. MATCH TICKER STRIP -->
-    <div class="ticker-strip">
-        JOYCITY / 우레 &nbsp; | &nbsp; <span class="highlight">FREESTYLE FOOTBALL 2</span> &nbsp; | &nbsp; CONTENT & SCENARIO DESIGNER &nbsp; | &nbsp; <span class="highlight">ALL-STAR APPLICANT</span>
+    <div class="hero-container">
+      <div>
+        <div class="profile-badge tactical-font">
+          <i class="fas fa-bolt"></i> PC · CONSOLE · UE5 · CONTENT / SCENARIO & BM DESIGNER
+        </div>
+        <h1 class="hero-name-en tactical-font">
+          <span id="typingName">LEE JAE YOUNG</span><span class="cursor-blink">_</span>
+        </h1>
+        <div class="hero-slogan-box">
+          <span>축구의 Look&Feel과 캐릭터 상품성을 설계하는</span> · 컨텐츠 기획자 이재영입니다.
+        </div>
+
+        <div class="fc-career-strip">
+          <div class="fc-career-pill">
+            <i class="fas fa-futbol"></i>
+            <span><strong>축구 게임 15년+ 챔피언스</strong> · 모션/물리 체감 통찰</span>
+          </div>
+          <div class="fc-career-pill">
+            <i class="fas fa-gem"></i>
+            <span><strong>시즌패스·감성형 BM 상품 기획</strong> & <strong>VBA 아이템 테이블 관리</strong></span>
+          </div>
+          <div class="fc-career-pill">
+            <i class="fas fa-volume-high"></i>
+            <span><strong>사운드·음원 엔진 직접 적용(1인 개발)</strong> & <strong>세계관·컨셉 문서화</strong></span>
+          </div>
+        </div>
+
+        <div class="hero-bio-text">
+          <p class="bio-para">
+            <strong>15년 이상의 축구 게임 최고 티어(챔피언스) 플레이</strong>와 글로벌 PC/콘솔 캐릭터 경쟁 게임 경험을 통해,<br class="bio-br">
+            사실적인 물리·모션 감각과 캐릭터 고유의 <span class="gold-hl">Look & Feel(스킨·모션·보이스·이펙트)</span>이 맞물리는 매력을 깊이 이해합니다.
+          </p>
+          <p class="bio-para">
+            <strong>EA Korea(축구 인게임 QA) 및 컴투스 라이브 실무</strong> 감각 위에 <strong>시장 기반 BM 상품·시즌패스 기획</strong>, 흡입력 있는<br class="bio-br">
+            <strong>세계관·컨셉 설정</strong>, <strong>사운드 엔진 적용 및 VBA 아이템 테이블 관리</strong> 역량을 더해 완성도 높은 컨텐츠를 구현합니다.
+          </p>
+        </div>
+
+        <div class="hero-action-row">
+          <button type="button" class="btn-open-portfolio-pdf" onclick="openMasterPortfolio()">
+            <i class="fas fa-file-pdf"></i> 종합 포트폴리오 원본 보기 (36p PDF)
+          </button>
+          <a href="#squad-pitch-section" class="btn-scroll-squad">
+            <i class="fas fa-futbol" style="color:var(--accent-gold);"></i> 5v5 포메이션 스쿼드(6) 보기 ↓
+          </a>
+        </div>
+      </div>
+
+      <div class="career-profile-card">
+        <div class="cp-header">
+          <span class="cp-header-title"><i class="fas fa-id-badge"></i> CAREER & PROFILE SUMMARY</span>
+          <span class="cp-exp-badge tactical-font">LIVE QA · 16M GAME DESIGN</span>
+        </div>
+
+        <div class="cp-timeline">
+          <div class="cp-item current-career">
+            <span class="cp-tag now tactical-font">재직중</span>
+            <div class="cp-body">
+              <div class="cp-top-line">
+                <strong>컴투스 (Com2uS) — 게임 QA</strong>
+                <span class="cp-period live-dot">2026.10 ~ 현재</span>
+              </div>
+              <span class="cp-desc">상용 라이브 BM 상품·아이템 테이블 정합성 및 아웃게임 연출(UI·사운드·이펙트)·유저 경험 검증</span>
+            </div>
+          </div>
+
+          <div class="cp-item highlight-career">
+            <span class="cp-tag work tactical-font">경력</span>
+            <div class="cp-body">
+              <div class="cp-top-line">
+                <strong>Electronic Arts Korea — Gameplay 밸런스 QA</strong>
+                <span class="cp-period">2022.10 ~ 2024.10 (2년)</span>
+              </div>
+              <span class="cp-desc">축구 인게임 물리·모션 체감(Look&Feel) 검증, 스테미너·공수 전술 개선 제안 및 글로벌 개발~라이브 협업</span>
+            </div>
+          </div>
+
+          <div class="cp-item solo-career">
+            <span class="cp-tag solo tactical-font">실전독학</span>
+            <div class="cp-body">
+              <div class="cp-top-line">
+                <strong>실전 기획 독학 & 1인 게임 개발 (기여도 100%)</strong>
+                <span class="cp-period">2026.02 ~ 2026.09 (8개월)</span>
+              </div>
+              <span class="cp-desc">축구 전략 리듬(음원 관리·사운드 싱크 엔진 적용) 및 디펜스 게임 단독 개발, VBA 시뮬레이터 구축</span>
+            </div>
+          </div>
+
+          <div class="cp-item">
+            <span class="cp-tag edu tactical-font">교육</span>
+            <div class="cp-body">
+              <div class="cp-top-line">
+                <strong>유니티 엔진 기반 모바일 게임 기획자 양성</strong>
+                <span class="cp-period">2025.06 ~ 2026.01 (8개월)</span>
+              </div>
+              <span class="cp-desc">10인 협업(기획4·개발6) 초기 세계관·컨셉 기획서, 전체 레벨·PM 및 VBA 테이블 관리 툴 구축 (최우수 수료)</span>
+            </div>
+          </div>
+
+          <div class="cp-item">
+            <span class="cp-tag univ tactical-font">학력</span>
+            <div class="cp-body">
+              <div class="cp-top-line">
+                <strong>극동대학교 스마트모바일학과 졸업</strong>
+                <span class="cp-period">2021.02 졸업</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cp-contact-row">
+          <button type="button" class="contact-copy-btn" onclick="copyText('skh03081@naver.com', '이메일 주소(skh03081@naver.com)가 복사되었습니다!')" title="클릭하여 이메일 복사">
+            <span><i class="fas fa-envelope lead-ic"></i> skh03081@naver.com</span>
+            <i class="far fa-copy copy-ic"></i>
+          </button>
+          <button type="button" class="contact-copy-btn" onclick="copyText('010-8839-6684', '연락처(010-8839-6684)가 복사되었습니다!')" title="클릭하여 연락처 복사">
+            <span><i class="fas fa-phone lead-ic"></i> 010.8839.6684</span>
+            <i class="far fa-copy copy-ic"></i>
+          </button>
+        </div>
+      </div>
     </div>
+  </header>
 
-    <!-- 3. HERO SECTION -->
-    <header class="hero">
-        <div id="marquee-bg" class="hero-bg-marquee">
-            <div class="marquee-track">
-                <div class="marquee-item"><img src="P3.png"></div>
-                <div class="marquee-item"><img src="P4.png"></div>
-                <div class="marquee-item"><img src="P10.png"></div>
-                <div class="marquee-item"><img src="P1.png"></div>
-                <div class="marquee-item"><img src="P2.png"></div>
-                <div class="marquee-item"><img src="P7.png"></div>
-                <div class="marquee-item"><img src="P9.jpg"></div>
-                <div class="marquee-item"><img src="P6_1.PNG"></div>
-                <div class="marquee-item"><img src="P8.png"></div>
-                <div class="marquee-item"><img src="P5.png"></div>
-            </div>
-        </div>
-        <div class="hero-content">
-            <div id="winner-banner" class="winner-banner">MATCH MVP / READY TO PLAY!</div>
-            <h1><span id="typing-text"></span><span class="cursor-blink">_</span></h1>
-            <div id="profile-box" class="main-slogan-text">축구 게임에 대한 깊은 이해와 스토리, BM을 결합하는 게임 기획자</div>
-        </div>
-    </header>
-
-    <!-- 4. MISSION STAGES -->
-    <div id="stage-section" class="reveal-section">
-        <div class="section-header">
-            <div class="section-title-box">
-                <span class="pubg-tag-icon">FSF2</span>
-                <h2>CONTENT & SCENARIO LOGS (10 PROJECTS)</h2>
-            </div>
-        </div>
-
-        <div class="project-filter-bar">
-            <button class="filter-btn active" onclick="filterProjects('ALL', this)">ALL PROJECTS</button>
-            <button class="filter-btn" onclick="filterProjects('FOOTBALL', this)">FOOTBALL & LIVE</button>
-            <button class="filter-btn" onclick="filterProjects('BM', this)">BM & ITEM TABLE</button>
-            <button class="filter-btn" onclick="filterProjects('STORY', this)">STORY & ENGINE</button>
-        </div>
-
-        <div class="project-container" id="projectGrid">
-            
-            <div class="project-card" data-cat="FOOTBALL LIVE" onclick="openModal(0, event)">
-                <div class="card-img-box"><img src="P3.png"></div>
-                <div class="card-info-box">
-                    <div>
-                        <div class="tag">FOOTBALL LIVE SERVICE</div>
-                        <h3>FCO 라이브 서비스 개선</h3>
-                        <ul class="card-summary-list">
-                            <li>EA Korea 근무 당시 2,000건 지표 분석을 통한 수비 메타 문제 규명</li>
-                            <li>축구 AI 과효율 데이터 증명 및 공격 루트 다변화 로직 설계</li>
-                        </ul>
-                    </div>
-                    <div class="card-more-btn">INSPECT MATCH LOG ▶</div>
-                </div>
-            </div>
-
-            <div class="project-card" data-cat="FOOTBALL BM" onclick="openModal(1, event)">
-                <div class="card-img-box"><img src="P4.png"></div>
-                <div class="card-info-box">
-                    <div>
-                        <div class="tag">FOOTBALL CORE SYSTEM</div>
-                        <h3>FCO 신규 시스템 설계</h3>
-                        <ul class="card-summary-list">
-                            <li>축구 유저 니즈 기반 수집-조합-성장 선순환 코어 루프 설계</li>
-                            <li>시즌 패스 및 확률형 보상 아이템 경제 시뮬레이션 BM 기획</li>
-                        </ul>
-                    </div>
-                    <div class="card-more-btn">INSPECT MATCH LOG ▶</div>
-                </div>
-            </div>
-
-            <div class="project-card" data-cat="BM" onclick="openModal(2, event)">
-                <div class="card-img-box"><img src="P10.png"></div>
-                <div class="card-info-box">
-                    <div>
-                        <div class="tag">BM & ITEM TABLE</div>
-                        <h3>던파 라이브 이벤트·BM 분석</h3>
-                        <ul class="card-summary-list">
-                            <li>Neople Open API 기반 표본 데이터 분석 및 정착률 구조 규명</li>
-                            <li>후결제 소급 적용형 패스 BM 및 아이템 수급 테이블 설계</li>
-                        </ul>
-                    </div>
-                    <div class="card-more-btn">INSPECT MATCH LOG ▶</div>
-                </div>
-            </div>
-
-            <div class="project-card" data-cat="FOOTBALL STORY" onclick="openModal(3, event)">
-                <div class="card-img-box"><img src="P1.png"></div>
-                <div class="card-info-box">
-                    <div>
-                        <div class="tag">SPORTS MECHANICS</div>
-                        <h3>자체 개발 ( 축구 전략 리듬 )</h3>
-                        <ul class="card-summary-list">
-                            <li>축구 전술 및 선수 행동 데이터를 게임 메커니즘으로 이식</li>
-                            <li>복잡한 축구 룰을 직관적 리듬 패턴으로 학습시키는 재미 설계</li>
-                        </ul>
-                    </div>
-                    <div class="card-more-btn">INSPECT MATCH LOG ▶</div>
-                </div>
-            </div>
-
-            <div class="project-card" data-cat="STORY" onclick="openModal(4, event)">
-                <div class="card-img-box"><img src="P2.png"></div>
-                <div class="card-info-box">
-                    <div>
-                        <div class="tag">STORY & DATA MANAGER</div>
-                        <h3>다인 협업 프로젝트</h3>
-                        <ul class="card-summary-list">
-                            <li>VBA 기반 데이터 매니저 제작으로 아이템/테이블 결함 0% 달성</li>
-                            <li>단계별 학습 곡선을 고려한 세계관 연출 및 튜토리얼 기획</li>
-                        </ul>
-                    </div>
-                    <div class="card-more-btn">INSPECT MATCH LOG ▶</div>
-                </div>
-            </div>
-
-            <div class="project-card" data-cat="STORY" onclick="openModal(5, event)">
-                <div class="card-img-box"><img src="P7.png"></div>
-                <div class="card-info-box">
-                    <div>
-                        <div class="tag">MECHANICS & SIMULATION</div>
-                        <h3>배틀그라운드 신규 총기 기획</h3>
-                        <ul class="card-summary-list">
-                            <li>실제 고증 기반 2점사 메커니즘 기획으로 피지컬 격차 보완</li>
-                            <li>자체 엑셀 시뮬레이터 활용 상성 및 TTK 최적값 도출</li>
-                        </ul>
-                    </div>
-                    <div class="card-more-btn">INSPECT MATCH LOG ▶</div>
-                </div>
-            </div>
-
-            <div class="project-card" data-cat="STORY" onclick="openModal(6, event)">
-                <div class="card-img-box"><img src="P9.jpg"></div>
-                <div class="card-info-box">
-                    <div>
-                        <div class="tag">PVPVE & WORLD BUILDING</div>
-                        <h3>아크레이더스 PVPVE 분석</h3>
-                        <ul class="card-summary-list">
-                            <li>캐릭터 중심 경쟁 및 PVE 레이드 생태계 구조 심층 분석</li>
-                            <li>부위 파쇄 연출 및 RPG 성장 루프 유기적 검증</li>
-                        </ul>
-                    </div>
-                    <div class="card-more-btn">INSPECT MATCH LOG ▶</div>
-                </div>
-            </div>
-
-            <div class="project-card" data-cat="BM" onclick="openModal(7, event)">
-                <div class="card-img-box"><img src="P6_1.PNG"></div>
-                <div class="card-info-box">
-                    <div>
-                        <div class="tag">BALANCE SIMULATOR</div>
-                        <h3>밸런스 시뮬레이터</h3>
-                        <ul class="card-summary-list">
-                            <li>정규분포 기반 크리티컬/회피 산출 통계 전투 로직 구현</li>
-                            <li>수치 변경 시 지표 자동 연동으로 검토 시간 70% 절감</li>
-                        </ul>
-                    </div>
-                    <div class="card-more-btn">INSPECT MATCH LOG ▶</div>
-                </div>
-            </div>
-
-            <div class="project-card" data-cat="STORY" onclick="openModal(8, event)">
-                <div class="card-img-box"><img src="P8.png"></div>
-                <div class="card-info-box">
-                    <div>
-                        <div class="tag">LEVEL DESIGN</div>
-                        <h3>자체 개발 ( 디펜스 게임 )</h3>
-                        <ul class="card-summary-list">
-                            <li>타워 배치가 곧 레벨 디자인이 되는 Mazing 경로 시스템 구축</li>
-                            <li>웨이브 별 성장 체계 및 유저 플레이 타임 2시간 이상 검증</li>
-                        </ul>
-                    </div>
-                    <div class="card-more-btn">INSPECT MATCH LOG ▶</div>
-                </div>
-            </div>
-
-            <div class="project-card" data-cat="BM" onclick="openModal(9, event)">
-                <div class="card-img-box"><img src="P5.png"></div>
-                <div class="card-info-box">
-                    <div>
-                        <div class="tag">DATA ANALYTICS</div>
-                        <h3>데이터 기반 분석</h3>
-                        <ul class="card-summary-list">
-                            <li>복합 가중치 입지 모델링을 활용한 타당성 전략 도출</li>
-                            <li>QGIS 기반 데이터 시각화를 통한 정밀 타겟 가이드 수립</li>
-                        </ul>
-                    </div>
-                    <div class="card-more-btn">INSPECT MATCH LOG ▶</div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- 5. PLAYER STATS / LOADOUT -->
-    <div id="loadout-section" class="reveal-section loadout-wrapper">
-        <div class="section-header" style="margin-top:0;">
-            <div class="section-title-box">
-                <span class="pubg-tag-icon">FSF2</span>
-                <h2>APPLICANT STATS & POSITION SKILLS</h2>
-            </div>
-        </div>
-        
-        <div class="loadout-grid">
-            <div class="gear-card">
-                <div class="gear-card-header">
-                    <span class="gear-title"><i class="fas fa-running"></i> FW/MF: CONTENT & FOOTBALL</span>
-                    <span class="gear-lvl">PRO SPEC</span>
-                </div>
-                <div class="gear-skill-list">
-                    <div class="gear-skill-item"><span><i class="fas fa-futbol"></i> 축구/스포츠 게임 이해도</span> <span class="stat-val">LV.3</span></div>
-                    <div class="gear-skill-item"><span><i class="fas fa-chart-line"></i> 라이브 지표 분석</span> <span class="stat-val">LV.3</span></div>
-                    <div class="gear-skill-item"><span><i class="fab fa-figma"></i> Figma (UI/UX)</span> <span class="stat-val">LV.2</span></div>
-                    <div class="gear-skill-item"><span><i class="fas fa-graduation-cap"></i> 스포츠 모션/규칙 이해</span> <span class="stat-val">LV.3</span></div>
-                </div>
-            </div>
-
-            <div class="gear-card">
-                <div class="gear-card-header">
-                    <span class="gear-title"><i class="fas fa-coins"></i> DF/BM: BM & ITEM TABLE</span>
-                    <span class="gear-lvl">PRO SPEC</span>
-                </div>
-                <div class="gear-skill-list">
-                    <div class="gear-skill-item"><span><i class="fas fa-file-excel"></i> Excel / VBA (테이블 자동화)</span> <span class="stat-val">LV.3</span></div>
-                    <div class="gear-skill-item"><span><i class="fas fa-store"></i> BM 상품 (스킨/패스) 기획</span> <span class="stat-val">LV.2</span></div>
-                    <div class="gear-skill-item"><span><i class="fab fa-jira"></i> Jira & Confluence</span> <span class="stat-val">LV.3</span></div>
-                    <div class="gear-skill-item"><span><i class="fas fa-database"></i> 확률형 경제 시뮬레이션</span> <span class="stat-val">LV.2</span></div>
-                </div>
-            </div>
-
-            <div class="gear-card">
-                <div class="gear-card-header">
-                    <span class="gear-title"><i class="fas fa-headset"></i> GK/DEV: STORY & ENGINE</span>
-                    <span class="gear-lvl">PRO SPEC</span>
-                </div>
-                <div class="gear-skill-list">
-                    <div class="gear-skill-item"><span><i class="fas fa-cubes"></i> 언리얼 5 블루프린트 / 엔진</span> <span class="stat-val">LV.2</span></div>
-                    <div class="gear-skill-item"><span><i class="fas fa-pen-nib"></i> 캐릭터 설정 & 연출/대사 기획</span> <span class="stat-val">LV.2</span></div>
-                    <div class="gear-skill-item"><span><i class="fas fa-gamepad"></i> GameMaker (GML)</span> <span class="stat-val">LV.2</span></div>
-                    <div class="gear-skill-item"><span><i class="fas fa-brain"></i> AI API & QGIS</span> <span class="stat-val">LV.2</span></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 6. MODAL -->
-    <div id="projectModal" class="modal" onclick="closeModal(event)">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <div class="project-header-top">
-                <div id="headerBlur" class="header-bg-blur"></div>
-                <div class="header-info-content">
-                    <span id="modalTag">QUEST TYPE</span>
-                    <h2 id="modalTitle">TITLE</h2>
-                </div>
-                <button class="close-system-btn" onclick="closeModal(event)">[X] EXIT</button>
-            </div>
-            <div id="modalBodyScroll" class="modal-body-scroll">
-                <div class="modal-inner-content">
-                    <div class="game-desc-panel"><p id="modalDesc"></p></div>
-                    <div class="mission-log"><h4>핵심 성과</h4><ul id="modalAchievements"></ul></div>
-                    <div id="assetTabs" class="asset-selector"></div>
-                    <div id="viewerContainer" class="viewer-container"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 7. SCRIPT -->
-    <script>
-        window.onload = function() { typeWriterEffect(); };
-
-        function typeWriterEffect() {
-            const nameTarget = document.getElementById('typing-text');
-            const winnerBanner = document.getElementById('winner-banner');
-            const sloganTarget = document.getElementById('profile-box');
-            const marqueeBg = document.getElementById('marquee-bg');
-            const nameText = "LEE JAE YOUNG";
-            let i = 0;
-
-            function type() {
-                if (i < nameText.length) {
-                    nameTarget.textContent += nameText.charAt(i); 
-                    i++;
-                    setTimeout(type, 100);
-                } else {
-                    setTimeout(() => {
-                        winnerBanner.classList.add('visible');
-                        
-                        setTimeout(() => {
-                            sloganTarget.style.opacity = '1';
-                            setTimeout(() => {
-                                marqueeBg.classList.add('visible');
-                                document.querySelectorAll('.reveal-section').forEach((sec, idx) => {
-                                    setTimeout(() => sec.classList.add('active'), idx * 180);
-                                });
-                            }, 300);
-                        }, 350);
-                    }, 200);
-                }
-            }
-            nameTarget.textContent = ""; type();
-        }
-
-        function filterProjects(cat, btn) {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            const cards = document.querySelectorAll('.project-card');
-            cards.forEach(card => {
-                const cardCat = card.getAttribute('data-cat');
-                if (cat === 'ALL' || cardCat.includes(cat)) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        const projects = [
-            { 
-                title: "FCO 라이브 서비스 개선", tag: "FOOTBALL LIVE SERVICE", 
-                desc: "EA Korea 실무 과정에서 축구 유저 피드백 및 2,000건 이상의 라이브 지표 분석을 통해 수비 메타 고착화를 해결한 프로젝트입니다.", 
-                achievements: "<li><span class='highlight-title'>2,000건 이상의 여론 및 지표 분석</span>유저 피드백과 라이브 지표를 분석하여 '수비 메타 고착화' 원인 규명</li><li><span class='highlight-title'>개선 로직 제안 및 설계</span>수비 AI 과효율을 데이터로 증명하고 공격 루트 다양화 로직 설계</li><li><span class='highlight-title'>패치 영향도 선제 시뮬레이션</span>수치 조정 후 예상되는 유저 만족도 및 메타 변화를 정교하게 예측</li>", 
-                img: "P3.png", assets: [
-                    { type: "pdf", title: "밸런스 개선안", url: "P3_1_개선사항.pdf" }, 
-                    { type: "pdf", title: "기획 분석 보고서", url: "P3_3.pdf", isNarrow: true },
-                    { type: "pdf", title: "타인 플레이 분석", url: "P3_4.pdf", isNarrow: true },
-                    { type: "pdf", title: "영향 분석서", url: "P3_2_게임분석서.pdf", isNarrow: true }
-                ] 
-            },
-            { 
-                title: "FCO 신규 시스템 설계", tag: "FOOTBALL CORE SYSTEM", 
-                desc: "축구 게임 유저의 전술적 니즈를 성장의 재미로 연결하고, 시즌 패스 및 확률형 아이템 보상 BM을 설계한 제안서입니다.", 
-                achievements: "<li><span class='highlight-title'>유기적 선순환 코어 루프 설계</span>수집-조합-성장-시너지가 순환하는 정교한 신규 시스템 구조 기획</li><li><span class='highlight-title'>경제 시뮬레이션 기반 BM 모델링</span>시즌 패스와 확률형 보상 비중을 설계하여 수익성과 유지율 균형 확보</li><li><span class='highlight-title'>엔드 게임 콘텐츠 확장 기획</span>최고 레벨 도달 유저에게 지속적 동기를 부여하는 잔존 전략 수립</li>", 
-                img: "P4.png", assets: [{ type: "pdf", title: "신규 제안서", url: "P4_1_신규 시스템 제안서.pdf" }] 
-            },
-            { 
-                title: "던파 라이브 이벤트·BM 분석", tag: "BM & ITEM TABLE", 
-                desc: "Neople Open API 표본 데이터 분석으로 유저 이탈 원인을 규명하고, 후결제 소급 적용형 패스 BM 및 아이템 수급 테이블을 제안한 분석서입니다.", 
-                achievements: "<li><span class='highlight-title'>Open API 기반 세팅 불균형 실증</span>목표 명성 달성률(82.4%) 대비 실질 세팅 완성도(23.1%) 미비로 인한 파티 진입 거부 및 이탈 구조 수치화</li><li><span class='highlight-title'>선순환 차세대 패스 BM 모델링</span>2차 성장 절벽 해소를 위한 후결제 소급 적용 구조 및 인게임 경제 연계 미션 설계</li><li><span class='highlight-title'>사내 DW 기반 데이터 검증 프레임 수립</span>NRU, Retention, 패스 결제 타이밍, 경매장 유통량 정밀 추적 실행 계획 구축</li>", 
-                img: "P10.png", assets: [{ type: "pdf", title: "유료화 분석서", url: "P10_1.pdf", isNarrow: true }] 
-            },
-            { 
-                title: "자체 개발 ( 축구 전략 리듬 )", tag: "SPORTS MECHANICS", 
-                desc: "축구 전술 및 선수 행동 데이터를 리듬 판정 메커니즘과 융합하여 스포츠 규칙을 직관적으로 학습시키는 프로젝트입니다.", 
-                achievements: "<li><span class='highlight-title'>동적 난이도 조절 시스템 설계</span>선수 행동 데이터와 리듬 판정을 연동한 실시간 난이도 조절 로직 구축</li><li><span class='highlight-title'>GML 기반 1인 개발 수행</span>시각 효과 및 판정 연출을 코드로 직접 구현하여 리소스 관리 효율성 확보</li><li><span class='highlight-title'>룰 학습형 재미 설계</span>복잡한 축구 규칙을 리듬 패턴으로 치환하여 유저의 직관적 학습 유도</li>", 
-                img: "P1.png", assets: [
-                    { type: "video", title: "플레이 영상", url: "https://www.youtube.com/embed/F5uLaCbsxe8" }, 
-                    { type: "pdf", title: "컨셉 기획서", url: "P1_2.pdf" }, 
-                    { type: "pdf", title: "화면 설계도", url: "P1_3.pdf" },
-                    { type: "pdf", title: "포스트 모템", url: "P1_4.pdf" }
-                ] 
-            },
-            { 
-                title: "다인 협업 프로젝트", tag: "STORY & DATA MANAGER", 
-                desc: "10인 팀에서 VBA 기반 자동화 데이터 매니저를 제작해 아이템/스펙 결함 0%를 달성하고, 튜토리얼 및 세계관 연출을 담당한 기업 연계 프로젝트입니다.", 
-                achievements: "<li><span class='highlight-title'>VBA 기반 데이터 자동화 도구 제작</span>업무 효율을 30% 개선한 데이터 매니저 제작으로 데이터 관리 결함 및 휴먼 에러 0% 달성</li><li><span class='highlight-title'>사용자 중심 학습 곡선 설계</span>플레이 데이터를 분석하여 이탈을 방지하는 단계별 튜토리얼 및 밸런스 설계</li><li><span class='highlight-title'>Figma 기반 UI/UX 설계</span>직관적인 조작감과 정보 전달력을 고려한 게임 HUD 및 인터페이스 구조 기획</li>", 
-                img: "P2.png", assets: [ 
-                    { type: "video", title: "플레이 영상", url: "https://www.youtube.com/embed/vZwONdPPuOw" }, 
-                    { type: "pdf", title: "보고서", url: "P2_1.pdf" }, 
-                    { type: "pdf", title: "피그마 UX/UI", url: "P2_2.pdf" },
-                    { type: "excel-combined", title: "데이터 입력기", videoUrl: "https://www.youtube.com/embed/ZYoy6ipJgSg", downloadUrl: "./KOKO_Data_Manager.xlsm.xlsm" }, 
-                    { type: "link", title: "상세 기획서", url: "https://www.notion.so/2bedfa2a48818195bbcdc00abec311d2" } 
-                ] 
-            },
-            { 
-                title: "배틀그라운드 신규 총기 기획", tag: "MECHANICS & SIMULATION", 
-                desc: "실제 총기 고증 기반의 메커니즘 설계로 유저 피지컬 한계를 보완하고, 엑셀 시뮬레이터로 무기 상성 최적값을 산출한 기획안입니다.", 
-                achievements: "<li><span class='highlight-title'>데이터 기반 문제 정의</span>이탈률 지표 분석을 통해 초보자의 '중장거리 교전 무력감'을 핵심 이탈 원인으로 도출</li><li><span class='highlight-title'>하이퍼 버스트 시스템 설계</span>실제 총기 고증을 통한 2점사 로직으로 초보자의 물리적 피지컬 한계 기술적 보완</li><li><span class='highlight-title'>시뮬레이터 기반 최적값 도출</span>자체 제작 엑셀 시뮬레이터를 활용하여 데미지 및 TTK 최적값 산출</li>", 
-                img: "P7.png", assets: [
-                    { type: "pdf", title: "기획 제안서", url: "P7_1.pdf" },
-                    { type: "excel-combined", title: "엑셀 시뮬레이터", videoUrl: "https://www.youtube.com/embed/-xaOORJoAKg", downloadUrl: "./AN94_Weapon_Simulator.xlsm" }
-                ] 
-            },
-            { 
-                title: "아크레이더스 PVPVE 분석", tag: "PVPVE & WORLD BUILDING", 
-                desc: "ARC 생태계 및 절차적 부위 파괴 메커니즘 분석을 통해 캐릭터 중심 경쟁 슈터 장르의 연출 및 성장 코어 루프를 도출한 분석서입니다.", 
-                achievements: "<li><span class='highlight-title'>PVEVP 장르적 한계 극복 분석</span>리텐션 방어 요인을 도출하여 PVE 레이드형 재미의 중요성 입증</li><li><span class='highlight-title'>체계적 ARC 레이드 생태계 설계 분석</span>개체별 체급·패턴 다변화, 속성별 디버프 및 약점 상성 메커니즘 심층 도식화</li><li><span class='highlight-title'>절차적 물리 파쇄 & RPG 성장 루프 도출</span>실시간 관절/장갑 파열 피드백과 거점 크래프팅이 연동된 코어 루프 검증</li>", 
-                img: "P9.jpg", assets: [{ type: "pdf", title: "분석 보고서", url: "P9.pdf", isNarrow: true }] 
-            },
-            { 
-                title: "밸런스 시뮬레이터", tag: "BALANCE SIMULATOR", 
-                desc: "통계적 모델을 통해 전투 데이터 및 기댓값을 산출하여 수치검증 정밀도를 높인 시뮬레이션 도구입니다.", 
-                achievements: "<li><span class='highlight-title'>통계 기반 전투 로직 구현</span>정규분포를 활용하여 크리티컬 및 회피가 적용된 기댓값 산출 구현</li><li><span class='highlight-title'>대량 반복 시뮬레이션 수치화</span>자동 반복 테스트를 통해 승률과 기대 턴 수를 데이터로 도출</li><li><span class='highlight-title'>반복 검증 자동화 시스템 구축</span>수치 변경 즉시 결과가 연동되어 검토 시간을 70% 절감</li>", 
-                img: "P6_1.PNG", assets: [ { type: "excel-combined", title: "시뮬레이터 파일", videoUrl: "https://www.youtube.com/embed/1uGaO8PXr3k", downloadUrl: "./Weapon_Balance_Simulator.xlsm.xlsm" }, { type: "pdf", title: "설계 기획서", url: "P6_1_1.pdf" } ] 
-            },
-            { 
-                title: "자체 개발 ( 디펜스 게임 )", tag: "LEVEL DESIGN", 
-                desc: "실시간 Mazing 경로 생성 중심의 전략 디펜스 게임으로, 엑셀 시뮬레이션을 활용한 웨이브 밸런싱 최적화를 진행한 프로젝트입니다.", 
-                achievements: "<li><span class='highlight-title'>유동적 경로 설계 시스템 구축</span>타워 배치가 곧 레벨 디자인이 되는 실시간 경로 변경 로직 구현</li><li><span class='highlight-title'>시뮬레이션 기반 밸런스 최적화</span>Excel 시뮬레이션을 도입하여 웨이브별 체력과 성장 체계 설계</li><li><span class='highlight-title'>유저 몰입도 및 게임성 검증</span>패치 후 테스트 결과 30웨이브 이상 고층 공략 도전을 유도하여 2시간 이상 몰입 기록</li>", 
-                img: "P8.png", assets: [
-                    { type: "video", title: "플레이 영상", url: "https://www.youtube.com/embed/ZRdI9KmiHtA" }, 
-                    { type: "pdf", title: "컨셉 기획서", url: "P8_1.pdf" }, 
-                    { type: "pdf", title: "포스트 모템", url: "P8_2.pdf" }
-                ] 
-            },
-            { 
-                title: "데이터 기반 분석", tag: "DATA ANALYTICS", 
-                desc: "공공 데이터 분석과 QGIS 지도 시각화를 통해 객관적 가중치 모델링 및 타당성 전략을 수립한 데이터 분석 프로젝트입니다.", 
-                achievements: "<li><span class='highlight-title'>복합 가중치 입지 모델링</span>변수를 활용하여 주관을 배제한 최적 입지 우선순위 산출</li><li><span class='highlight-title'>QGIS 기반 입지 타당성 가시화</span>분석 결과를 지도상에 시각화하여 논리적인 타당성 전략 도출</li><li><span class='highlight-title'>지역 밀착형 타겟 홍보 전략</span>데이터 분석 결과를 실무로 연결하여 지역별 가이드라인 수립</li>", 
-                img: "P5.png", assets: [{ type: "pdf", title: "데이터 분석", url: "P5_데이터분석.pdf" }] 
-            }
-        ];
-
-        function openModal(i, e) {
-            if(e) e.stopPropagation();
-            const p = projects[i];
-            const modal = document.getElementById('projectModal');
-            document.getElementById('headerBlur').style.backgroundImage = `url(${p.img})`;
-            document.getElementById('modalTag').innerText = `[ ${p.tag} ]`;
-            document.getElementById('modalTitle').innerText = p.title;
-            document.getElementById('modalDesc').innerText = p.desc;
-            document.getElementById('modalAchievements').innerHTML = p.achievements;
-
-            let viewersHtml = p.assets.map((as, idx) => {
-                const isActive = idx === 0 ? 'active' : '';
-                const idSuffix = `${as.title}-${idx}`.replace(/\s+/g, '-');
-                if(as.type === 'video') return `<div class="video-container ${isActive}" id="view-${idSuffix}"><iframe src="${as.url}" allowfullscreen></iframe></div>`;
-                if(as.type === 'link') return `<div class="excel-combined-container ${isActive}" id="view-${idSuffix}"><div class="data-access-card"><p>상세 기획 명세서가 포함된 외부 노션 데이터베이스로 연결합니다.</p><a href="${as.url}" target="_blank" class="btn-pixel">ACCESS DATABASE</a></div></div>`;
-                if(as.type === 'excel-combined') {
-                    return `<div class="excel-combined-container ${isActive}" id="view-${idSuffix}">
-                                <div class="combined-video-frame"><iframe src="${as.videoUrl}" allowfullscreen></iframe></div>
-                                <div class="data-access-card"><p>기획 의도가 담긴 실제 엑셀 시뮬레이션 데이터를 다운로드하세요.</p><a href="${as.downloadUrl}" download class="btn-pixel">DOWNLOAD FILE (.xlsm)</a></div>
-                            </div>`;
-                }
-                return `<iframe class="pdf-viewer ${as.isNarrow?'narrow':''} ${isActive}" id="view-${idSuffix}" src="${as.url}#view=FitH&toolbar=0&navpanes=0"></iframe>`;
-            }).join('');
-
-            document.getElementById('assetTabs').innerHTML = p.assets.map((as, idx) => `<button class="asset-btn ${idx===0?'active':''}" onclick="switchTab(this, '${as.title}-${idx}'.replace(/\\s+/g, '-'), event)">${as.title}</button>`).join('');
-            document.getElementById('viewerContainer').innerHTML = viewersHtml;
-            modal.style.display = 'flex'; document.body.style.overflow = 'hidden'; document.getElementById('modalBodyScroll').scrollTop = 0;
-        }
-
-        function switchTab(btn, idSuffix, e) {
-            if(e) e.stopPropagation();
-            document.querySelectorAll('.asset-btn').forEach(b => b.classList.remove('active'));
-            document.querySelectorAll('.pdf-viewer, .video-container, .excel-combined-container').forEach(v => {
-                v.classList.remove('active'); if(v.classList.contains('excel-combined-container')) v.style.display = 'none';
-            });
-            btn.classList.add('active');
-            const target = document.getElementById(`view-${idSuffix}`);
-            if(target) { target.classList.add('active'); if(target.classList.contains('excel-combined-container')) target.style.display = 'flex'; }
-        }
-
-        function closeModal(e) {
-            if (e && e.target !== document.getElementById('projectModal') && !e.target.classList.contains('close-system-btn')) return;
-            document.getElementById('projectModal').style.display = 'none'; document.body.style.overflow = 'auto';
-        }
-    </script>
-</body>
-</html>
+  <!-- 3. 5v5 (2-1-2 + AI GK) STARTING VI TACTICAL PITCH -->
+  <main class="squad-section" id="squad-pitch-section">
+    <div class="squad-header-bar">
+      <div class="squad-title-wrap">
+        <h2>
+          <span class="squad-badge tactical-font">5v5 · 2-1-2 + GK</span>
+          FREESTYLE STARTING VI
+        </h2>
+        <p class="squad-subhint">5대5 밸런스 포메이션(필드 5인 + AI 골키퍼)에 맞춰 <strong>11개 프로젝트를 6개 핵심 역량 슬롯</strong>
