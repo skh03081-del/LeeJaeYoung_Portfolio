@@ -3,42 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>이재영 | Game Designer Portfolio (5v5 + GK Tactical Six)</title>
+  <title>이재영 | Game Designer Portfolio (5v5 Arcade Arena)</title>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307101E' stroke='%23D4AF37' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2338BDF8' stroke-width='2.5'/%3E%3Cpolygon points='32,19 41,26 37,37 27,37 23,26' fill='%23FBBF24'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080D1A' stroke='%2300E5FF' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23A3FF12' stroke-width='3'/%3E%3Cpolygon points='32,17 43,25 39,38 25,38 21,25' fill='%23FF5526'/%3E%3C/svg%3E">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://skh03081-del.github.io/">
-  <meta property="og:title" content="이재영 | 게임 기획자 포트폴리오 (프리스타일 풋볼 2 맞춤)">
-  <meta property="og:description" content="리얼 축구 Look&Feel 위에 매력적인 BM 상품, 캐릭터 세계관·성우 대본, 무결점 아이템 테이블을 설계하는 기획자 이재영입니다.">
+  <meta property="og:title" content="이재영 | 게임 기획자 포트폴리오 (5v5 + GK)">
+  <meta property="og:description" content="축구 게임의 Look&Feel 위에 매력적인 BM 상품, 컨셉·사운드 연출, 정교한 아이템 테이블을 설계하는 기획자 이재영입니다.">
   <meta property="og:image" content="https://skh03081-del.github.io/S.png">
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
     :root {
-      --bg-dark: #060B14;
-      --bg-panel: #0B1322;
-      --card-bg: #0F1A2C;
-      --card-hover: #16253E;
-      --accent-gold: #FBBF24;
-      --accent-gold-bright: #FDE047;
-      --accent-gold-metal: #D4AF37;
-      --accent-gold-soft: rgba(251, 191, 36, 0.16);
-      --accent-sky: #38BDF8;
-      --accent-sky-soft: rgba(56, 189, 248, 0.15);
-      --accent-green: #10B981;
-      --accent-green-bright: #34D399;
-      --accent-green-soft: rgba(16, 185, 129, 0.16);
-      --accent-red: #FB7185;
+      --bg-dark: #070B16;
+      --bg-panel: #0D1426;
+      --card-bg: #111B30;
+      --card-hover: #172642;
+
+      /* Freestyle Football 2 Street-Stadium Arcade Palette */
+      --arcade-cyan: #00E5FF;
+      --arcade-cyan-soft: rgba(0, 229, 255, 0.16);
+      --arcade-lime: #A3FF12;
+      --arcade-lime-soft: rgba(163, 255, 18, 0.16);
+      --arcade-orange: #FF5526;
+      --arcade-orange-soft: rgba(255, 85, 38, 0.18);
+      --arcade-amber: #FFB800;
+      --arcade-amber-soft: rgba(255, 184, 0, 0.16);
+      --arcade-green: #10F59B;
+
       --text-main: #FFFFFF;
       --text-sub: #E2E8F0;
       --text-muted: #94A3B8;
-      --border-subtle: rgba(255, 255, 255, 0.11);
-      --border-gold: rgba(212, 175, 55, 0.45);
-      --border-sky: rgba(56, 189, 248, 0.42);
+      --border-subtle: rgba(255, 255, 255, 0.13);
+      --border-cyan: rgba(0, 229, 255, 0.48);
+      --border-lime: rgba(163, 255, 18, 0.5);
+      --border-orange: rgba(255, 85, 38, 0.52);
     }
 
     * { box-sizing: border-box; }
@@ -48,21 +51,37 @@
       letter-spacing: -0.015em;
       -webkit-font-smoothing: antialiased;
     }
-    .tactical-font { font-family: 'Chakra Petch', 'Pretendard', sans-serif; }
+    .tactical-font {
+      font-family: 'Chakra Petch', 'Pretendard', sans-serif;
+      font-style: italic;
+    }
+    .arcade-kr-font {
+      font-family: 'Black Han Sans', 'Pretendard', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
     body {
       margin: 0; padding: 0;
       background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 10% 10%, rgba(0, 229, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 90% 12%, rgba(255, 85, 38, 0.12) 0%, transparent 40%);
+      background-size: 22px 22px, 100% 100%, 100% 100%;
       color: var(--text-main);
       line-height: 1.58;
       word-break: keep-all;
       overflow-x: hidden;
     }
 
-    /* 0. INTRO SPLASH */
+    /* 0. ARCADE KICKOFF INTRO SPLASH */
     body.intro-active { overflow: hidden; }
     .intro-splash {
       position: fixed; inset: 0; z-index: 95000;
-      background: radial-gradient(circle at 50% 45%, rgba(22, 59, 122, 0.3) 0%, rgba(6, 11, 20, 0.98) 65%), var(--bg-dark);
+      background:
+        radial-gradient(circle at 22% 30%, rgba(0, 229, 255, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 78% 35%, rgba(255, 85, 38, 0.25) 0%, transparent 45%),
+        linear-gradient(160deg, #060A14 0%, #0D162B 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 14px; padding: 24px; cursor: pointer;
       opacity: 1; visibility: visible;
@@ -70,21 +89,26 @@
     }
     .intro-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .intro-kicker-badge {
-      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em;
-      color: var(--accent-gold); background: rgba(212, 175, 55, 0.12);
-      border: 1px solid var(--border-gold); padding: 6px 16px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 800; letter-spacing: 0.14em;
+      color: #05101A; background: linear-gradient(90deg, var(--arcade-cyan) 0%, var(--arcade-lime) 100%);
+      padding: 5px 18px; transform: skewX(-10deg);
+      box-shadow: 0 4px 18px rgba(0, 229, 255, 0.35);
     }
     .intro-typing-title {
-      margin: 0; font-size: clamp(2.1rem, 4.8vw, 3.8rem); font-weight: 800; color: #FFFFFF;
-      letter-spacing: 3px; line-height: 1.18; text-align: center; user-select: none;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+      margin: 0; font-size: clamp(2.3rem, 5.2vw, 4.1rem); font-weight: 800; color: #FFFFFF;
+      letter-spacing: 3px; line-height: 1.15; text-align: center; user-select: none;
+      text-shadow: -3px 3px 0px var(--arcade-orange), 3px -2px 0px rgba(0, 229, 255, 0.7);
     }
-    .intro-gold-line { width: 180px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-gold), transparent); }
-    .intro-skip-hint { margin-top: 8px; font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
-    .top-hud-bar { opacity: 1; transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .intro-neon-line {
+      width: 220px; height: 4px; transform: skewX(-20deg);
+      background: linear-gradient(90deg, var(--arcade-orange), var(--arcade-amber), var(--arcade-lime), var(--arcade-cyan));
+    }
+    .intro-skip-hint { margin-top: 8px; font-size: 0.78rem; color: var(--text-sub); font-weight: 700; }
+
+    .top-hud-bar { opacity: 1; transition: opacity 0.55s ease; }
     .hero-intro, .squad-section, .capabilities-section, .site-footer {
       opacity: 1; transform: none;
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
     body.intro-active .top-hud-bar { opacity: 0; pointer-events: none; }
     body.intro-active .hero-intro, body.intro-active .squad-section,
@@ -92,177 +116,202 @@
       opacity: 0; transform: translateY(16px); pointer-events: none;
     }
 
-    /* 1. TOP HUD BAR */
+    /* 1. TOP ARCADE HUD BAR */
     .top-hud-bar {
-      position: sticky; top: 0; z-index: 8000; width: 100%; height: 54px;
-      background: rgba(6, 11, 20, 0.94); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-gold);
+      position: sticky; top: 0; z-index: 8000; width: 100%; height: 56px;
+      background: rgba(7, 11, 22, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--arcade-cyan);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 24px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      padding: 0 26px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
     }
-    .hud-nav { display: flex; align-items: center; gap: 20px; }
-    .hud-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1rem; color: #FFFFFF; text-decoration: none; }
-    .hud-brand i { color: var(--accent-gold); }
-    .hud-links { display: flex; align-items: center; gap: 16px; }
-    .hud-links a { color: var(--text-sub); text-decoration: none; font-size: 0.84rem; font-weight: 700; transition: color 0.2s; }
-    .hud-links a:hover { color: var(--accent-gold); }
-    .hud-badges { display: flex; align-items: center; gap: 8px; }
-    .hud-fsf2-btn {
-      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-      border: 1px solid #A7F3D0; color: #03150E;
-      font-size: 0.77rem; font-weight: 900; padding: 5px 12px; border-radius: 5px;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      box-shadow: 0 2px 12px rgba(16, 185, 129, 0.35); transition: all 0.18s;
+    .hud-nav { display: flex; align-items: center; gap: 22px; }
+    .hud-brand {
+      display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.08rem;
+      color: #FFFFFF; text-decoration: none; letter-spacing: 0.5px;
     }
-    .hud-fsf2-btn:hover { background: #34D399; transform: translateY(-1px); }
+    .hud-ball-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--arcade-orange) 0%, var(--arcade-amber) 50%, var(--arcade-cyan) 100%);
+      color: #070B16; display: inline-flex; align-items: center; justify-content: center; font-size: 0.88rem;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+    }
+    .hud-links { display: flex; align-items: center; gap: 18px; }
+    .hud-links a { color: var(--text-sub); text-decoration: none; font-size: 0.86rem; font-weight: 800; transition: color 0.18s; }
+    .hud-links a:hover { color: var(--arcade-lime); }
+    .hud-badges { display: flex; align-items: center; gap: 9px; }
     .hud-portfolio-btn {
-      background: linear-gradient(135deg, var(--accent-gold) 0%, #EAB308 100%);
-      border: 1px solid var(--accent-gold-bright); color: #090D16;
-      font-size: 0.77rem; font-weight: 800; padding: 5px 11px; border-radius: 5px;
+      background: linear-gradient(135deg, var(--arcade-orange) 0%, #FF7B00 100%);
+      border: 1px solid #FFD0B5; color: #FFFFFF;
+      font-size: 0.78rem; font-weight: 800; padding: 6px 14px;
+      transform: skewX(-8deg); border-radius: 4px;
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      transition: all 0.18s; box-shadow: 0 2px 12px rgba(251, 191, 36, 0.28);
+      transition: all 0.18s; box-shadow: 0 4px 14px rgba(255, 85, 38, 0.38);
     }
-    .hud-portfolio-btn:hover { background: var(--accent-gold-bright); }
+    .hud-portfolio-btn:hover { transform: skewX(-8deg) translateY(-1px); filter: brightness(1.1); }
+    .hud-stat-pill {
+      background: rgba(17, 27, 48, 0.95); border: 1px solid var(--border-subtle);
+      padding: 4px 11px; transform: skewX(-8deg); border-radius: 4px;
+      font-size: 0.74rem; font-weight: 800; color: var(--text-muted);
+    }
+    .hud-stat-pill strong { color: var(--arcade-lime); margin-left: 5px; }
     .hud-contact-btn {
-      background: var(--accent-sky-soft); border: 1px solid var(--border-sky); color: var(--accent-sky);
-      font-size: 0.75rem; font-weight: 800; padding: 5px 11px; border-radius: 5px;
+      background: var(--arcade-cyan-soft); border: 1px solid var(--border-cyan); color: var(--arcade-cyan);
+      font-size: 0.76rem; font-weight: 800; padding: 5px 12px; border-radius: 4px; transform: skewX(-8deg);
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
     }
-    .hud-contact-btn:hover { background: var(--accent-sky); color: #061220; }
+    .hud-contact-btn:hover { background: var(--arcade-cyan); color: #05111D; }
 
-    /* 2. HERO SECTION */
+    /* 2. STREET-STADIUM HERO SECTION */
     .hero-intro {
-      position: relative; width: 100%; overflow: hidden; padding: 34px 24px 32px;
-      border-bottom: 2px solid var(--accent-gold-metal);
+      position: relative; width: 100%; overflow: hidden; padding: 36px 24px 34px;
+      border-bottom: 3px solid var(--arcade-orange);
       background:
-        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.13) 0%, transparent 46%),
-        radial-gradient(circle at 82% 28%, rgba(212, 175, 55, 0.11) 0%, transparent 46%),
-        linear-gradient(180deg, #0C1729 0%, #060B14 100%);
+        radial-gradient(circle at 14% 18%, rgba(0, 229, 255, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 86% 22%, rgba(255, 85, 38, 0.24) 0%, transparent 44%),
+        radial-gradient(circle at 50% 100%, rgba(163, 255, 18, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #0E1830 0%, #070B16 100%);
     }
-    .hero-marquee { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.13; overflow: hidden; }
+    /* Diagonal Arcade Speed Stripes Overlay */
+    .hero-intro::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background: repeating-linear-gradient(
+        -55deg,
+        transparent 0px,
+        transparent 48px,
+        rgba(255, 255, 255, 0.018) 48px,
+        rgba(255, 255, 255, 0.018) 50px
+      );
+    }
+    .hero-marquee { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.14; overflow: hidden; }
     .marquee-track { display: flex; width: max-content; height: 100%; animation: heroScroll 65s linear infinite; }
     .marquee-item { width: 400px; height: 340px; flex-shrink: 0; }
-    .marquee-item img { width: 100%; height: 100%; object-fit: cover; filter: blur(1.5px) brightness(0.52); }
+    .marquee-item img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.15) saturate(1.25) brightness(0.5); }
     @keyframes heroScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
     .hero-container {
-      position: relative; z-index: 3; max-width: 1310px; margin: 0 auto;
-      display: grid; grid-template-columns: minmax(0, 700px) minmax(0, 545px);
-      justify-content: center; gap: 18px; align-items: center;
+      position: relative; z-index: 3; max-width: 1320px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 700px) minmax(0, 550px);
+      justify-content: center; gap: 20px; align-items: center;
     }
     .profile-badge {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: linear-gradient(90deg, var(--accent-gold) 0%, #EAB308 100%);
-      color: #090E17; font-size: 0.74rem; font-weight: 800; padding: 4px 13px;
-      border-radius: 3px; letter-spacing: 0.05em; margin-bottom: 10px;
-      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.24);
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(90deg, var(--arcade-orange) 0%, #FF8800 100%);
+      color: #FFFFFF; font-size: 0.76rem; font-weight: 900; padding: 5px 15px;
+      transform: skewX(-10deg); border-radius: 3px; letter-spacing: 0.06em; margin-bottom: 12px;
+      box-shadow: 4px 4px 0px rgba(0, 229, 255, 0.5);
     }
     .hero-name-en {
-      margin: 0; font-size: 2.35rem; font-weight: 800; color: #FFFFFF;
-      letter-spacing: 2px; line-height: 1.15; text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+      margin: 0; font-size: 2.55rem; font-weight: 800; color: #FFFFFF;
+      letter-spacing: 2px; line-height: 1.12;
+      text-shadow: -3px 3px 0px rgba(255, 85, 38, 0.85), 0 8px 24px rgba(0, 0, 0, 0.8);
     }
-    .cursor-blink { color: var(--accent-gold); animation: blinkCursor 0.85s step-end infinite; }
+    .cursor-blink { color: var(--arcade-lime); animation: blinkCursor 0.85s step-end infinite; }
     @keyframes blinkCursor { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
     .hero-slogan-box {
-      margin-top: 10px; display: inline-flex; align-items: center; gap: 10px;
-      background: rgba(13, 23, 39, 0.95); border: 1px solid var(--border-sky);
-      border-left: 4px solid var(--accent-sky); padding: 8px 16px; border-radius: 4px;
-      font-size: 0.95rem; font-weight: 700; color: #FFFFFF;
+      margin-top: 12px; display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(13, 23, 44, 0.94); border: 1.5px solid var(--border-cyan);
+      border-left: 5px solid var(--arcade-lime); padding: 9px 16px; border-radius: 4px;
+      font-size: 0.96rem; font-weight: 700; color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
     }
-    .hero-slogan-box span { color: var(--accent-sky); }
+    .hero-slogan-box span { color: var(--arcade-cyan); font-weight: 800; }
+
     .fc-career-strip { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
     .fc-career-pill {
       display: inline-flex; align-items: center; gap: 7px;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18) 0%, rgba(15, 26, 44, 0.95) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.55); color: #FEF3C7;
-      font-size: 0.81rem; font-weight: 700; padding: 6px 12px; border-radius: 6px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      background: rgba(16, 28, 52, 0.92);
+      border: 1.5px solid rgba(163, 255, 18, 0.45); color: #F1F5F9;
+      font-size: 0.82rem; font-weight: 700; padding: 6px 13px; border-radius: 5px;
+      transform: skewX(-6deg);
     }
-    .fc-career-pill i { color: var(--accent-gold); font-size: 0.85rem; }
-    .fc-career-pill strong { color: #FDE047; font-weight: 800; }
+    .fc-career-pill i { color: var(--arcade-lime); font-size: 0.86rem; }
+    .fc-career-pill strong { color: var(--arcade-lime); font-weight: 800; }
+
     .hero-bio-text {
-      margin: 14px 0 0 0; font-size: 0.94rem; color: var(--text-sub);
-      line-height: 1.7; width: 100%; display: flex; flex-direction: column; gap: 8px;
+      margin: 14px 0 0 0; font-size: 0.95rem; color: var(--text-sub);
+      line-height: 1.72; width: 100%; display: flex; flex-direction: column; gap: 8px;
     }
     .hero-bio-text .bio-para { margin: 0; }
     .hero-bio-text strong { color: #FFFFFF; font-weight: 800; }
-    .hero-bio-text .gold-hl { color: #FDE047; font-weight: 800; }
-    .hero-action-row { margin-top: 16px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
-    .btn-open-fsf2-spec {
-      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
-      color: #03150E; border: 2px solid #A7F3D0; border-radius: 8px;
-      padding: 10px 18px; font-size: 0.9rem; font-weight: 900; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 8px;
-      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.42); transition: all 0.2s ease;
-    }
-    .btn-open-fsf2-spec:hover {
-      background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
-      transform: translateY(-2px); box-shadow: 0 10px 26px rgba(52, 211, 153, 0.55);
-    }
-    .btn-open-portfolio-pdf {
-      background: linear-gradient(135deg, #163B7A 0%, #1E40AF 100%);
-      color: #FFFFFF; border: 2px solid var(--accent-gold); border-radius: 8px;
-      padding: 10px 17px; font-size: 0.88rem; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 8px;
-      box-shadow: 0 6px 20px rgba(22, 59, 122, 0.5); transition: all 0.2s ease;
-    }
-    .btn-open-portfolio-pdf i { color: var(--accent-gold); }
-    .btn-open-portfolio-pdf:hover { background: linear-gradient(135deg, #1E4B9B 0%, #2563EB 100%); }
-    .btn-scroll-squad {
-      background: rgba(255, 255, 255, 0.06); color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px;
-      padding: 10px 15px; font-size: 0.86rem; font-weight: 700; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 7px; transition: all 0.18s;
-    }
-    .btn-scroll-squad:hover { border-color: var(--accent-sky); background: var(--accent-sky-soft); }
+    .hero-bio-text .neon-hl { color: var(--arcade-cyan); font-weight: 800; }
 
+    .hero-action-row { margin-top: 18px; display: flex; align-items: center; gap: 11px; flex-wrap: wrap; }
+    .btn-open-portfolio-pdf {
+      background: linear-gradient(135deg, var(--arcade-orange) 0%, #FF7700 100%);
+      color: #FFFFFF; border: 2px solid #FFE4D6; border-radius: 6px;
+      padding: 11px 22px; font-size: 0.93rem; font-weight: 900; cursor: pointer;
+      transform: skewX(-8deg);
+      display: inline-flex; align-items: center; gap: 9px;
+      box-shadow: 5px 5px 0px var(--arcade-cyan), 0 10px 24px rgba(255, 85, 38, 0.4);
+      transition: all 0.18s ease;
+    }
+    .btn-open-portfolio-pdf:hover {
+      transform: skewX(-8deg) translate(-2px, -2px);
+      box-shadow: 7px 7px 0px var(--arcade-lime), 0 12px 28px rgba(255, 85, 38, 0.55);
+    }
+    .btn-scroll-squad {
+      background: rgba(0, 229, 255, 0.1); color: #FFFFFF;
+      border: 1.5px solid var(--arcade-cyan); border-radius: 6px;
+      padding: 11px 18px; font-size: 0.89rem; font-weight: 800; text-decoration: none;
+      transform: skewX(-8deg);
+      display: inline-flex; align-items: center; gap: 8px; transition: all 0.18s;
+    }
+    .btn-scroll-squad:hover { background: var(--arcade-cyan); color: #06101E; }
+
+    /* CAREER CARD (STREET LOCKER PANEL) */
     .career-profile-card {
-      background: rgba(13, 22, 37, 0.95); border: 1px solid rgba(255, 255, 255, 0.15);
-      border-top: 3px solid var(--accent-gold); border-radius: 11px; padding: 16px 20px;
-      backdrop-filter: blur(10px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(165deg, rgba(16, 27, 49, 0.96) 0%, rgba(10, 17, 32, 0.98) 100%);
+      border: 1.5px solid rgba(0, 229, 255, 0.32);
+      border-top: 4px solid var(--arcade-cyan);
+      border-radius: 12px; padding: 16px 20px;
+      box-shadow: 8px 8px 0px rgba(255, 85, 38, 0.25), 0 16px 36px rgba(0, 0, 0, 0.65);
     }
     .cp-header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding-bottom: 10px; margin-bottom: 11px; border-bottom: 1px solid var(--border-subtle);
     }
-    .cp-header-title { font-size: 0.86rem; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; gap: 7px; }
-    .cp-header-title i { color: var(--accent-gold); }
-    .cp-exp-badge { font-size: 0.72rem; font-weight: 800; color: #090D14; background: var(--accent-gold); padding: 2px 9px; border-radius: 4px; }
+    .cp-header-title { font-size: 0.88rem; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; gap: 7px; }
+    .cp-header-title i { color: var(--arcade-cyan); }
+    .cp-exp-badge {
+      font-size: 0.72rem; font-weight: 900; color: #06101C;
+      background: var(--arcade-lime); padding: 2px 10px; border-radius: 3px; transform: skewX(-8deg);
+    }
     .cp-timeline { display: flex; flex-direction: column; gap: 7px; margin-bottom: 11px; }
     .cp-item {
       display: flex; align-items: flex-start; gap: 10px;
-      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 7px; padding: 7px 11px;
     }
     .cp-item.current-career {
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.15) 0%, rgba(255, 255, 255, 0.03) 100%);
-      border-color: rgba(251, 191, 36, 0.52);
+      background: linear-gradient(90deg, rgba(255, 85, 38, 0.16) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border-color: rgba(255, 85, 38, 0.55);
     }
     .cp-item.highlight-career {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.13) 0%, rgba(255, 255, 255, 0.03) 100%);
-      border-color: rgba(56, 189, 248, 0.42);
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border-color: rgba(0, 229, 255, 0.45);
     }
-    .cp-item.solo-career {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
-      border-color: rgba(52, 211, 153, 0.36);
+    .cp-item.dev-career {
+      background: linear-gradient(90deg, rgba(163, 255, 18, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border-color: rgba(163, 255, 18, 0.38);
     }
     .cp-tag {
-      font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 4px;
-      flex-shrink: 0; margin-top: 2px; min-width: 54px; text-align: center;
+      font-size: 0.68rem; font-weight: 900; padding: 2px 7px; border-radius: 3px;
+      flex-shrink: 0; margin-top: 2px; min-width: 56px; text-align: center; transform: skewX(-6deg);
     }
-    .cp-tag.now { background: var(--accent-gold); color: #090D14; }
-    .cp-tag.work { background: var(--accent-sky); color: #051322; }
-    .cp-tag.solo { background: rgba(16, 185, 129, 0.2); color: var(--accent-green-bright); border: 1px solid rgba(52, 211, 153, 0.48); }
-    .cp-tag.edu { background: rgba(56, 189, 248, 0.16); color: var(--accent-sky); border: 1px solid rgba(56, 189, 248, 0.38); }
-    .cp-tag.univ { background: rgba(255, 255, 255, 0.1); color: var(--text-sub); }
+    .cp-tag.now { background: var(--arcade-orange); color: #FFFFFF; }
+    .cp-tag.work { background: var(--arcade-cyan); color: #04121F; }
+    .cp-tag.dev { background: rgba(163, 255, 18, 0.2); color: var(--arcade-lime); border: 1px solid rgba(163, 255, 18, 0.5); }
+    .cp-tag.edu { background: rgba(0, 229, 255, 0.16); color: var(--arcade-cyan); border: 1px solid rgba(0, 229, 255, 0.4); }
+    .cp-tag.univ { background: rgba(255, 255, 255, 0.12); color: var(--text-sub); }
     .cp-body { flex: 1; min-width: 0; }
     .cp-top-line { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .cp-body strong { font-size: 0.88rem; color: #FFFFFF; font-weight: 800; }
-    .cp-period { font-family: 'Chakra Petch', sans-serif; font-size: 0.75rem; font-weight: 700; color: var(--accent-gold); }
-    .cp-period.live-dot { color: var(--accent-green-bright); display: inline-flex; align-items: center; gap: 5px; }
+    .cp-period { font-family: 'Chakra Petch', sans-serif; font-size: 0.75rem; font-weight: 700; color: var(--arcade-amber); }
+    .cp-period.live-dot { color: var(--arcade-lime); display: inline-flex; align-items: center; gap: 5px; }
     .cp-period.live-dot::before {
       content: ""; width: 7px; height: 7px; border-radius: 50%;
-      background: var(--accent-green-bright); box-shadow: 0 0 8px var(--accent-green-bright); display: inline-block;
+      background: var(--arcade-lime); box-shadow: 0 0 8px var(--arcade-lime); display: inline-block;
     }
     .cp-desc { font-size: 0.78rem; color: var(--text-muted); display: block; margin-top: 2px; line-height: 1.4; }
     .cp-contact-row {
@@ -274,241 +323,287 @@
       color: var(--text-sub); border-radius: 6px; padding: 7px 10px; font-size: 0.78rem; font-weight: 700;
       cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px; transition: all 0.18s;
     }
-    .contact-copy-btn:hover { border-color: var(--accent-gold); background: var(--accent-gold-soft); color: #FFFFFF; }
+    .contact-copy-btn:hover { border-color: var(--arcade-cyan); background: var(--arcade-cyan-soft); color: #FFFFFF; }
     .contact-copy-btn span { display: inline-flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .contact-copy-btn i.lead-ic { color: var(--accent-sky); }
+    .contact-copy-btn i.lead-ic { color: var(--arcade-cyan); }
     .contact-copy-btn i.copy-ic { color: var(--text-muted); font-size: 0.72rem; }
 
-    /* 3. 5v5 + GK (2-1-2) TACTICAL PITCH */
-    .squad-section { max-width: 1400px; margin: 26px auto 54px; padding: 0 20px; scroll-margin-top: 58px; }
-    .squad-header-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
-    .squad-title-wrap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-    .squad-title-wrap h2 { margin: 0; font-size: 1.36rem; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; gap: 9px; }
-    .squad-badge { font-size: 0.75rem; font-weight: 800; background: var(--accent-gold); color: #090D14; padding: 3px 10px; border-radius: 4px; }
-    .squad-subhint { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+    /* 3. FREESTYLE 5v5 + GK ARCADE ARENA SECTION */
+    .squad-section { max-width: 1400px; margin: 30px auto 56px; padding: 0 20px; scroll-margin-top: 62px; }
+    .squad-header-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .squad-title-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .squad-title-wrap h2 { margin: 0; font-size: 1.45rem; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; gap: 10px; }
+    .squad-badge {
+      font-size: 0.8rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--arcade-cyan) 0%, var(--arcade-lime) 100%);
+      color: #05101A; padding: 4px 12px; border-radius: 3px; transform: skewX(-10deg);
+    }
+    .squad-subhint { margin: 0; font-size: 0.86rem; color: var(--text-sub); }
     .view-controls { display: flex; align-items: center; gap: 8px; }
     .view-toggle-btn {
-      background: var(--card-bg); border: 1px solid var(--border-subtle); color: var(--text-sub);
-      padding: 7px 14px; border-radius: 7px; font-size: 0.83rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
+      background: var(--card-bg); border: 1.5px solid var(--border-subtle); color: var(--text-sub);
+      padding: 7px 15px; border-radius: 5px; transform: skewX(-8deg); font-size: 0.83rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
     }
-    .view-toggle-btn:hover { border-color: var(--accent-gold); color: #FFFFFF; }
-    .view-toggle-btn.active { background: var(--accent-gold); color: #090D14; border-color: var(--accent-gold); font-weight: 800; }
+    .view-toggle-btn:hover { border-color: var(--arcade-cyan); color: #FFFFFF; }
+    .view-toggle-btn.active {
+      background: var(--arcade-cyan); color: #05111E; border-color: #FFFFFF;
+      box-shadow: 3px 3px 0px var(--arcade-orange);
+    }
 
+    /* ARCADE FILTER BAR */
     .spotlight-filter-bar {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      background: rgba(15, 26, 44, 0.88); border: 1px solid var(--border-subtle);
-      border-radius: 10px; padding: 8px 14px; margin-bottom: 14px;
+      background: linear-gradient(90deg, rgba(16, 27, 50, 0.95) 0%, rgba(12, 20, 38, 0.95) 100%);
+      border: 1.5px solid rgba(0, 229, 255, 0.25); border-left: 5px solid var(--arcade-orange);
+      border-radius: 8px; padding: 9px 15px; margin-bottom: 16px;
     }
-    .sf-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .sf-label { font-size: 0.75rem; font-weight: 800; color: var(--accent-gold); margin-right: 4px; display: inline-flex; align-items: center; gap: 6px; }
-    .sf-divider { width: 1px; height: 16px; background: rgba(255, 255, 255, 0.16); margin: 0 3px; }
+    .sf-pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .sf-label { font-size: 0.78rem; font-weight: 900; color: var(--arcade-amber); margin-right: 4px; display: inline-flex; align-items: center; gap: 6px; }
+    .sf-divider { width: 1px; height: 16px; background: rgba(255, 255, 255, 0.18); margin: 0 3px; }
     .sf-btn {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-sub); font-size: 0.79rem; font-weight: 700; padding: 5px 11px;
-      border-radius: 999px; cursor: pointer; transition: all 0.18s;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-sub); font-size: 0.79rem; font-weight: 800; padding: 5px 12px;
+      border-radius: 4px; transform: skewX(-6deg); cursor: pointer; transition: all 0.16s;
     }
-    .sf-btn:hover { border-color: var(--accent-sky); color: #FFFFFF; }
+    .sf-btn:hover { border-color: var(--arcade-cyan); color: #FFFFFF; }
     .sf-btn.active {
-      background: var(--accent-sky); color: #051322; border-color: var(--accent-sky);
-      font-weight: 800; box-shadow: 0 0 14px rgba(56, 189, 248, 0.32);
+      background: var(--arcade-orange); color: #FFFFFF; border-color: #FFD7C9;
+      box-shadow: 3px 3px 0px var(--arcade-cyan);
     }
-    .sf-btn.team-filter-btn { border-color: rgba(52, 211, 153, 0.42); color: #A7F3D0; }
+    .sf-btn.team-filter-btn { border-color: rgba(163, 255, 18, 0.5); color: var(--arcade-lime); }
     .sf-btn.team-filter-btn.active {
-      background: var(--accent-green-bright); color: #041A11; border-color: var(--accent-green-bright);
-      box-shadow: 0 0 14px rgba(52, 211, 153, 0.38);
+      background: var(--arcade-lime); color: #071404; border-color: #FFFFFF;
+      box-shadow: 3px 3px 0px var(--arcade-cyan);
     }
-    .sf-btn.solo-filter-btn { border-color: rgba(56, 189, 248, 0.38); }
     .sf-right-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .viewed-progress-pill {
       display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.13);
-      padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 12px; border-radius: 4px; transform: skewX(-6deg);
+      font-size: 0.76rem; font-weight: 800; color: var(--text-sub);
     }
-    .viewed-progress-pill strong { color: var(--accent-gold); font-family: 'Chakra Petch', sans-serif; }
-    .viewed-reset-btn { background: none; border: none; color: var(--text-muted); font-size: 0.72rem; font-weight: 700; cursor: pointer; padding: 0 2px; text-decoration: underline; }
+    .viewed-progress-pill strong { color: var(--arcade-lime); font-family: 'Chakra Petch', sans-serif; }
+    .viewed-reset-btn { background: none; border: none; color: var(--text-muted); font-size: 0.72rem; font-weight: 700; cursor: pointer; text-decoration: underline; }
     .viewed-reset-btn:hover { color: #FFFFFF; }
 
+    /* STREET-STADIUM 5v5 ARENA COURT */
     .stadium-pitch {
-      position: relative; width: 100%; min-height: 600px;
-      border-radius: 18px; padding: 36px 38px 32px;
-      border: 2px solid var(--border-gold); box-shadow: 0 22px 56px rgba(0, 0, 0, 0.75);
+      position: relative; width: 100%; min-height: 650px;
+      border-radius: 16px; overflow: hidden;
+      border: 3px solid rgba(0, 229, 255, 0.65);
+      box-shadow:
+        0 0 0 1px rgba(255, 85, 38, 0.4),
+        0 24px 60px rgba(0, 0, 0, 0.85),
+        inset 0 0 60px rgba(0, 0, 0, 0.55);
+      display: flex; flex-direction: column;
     }
+
+    /* Stadium Top LED Ribbon Billboard */
+    .arena-led-ribbon {
+      position: relative; z-index: 12;
+      background: linear-gradient(90deg, #090F1E 0%, #16223F 50%, #090F1E 100%);
+      border-bottom: 2px solid var(--arcade-orange);
+      padding: 7px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em;
+    }
+    .led-left { display: inline-flex; align-items: center; gap: 10px; color: #FFFFFF; }
+    .led-live-chip {
+      background: var(--arcade-orange); color: #FFFFFF; padding: 2px 8px;
+      border-radius: 2px; transform: skewX(-10deg); font-weight: 900;
+      box-shadow: 0 0 10px rgba(255, 85, 38, 0.6);
+    }
+    .led-tags { display: inline-flex; align-items: center; gap: 14px; color: var(--arcade-cyan); flex-wrap: wrap; }
+    .led-tags span.lime { color: var(--arcade-lime); }
+    .led-tags span.amber { color: var(--arcade-amber); }
+
+    .arena-court-body {
+      position: relative; flex: 1; padding: 28px 34px 28px;
+      display: flex; align-items: center;
+    }
+
+    /* Vibrant Floodlit Street-Stadium Turf */
     .pitch-turf-backdrop {
-      position: absolute; inset: 0; border-radius: 16px; overflow: hidden; z-index: 0; pointer-events: none;
-      box-shadow: inset 0 0 85px rgba(0, 0, 0, 0.52);
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
       background:
-        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.09) 0%, rgba(3, 12, 8, 0.52) 86%),
-        repeating-linear-gradient(90deg, #0E2D1E 0%, #0E2D1E 6.25%, #123826 6.25%, #123826 12.5%);
+        /* Corner Stadium Floodlights (Cyan left, Sunset Orange right) */
+        radial-gradient(circle at 6% 8%, rgba(0, 229, 255, 0.32) 0%, transparent 36%),
+        radial-gradient(circle at 94% 10%, rgba(255, 102, 36, 0.34) 0%, transparent 38%),
+        radial-gradient(circle at 50% 50%, rgba(163, 255, 18, 0.14) 0%, rgba(5, 16, 14, 0.55) 88%),
+        /* Crisp Vibrant Arcade Grass Stripes */
+        repeating-linear-gradient(
+          90deg,
+          #0E4429 0%,
+          #0E4429 8.333%,
+          #135635 8.333%,
+          #135635 16.666%
+        );
     }
+    /* Halftone Street Texture on Turf */
+    .pitch-turf-backdrop::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
     .pitch-markings-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+    @keyframes neonFlow {
+      to { stroke-dashoffset: -32; }
+    }
+    .tactical-flow-line {
+      animation: neonFlow 1.6s linear infinite;
+    }
+
     .formation-columns {
-      position: relative; z-index: 10; width: 100%; min-height: 528px;
-      display: grid; grid-template-columns: 1.06fr 1fr 1.06fr 0.92fr; align-items: stretch; gap: 18px;
+      position: relative; z-index: 10; width: 100%; min-height: 540px;
+      display: grid; grid-template-columns: 1.06fr 1fr 1.06fr 0.94fr; align-items: stretch; gap: 18px;
     }
     .pitch-col { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .pitch-col:hover { z-index: 100; }
-    .pitch-col.fw-col, .pitch-col.df-col { justify-content: space-between; padding: 18px 0; }
+    .pitch-col.fw-col, .pitch-col.df-col { justify-content: space-between; padding: 14px 0; }
     .pitch-col.mf-col, .pitch-col.gk-col { justify-content: center; }
 
     .pitch-slot { position: relative; z-index: 1; }
     .pitch-slot:hover { z-index: 220; }
 
+    /* ARCADE CHARACTER DRAFT LOCKER CARD */
     .player-card {
-      width: 252px; background: #0F1929; border: 2px solid rgba(255, 255, 255, 0.22);
-      border-radius: 12px; padding: 9px 10px 10px; cursor: pointer; user-select: none;
-      position: relative; top: 0;
-      transition: top 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, opacity 0.22s ease, filter 0.22s ease;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.76); text-align: left;
+      --role-color: var(--arcade-cyan);
+      --role-glow: rgba(0, 229, 255, 0.45);
+      width: 254px;
+      background: linear-gradient(165deg, #13203B 0%, #0A1222 100%);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-top: 4px solid var(--role-color);
+      border-radius: 10px;
+      padding: 9px 10px 10px;
+      cursor: pointer; user-select: none;
+      position: relative;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease, filter 0.2s ease;
+      box-shadow: 6px 6px 0px rgba(4, 9, 18, 0.88), 0 12px 26px rgba(0, 0, 0, 0.72);
+      text-align: left;
     }
-    .player-card.captain-card {
-      background: linear-gradient(165deg, #17263D 0%, #0D1626 100%);
-      border: 2px solid rgba(251, 191, 36, 0.88);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.82), 0 0 18px rgba(251, 191, 36, 0.22);
-    }
+    .player-card.role-fw { --role-color: #FF5526; --role-glow: rgba(255, 85, 38, 0.55); }
+    .player-card.role-mf { --role-color: #A3FF12; --role-glow: rgba(163, 255, 18, 0.52); }
+    .player-card.role-df { --role-color: #00E5FF; --role-glow: rgba(0, 229, 255, 0.55); }
+    .player-card.role-gk { --role-color: #FFB800; --role-glow: rgba(255, 184, 0, 0.55); }
+
     .player-card.team-collab-card {
-      background: linear-gradient(165deg, #112A28 0%, #0D1826 100%);
-      border: 2px solid rgba(52, 211, 153, 0.92);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.84), 0 0 22px rgba(16, 185, 129, 0.3);
+      background: linear-gradient(165deg, #122E2B 0%, #0B1627 100%);
+      border-color: rgba(163, 255, 18, 0.85);
+      box-shadow: 6px 6px 0px rgba(163, 255, 18, 0.28), 0 12px 28px rgba(0, 0, 0, 0.8);
     }
+
     .player-card:hover {
-      top: -5px; background: #16253D; border-color: var(--accent-sky);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.92), 0 0 24px rgba(56, 189, 248, 0.48);
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--role-color);
+      box-shadow: 7px 7px 0px var(--role-color), 0 18px 34px rgba(0, 0, 0, 0.9), 0 0 24px var(--role-glow);
     }
-    .player-card.captain-card:hover {
-      border-color: #FDE047;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.92), 0 0 26px rgba(251, 191, 36, 0.6);
-    }
-    .player-card.team-collab-card:hover {
-      border-color: #6EE7B7;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.92), 0 0 28px rgba(52, 211, 153, 0.65);
-    }
-    .player-card.filter-dimmed { opacity: 0.22; filter: grayscale(0.8); }
+    .player-card.filter-dimmed { opacity: 0.22; filter: grayscale(0.85); }
     .player-card.filter-dimmed:hover { opacity: 0.95; filter: grayscale(0); }
     .player-card.filter-spotlight {
-      border-color: var(--accent-sky);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 22px rgba(56, 189, 248, 0.52);
-    }
-    .player-card.captain-card.filter-spotlight {
-      border-color: #FDE047;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 24px rgba(251, 191, 36, 0.6);
-    }
-    .player-card.team-collab-card.filter-spotlight {
-      border-color: #34D399;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), 0 0 26px rgba(52, 211, 153, 0.68);
+      border-color: var(--role-color);
+      box-shadow: 6px 6px 0px var(--role-color), 0 0 24px var(--role-glow);
     }
 
-    .pc-pos-cluster { display: inline-flex; align-items: center; gap: 5px; }
+    .pc-header-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-bottom: 7px; }
+    .pc-pos-cluster { display: inline-flex; align-items: center; gap: 6px; }
+
+    .pos-badge {
+      font-family: 'Chakra Petch', sans-serif; font-style: italic;
+      font-size: 0.76rem; font-weight: 900;
+      padding: 2px 9px; border-radius: 3px; transform: skewX(-10deg);
+      letter-spacing: 0.5px; line-height: 1.25;
+    }
+    .pos-badge.fw { background: linear-gradient(90deg, #FF4D29, #FF7B00); color: #FFFFFF; }
+    .pos-badge.mf { background: linear-gradient(90deg, #10F59B, #A3FF12); color: #04180D; }
+    .pos-badge.df { background: linear-gradient(90deg, #00E5FF, #38BDF8); color: #031521; }
+    .pos-badge.gk { background: linear-gradient(90deg, #FFB800, #FDE047); color: #1B1100; }
+
     .captain-armband {
-      font-family: 'Chakra Petch', sans-serif; font-size: 0.66rem; font-weight: 800;
-      background: linear-gradient(135deg, #FDE047 0%, #D97706 100%); color: #090D14;
-      padding: 1px 6px; border-radius: 3px; letter-spacing: 0.02em;
-      box-shadow: 0 2px 6px rgba(251, 191, 36, 0.3);
+      font-family: 'Chakra Petch', sans-serif; font-style: italic;
+      font-size: 0.66rem; font-weight: 900;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FFFFFF; padding: 1px 6px; border-radius: 3px; transform: skewX(-8deg);
+    }
+    .doc-badge {
+      font-size: 0.68rem; font-weight: 800; color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 1px 7px; border-radius: 3px;
     }
 
-    .work-type-chip {
-      position: absolute; top: 6px; left: 6px; z-index: 13;
-      font-size: 0.64rem; font-weight: 800; padding: 2px 7px; border-radius: 4px;
-      line-height: 1.25; pointer-events: none; letter-spacing: -0.02em;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+    .pc-thumb {
+      position: relative; width: 100%; height: 114px;
+      background:
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 8px, transparent 8px, transparent 16px),
+        radial-gradient(circle at center, #223859 0%, #09111F 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.16); border-radius: 6px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      padding: 4px; margin-bottom: 8px; transition: border-color 0.18s ease;
     }
-    .work-type-chip.solo { background: rgba(7, 20, 38, 0.92); border: 1px solid rgba(56, 189, 248, 0.72); color: #BAE6FD; }
-    .work-type-chip.solo-dev { background: linear-gradient(135deg, rgba(14, 116, 144, 0.95) 0%, rgba(8, 28, 52, 0.95) 100%); border: 1px solid #38BDF8; color: #F0F9FF; }
-    .work-type-chip.fsf2-new { background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%); border: 1px solid #FEF08A; color: #090D14; font-weight: 900; }
-    .work-type-chip.team { background: linear-gradient(135deg, #10B981 0%, #059669 100%); border: 1px solid #A7F3D0; color: #03160E; font-weight: 900; }
+    .player-card:hover .pc-thumb { border-color: var(--role-color); }
+    .pc-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    /* ONLY SHOWN ON TEAM PROJECT */
+    .work-type-chip.team {
+      position: absolute; top: 6px; left: 6px; z-index: 13;
+      font-size: 0.66rem; font-weight: 900; padding: 3px 8px; border-radius: 3px;
+      background: linear-gradient(90deg, var(--arcade-lime) 0%, #10F59B 100%);
+      border: 1px solid #FFFFFF; color: #04170B;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+      pointer-events: none;
+    }
 
     .viewed-check-chip {
       display: none; position: absolute; bottom: 6px; right: 6px; z-index: 13;
-      background: rgba(6, 18, 32, 0.93); border: 1px solid var(--accent-gold);
-      color: var(--accent-gold); font-size: 0.64rem; font-weight: 800;
-      padding: 1px 7px; border-radius: 4px; pointer-events: none;
+      background: rgba(6, 15, 28, 0.94); border: 1px solid var(--arcade-lime);
+      color: var(--arcade-lime); font-size: 0.64rem; font-weight: 800;
+      padding: 1px 7px; border-radius: 3px; pointer-events: none;
     }
     .player-card.is-viewed .viewed-check-chip { display: inline-flex; align-items: center; gap: 3px; }
 
-    .list-work-chip {
-      display: inline-flex; align-items: center; gap: 4px; margin-left: 6px;
-      font-size: 0.69rem; font-weight: 800; padding: 1px 8px; border-radius: 4px;
+    .pc-title {
+      margin: 0 0 4px 0; font-size: 0.95rem; font-weight: 800; color: #FFFFFF;
+      line-height: 1.28; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .list-work-chip.solo, .list-work-chip.solo-dev, .list-work-chip.fsf2-new {
-      background: var(--accent-sky-soft); border: 1px solid var(--border-sky); color: #BAE6FD;
+    .pc-bottom-line { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .pc-metric { margin: 0; font-size: 0.76rem; font-weight: 700; color: #CBD5E1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pc-arrow {
+      font-family: 'Chakra Petch', sans-serif; font-style: italic;
+      font-size: 0.74rem; font-weight: 900; color: var(--role-color); flex-shrink: 0;
     }
-    .list-work-chip.fsf2-new { background: var(--accent-gold-soft); border-color: var(--accent-gold); color: #FDE68A; }
-    .list-work-chip.team { background: rgba(16, 185, 129, 0.2); border: 1px solid #34D399; color: #6EE7B7; }
-    .list-card .list-viewed-chip {
-      display: none; margin-left: 6px; background: var(--accent-gold-soft);
-      border: 1px solid var(--border-gold); color: var(--accent-gold);
-      font-size: 0.68rem; font-weight: 800; padding: 1px 7px; border-radius: 4px;
-    }
-    .list-card.is-viewed .list-viewed-chip { display: inline-block; }
 
+    /* HOVER CALLOUT TOOLTIP */
     .pc-hover-tooltip {
-      position: absolute; left: -10px; bottom: calc(100% + 8px); width: 272px;
-      background: rgba(8, 14, 24, 0.98); border: 2px solid var(--accent-sky);
-      border-radius: 9px; padding: 10px 12px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.94);
+      position: absolute; left: -10px; bottom: calc(100% + 10px); width: 274px;
+      background: rgba(8, 13, 25, 0.98); border: 2px solid var(--role-color);
+      border-radius: 8px; padding: 10px 12px;
+      box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.85), 0 14px 32px rgba(0, 0, 0, 0.95);
       pointer-events: none; opacity: 0; visibility: hidden;
       transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s; z-index: 300;
       transform: translateY(4px);
     }
-    .player-card.tooltip-below .pc-hover-tooltip { bottom: auto; top: calc(100% + 8px); transform: translateY(-4px); }
-    .player-card.captain-card .pc-hover-tooltip { border-color: var(--accent-gold); }
-    .player-card.team-collab-card .pc-hover-tooltip { border-color: var(--accent-green-bright); }
+    .player-card.tooltip-below .pc-hover-tooltip { bottom: auto; top: calc(100% + 10px); transform: translateY(-4px); }
     .player-card:hover .pc-hover-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
-
-    .tip-sub { display: block; font-size: 0.72rem; font-weight: 800; color: var(--accent-sky); margin-bottom: 3px; }
-    .player-card.captain-card .tip-sub { color: var(--accent-gold); }
-    .player-card.team-collab-card .tip-sub { color: var(--accent-green-bright); }
+    .tip-sub { display: block; font-size: 0.72rem; font-weight: 900; color: var(--role-color); margin-bottom: 3px; }
     .tip-desc { margin: 0; font-size: 0.78rem; color: #F1F5F9; line-height: 1.46; }
-
-    .pc-header-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-bottom: 6px; }
-    .pos-badge {
-      font-family: 'Chakra Petch', sans-serif; font-size: 0.72rem; font-weight: 800;
-      padding: 1px 8px; border-radius: 4px; letter-spacing: 0.4px; line-height: 1.3;
-    }
-    .pos-badge.fw { background: #FB7185; color: #190408; }
-    .pos-badge.mf { background: #34D399; color: #03170C; }
-    .pos-badge.df { background: #38BDF8; color: #041521; }
-    .pos-badge.gk { background: #FBBF24; color: #1A1102; }
-
-    .doc-badge {
-      font-size: 0.68rem; font-weight: 800; color: var(--text-sub);
-      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 1px 7px; border-radius: 4px;
-    }
-    .doc-badge.gold { color: #FDE68A; background: rgba(251, 191, 36, 0.18); border-color: rgba(251, 191, 36, 0.55); }
-
-    .pc-thumb {
-      position: relative; width: 100%; height: 112px;
-      background: radial-gradient(circle at center, #20334C 0%, #09101B 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 7px;
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-      padding: 4px; margin-bottom: 7px; transition: border-color 0.18s ease;
-    }
-    .pc-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .pc-title {
-      margin: 0 0 3px 0; font-size: 0.94rem; font-weight: 800; color: #FFFFFF;
-      line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .pc-bottom-line { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .pc-metric { margin: 0; font-size: 0.76rem; font-weight: 600; color: #E2E8F0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pc-arrow { font-size: 0.72rem; font-weight: 800; color: var(--accent-sky); flex-shrink: 0; }
-    .player-card.captain-card .pc-arrow { color: var(--accent-gold); }
-    .player-card.team-collab-card .pc-arrow { color: var(--accent-green-bright); }
 
     /* 3-B. LIST VIEW */
     .squad-list-view { display: none; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .squad-list-view.active-view { display: grid; }
     .stadium-pitch.hidden-view { display: none; }
     .list-card {
-      background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 11px;
-      display: flex; overflow: hidden; cursor: pointer; position: relative; top: 0;
-      transition: top 0.18s ease, border-color 0.18s ease, background 0.18s ease, opacity 0.2s ease;
-      min-height: 176px;
+      background: var(--card-bg); border: 1.5px solid var(--border-subtle); border-radius: 10px;
+      display: flex; overflow: hidden; cursor: pointer; position: relative;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, opacity 0.2s ease;
+      min-height: 176px; box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.45);
     }
-    .list-card.team-list-card { border-color: rgba(52, 211, 153, 0.48); background: linear-gradient(135deg, rgba(16, 44, 41, 0.65) 0%, var(--card-bg) 100%); }
-    .list-card.filter-dimmed { opacity: 0.28; filter: grayscale(0.7); }
-    .list-card:hover { top: -3px; background: var(--card-hover); border-color: var(--accent-gold); opacity: 1; filter: none; }
+    .list-card.team-list-card { border-color: rgba(163, 255, 18, 0.55); background: linear-gradient(135deg, rgba(16, 48, 42, 0.7) 0%, var(--card-bg) 100%); }
+    .list-card.filter-dimmed { opacity: 0.28; filter: grayscale(0.75); }
+    .list-card:hover { transform: translateY(-3px); background: var(--card-hover); border-color: var(--arcade-cyan); opacity: 1; filter: none; }
     .list-thumb {
-      width: 190px; background: #0A1220; border-right: 1px solid var(--border-subtle);
+      width: 190px; background: #091120; border-right: 1px solid var(--border-subtle);
       display: flex; align-items: center; justify-content: center; padding: 12px; flex-shrink: 0;
     }
     .list-thumb img { max-width: 100%; max-height: 148px; object-fit: contain; }
@@ -516,380 +611,327 @@
     .list-body h3 { margin: 7px 0 6px; font-size: 1.04rem; font-weight: 800; color: #FFFFFF; }
     .list-bullets { margin: 0; padding-left: 16px; font-size: 0.84rem; color: var(--text-sub); line-height: 1.52; }
     .list-bullets li { margin-bottom: 3px; }
+    .list-team-chip {
+      display: inline-flex; align-items: center; gap: 4px; margin-left: 6px;
+      font-size: 0.69rem; font-weight: 900; padding: 2px 8px; border-radius: 3px;
+      background: rgba(163, 255, 18, 0.2); border: 1px solid var(--arcade-lime); color: var(--arcade-lime);
+    }
+    .list-card .list-viewed-chip {
+      display: none; margin-left: 6px; background: var(--arcade-cyan-soft);
+      border: 1px solid var(--border-cyan); color: var(--arcade-cyan);
+      font-size: 0.68rem; font-weight: 800; padding: 1px 7px; border-radius: 3px;
+    }
+    .list-card.is-viewed .list-viewed-chip { display: inline-block; }
 
     /* 4. CAPABILITIES & TOOLKIT */
-    .capabilities-section { max-width: 1400px; margin: 0 auto 68px; padding: 0 20px; scroll-margin-top: 60px; }
+    .capabilities-section { max-width: 1400px; margin: 0 auto 68px; padding: 0 20px; scroll-margin-top: 62px; }
     .cap-role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 16px; }
     .cap-role-card {
-      background: linear-gradient(180deg, #121E33 0%, #0C1524 100%);
-      border: 1px solid var(--border-subtle); border-top: 3px solid var(--accent-sky);
-      border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      background: linear-gradient(180deg, #13203A 0%, #0C1526 100%);
+      border: 1.5px solid var(--border-subtle); border-top: 4px solid var(--arcade-cyan);
+      border-radius: 11px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.45);
     }
-    .cap-role-card.gold-accent { border-top-color: var(--accent-gold); }
-    .cap-role-card.green-accent { border-top-color: var(--accent-green-bright); }
+    .cap-role-card.orange-accent { border-top-color: var(--arcade-orange); }
+    .cap-role-card.lime-accent { border-top-color: var(--arcade-lime); }
     .cap-role-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 11px; border-bottom: 1px solid var(--border-subtle); }
     .cap-role-title-group { display: flex; align-items: center; gap: 10px; }
     .cap-role-icon {
-      width: 36px; height: 36px; border-radius: 8px; background: var(--accent-sky-soft); color: var(--accent-sky);
-      display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 7px; transform: skewX(-6deg);
+      background: var(--arcade-cyan-soft); color: var(--arcade-cyan);
+      display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0;
     }
-    .cap-role-card.gold-accent .cap-role-icon { background: var(--accent-gold-soft); color: var(--accent-gold); }
-    .cap-role-card.green-accent .cap-role-icon { background: var(--accent-green-soft); color: var(--accent-green-bright); }
+    .cap-role-card.orange-accent .cap-role-icon { background: var(--arcade-orange-soft); color: var(--arcade-orange); }
+    .cap-role-card.lime-accent .cap-role-icon { background: var(--arcade-lime-soft); color: var(--arcade-lime); }
     .cap-role-head h3 { margin: 0; font-size: 1.03rem; font-weight: 800; color: #FFFFFF; }
-    .cap-role-sub { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.04em; display: block; }
+    .cap-role-sub { font-size: 0.71rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.05em; display: block; }
     .cap-points-list { display: flex; flex-direction: column; gap: 11px; margin: 0; padding: 0; list-style: none; }
     .cap-points-list li.cap-interactive {
-      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 8px; padding: 10px 12px; cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
     }
-    .cap-points-list li.cap-interactive:hover { background: rgba(56, 189, 248, 0.08); border-color: var(--accent-gold); }
+    .cap-points-list li.cap-interactive:hover {
+      background: rgba(0, 229, 255, 0.09); border-color: var(--arcade-cyan); transform: translateX(3px);
+    }
     .cap-point-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-    .cap-point-head strong { font-size: 0.9rem; color: #FFFFFF; font-weight: 700; }
+    .cap-point-head strong { font-size: 0.9rem; color: #FFFFFF; font-weight: 800; }
     .cap-proof-tag {
-      font-size: 0.69rem; font-weight: 800; color: var(--accent-sky); background: var(--accent-sky-soft);
-      padding: 1px 7px; border-radius: 4px; white-space: nowrap;
+      font-size: 0.69rem; font-weight: 800; color: var(--arcade-cyan); background: var(--arcade-cyan-soft);
+      padding: 1px 7px; border-radius: 3px; white-space: nowrap;
     }
-    .cap-role-card.gold-accent .cap-proof-tag { color: var(--accent-gold); background: var(--accent-gold-soft); }
-    .cap-role-card.green-accent .cap-proof-tag { color: var(--accent-green-bright); background: var(--accent-green-soft); }
+    .cap-role-card.orange-accent .cap-proof-tag { color: #FFB49E; background: var(--arcade-orange-soft); }
+    .cap-role-card.lime-accent .cap-proof-tag { color: var(--arcade-lime); background: var(--arcade-lime-soft); }
     .cap-points-list p { margin: 0; font-size: 0.83rem; color: var(--text-sub); line-height: 1.5; }
     .cap-jump-link {
       margin-top: 6px; font-size: 0.73rem; font-weight: 800; color: var(--text-muted);
       display: flex; align-items: center; justify-content: flex-end; gap: 4px; transition: color 0.16s;
     }
-    .cap-points-list li.cap-interactive:hover .cap-jump-link { color: var(--accent-gold); }
+    .cap-points-list li.cap-interactive:hover .cap-jump-link { color: var(--arcade-lime); }
 
     .toolkit-strip {
-      margin-top: 18px; background: linear-gradient(180deg, #111C2E 0%, #0C1422 100%);
-      border: 1px solid var(--border-subtle); border-radius: 12px; padding: 16px 20px;
-      display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      margin-top: 18px; background: linear-gradient(180deg, #121E34 0%, #0C1424 100%);
+      border: 1.5px solid var(--border-subtle); border-left: 5px solid var(--arcade-cyan);
+      border-radius: 10px; padding: 16px 20px;
+      display: flex; flex-direction: column; gap: 12px;
     }
     .toolkit-header {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle);
     }
-    .toolkit-label { font-size: 0.86rem; font-weight: 800; color: var(--accent-gold); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .toolkit-label { font-size: 0.88rem; font-weight: 800; color: var(--arcade-cyan); display: flex; align-items: center; gap: 8px; }
     .toolkit-sub { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
     .toolkit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
     .tool-pill {
-      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 8px; padding: 10px 14px; display: flex; align-items: center;
-      justify-content: space-between; gap: 10px; min-width: 0; transition: border-color 0.18s ease, background 0.18s ease;
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 7px; padding: 10px 14px; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; min-width: 0; transition: border-color 0.18s ease;
     }
-    .tool-pill:hover { background: rgba(255, 255, 255, 0.06); border-color: var(--border-gold); }
+    .tool-pill:hover { border-color: var(--arcade-lime); }
     .tool-main { display: inline-flex; align-items: center; gap: 9px; font-size: 0.84rem; color: #FFFFFF; font-weight: 800; white-space: nowrap; }
     .tool-main i {
-      width: 26px; height: 26px; border-radius: 6px; background: var(--accent-gold-soft); color: var(--accent-gold);
+      width: 26px; height: 26px; border-radius: 5px; background: var(--arcade-cyan-soft); color: var(--arcade-cyan);
       display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; flex-shrink: 0;
     }
     .tool-role {
-      color: var(--text-sub); font-weight: 600; font-size: 0.76rem;
+      color: var(--text-sub); font-weight: 600; font-size: 0.75rem;
       background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 3px 9px; border-radius: 5px; white-space: nowrap;
+      padding: 3px 9px; border-radius: 4px; white-space: nowrap;
     }
 
-    .site-footer { border-top: 1px solid var(--border-subtle); background: #040810; padding: 24px 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); }
-    .footer-contact-links { margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .site-footer { border-top: 2px solid rgba(0, 229, 255, 0.25); background: #050811; padding: 24px 20px; text-align: center; font-size: 0.82rem; color: var(--text-muted); }
+    .footer-contact-links { margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
     .footer-copy-chip {
       background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle); color: var(--text-sub);
-      padding: 5px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.18s;
+      padding: 6px 13px; border-radius: 5px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.18s;
     }
-    .footer-copy-chip:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .footer-copy-chip:hover { border-color: var(--arcade-cyan); color: var(--arcade-cyan); }
 
-    /* 5. PROJECT MODAL */
+    /* 5. PROJECT DETAIL MODAL */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 99999;
-      background: rgba(3, 6, 12, 0.94); backdrop-filter: blur(8px);
+      background: rgba(3, 6, 14, 0.94); backdrop-filter: blur(8px);
       justify-content: center; align-items: center; padding: 12px; cursor: pointer;
     }
     .modal-backdrop.is-open { display: flex; }
     .modal-panel {
-      background: var(--bg-panel); border: 1px solid var(--border-gold); border-radius: 14px;
+      background: var(--bg-panel); border: 2px solid var(--arcade-cyan); border-radius: 12px;
       width: 100%; max-width: 1480px; height: 94vh; max-height: 1020px;
       display: flex; flex-direction: column; overflow: hidden; cursor: default;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95);
     }
     .modal-top {
-      background: #101A2C; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: #101A30; border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;
       gap: 12px; flex-shrink: 0; flex-wrap: wrap;
     }
     .modal-title-inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
     #modalPosTag {
-      font-size: 0.74rem; font-weight: 800; color: var(--accent-gold);
-      background: var(--accent-gold-soft); border: 1px solid var(--border-gold);
-      padding: 2px 9px; border-radius: 4px;
+      font-size: 0.75rem; font-weight: 900; color: #05111D;
+      background: linear-gradient(90deg, var(--arcade-cyan), var(--arcade-lime));
+      padding: 2px 10px; border-radius: 3px; transform: skewX(-8deg);
     }
     #modalTitle { margin: 0; font-size: 1.15rem; font-weight: 800; color: #FFFFFF; }
     .modal-top-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; flex-wrap: wrap; }
     .pos-nav-cluster {
-      display: inline-flex; align-items: center; background: #080E18;
-      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px; padding: 2px; gap: 2px;
+      display: inline-flex; align-items: center; background: #070D19;
+      border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 6px; padding: 2px; gap: 2px;
     }
     .pos-nav-btn {
       background: transparent; border: none; color: var(--text-sub); font-size: 0.78rem;
-      font-weight: 700; padding: 5px 10px; border-radius: 5px; cursor: pointer; transition: all 0.16s; white-space: nowrap;
+      font-weight: 800; padding: 5px 10px; border-radius: 4px; cursor: pointer; transition: all 0.16s; white-space: nowrap;
     }
-    .pos-nav-btn:hover { background: var(--accent-sky-soft); color: var(--accent-sky); }
+    .pos-nav-btn:hover { background: var(--arcade-cyan-soft); color: var(--arcade-cyan); }
     .pos-nav-idx {
-      font-family: 'Chakra Petch', sans-serif; font-size: 0.78rem; font-weight: 800; color: var(--accent-gold);
+      font-family: 'Chakra Petch', sans-serif; font-size: 0.78rem; font-weight: 800; color: var(--arcade-lime);
       padding: 0 7px; border-left: 1px solid rgba(255, 255, 255, 0.1); border-right: 1px solid rgba(255, 255, 255, 0.1);
     }
     .share-link-btn, .toggle-sidebar-btn {
       background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18);
       color: var(--text-sub); font-size: 0.8rem; font-weight: 700; padding: 6px 12px;
-      border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
+      border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
     }
-    .share-link-btn:hover, .toggle-sidebar-btn:hover { border-color: var(--accent-gold); color: #FFFFFF; }
+    .share-link-btn:hover, .toggle-sidebar-btn:hover { border-color: var(--arcade-cyan); color: #FFFFFF; }
     .modal-close-btn {
-      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #FFFFFF; font-size: 0.84rem; font-weight: 700; padding: 6px 14px; border-radius: 7px; cursor: pointer;
+      background: rgba(255, 85, 38, 0.18); border: 1px solid rgba(255, 85, 38, 0.55);
+      color: #FFFFFF; font-size: 0.84rem; font-weight: 800; padding: 6px 14px; border-radius: 6px; cursor: pointer;
     }
-    .modal-close-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .modal-close-btn:hover { background: var(--arcade-orange); }
 
     .modal-doc-deck {
-      display: none; background: linear-gradient(180deg, #162338 0%, #0F1929 100%);
-      border-bottom: 2px solid var(--accent-gold); padding: 8px 18px 10px; flex-shrink: 0;
+      display: none; background: linear-gradient(180deg, #162440 0%, #0E182B 100%);
+      border-bottom: 2px solid var(--arcade-orange); padding: 8px 18px 10px; flex-shrink: 0;
     }
     .modal-doc-deck.has-multi { display: block; }
     .deck-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .deck-tabs-grid { display: flex; gap: 7px; flex-wrap: wrap; flex: 1; }
     .asset-tab-btn {
-      background: #18273E; border: 1.5px solid rgba(251, 191, 36, 0.45); color: #FFFFFF;
-      padding: 5px 11px; border-radius: 7px; cursor: pointer;
+      background: #182844; border: 1.5px solid rgba(0, 229, 255, 0.35); color: #FFFFFF;
+      padding: 5px 12px; border-radius: 6px; cursor: pointer;
       display: inline-flex; align-items: center; gap: 7px; text-align: left; transition: all 0.18s ease;
     }
-    .asset-tab-btn:hover { background: #213452; border-color: var(--accent-sky); }
+    .asset-tab-btn:hover { background: #21365A; border-color: var(--arcade-cyan); }
     .tab-num-box {
-      width: 21px; height: 21px; border-radius: 5px; background: rgba(251, 191, 36, 0.2);
-      border: 1px solid rgba(251, 191, 36, 0.55); color: var(--accent-gold);
+      width: 21px; height: 21px; border-radius: 4px; background: rgba(0, 229, 255, 0.16);
+      border: 1px solid rgba(0, 229, 255, 0.45); color: var(--arcade-cyan);
       font-family: 'Chakra Petch', sans-serif; font-size: 0.74rem; font-weight: 800;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .tab-main-title { font-size: 0.82rem; font-weight: 800; color: #FFFFFF; }
     .asset-tab-btn.active {
-      background: linear-gradient(135deg, var(--accent-gold) 0%, #EAB308 100%);
-      border-color: #FFFFFF; color: #090D14; box-shadow: 0 4px 14px rgba(251, 191, 36, 0.35);
+      background: linear-gradient(135deg, var(--arcade-orange) 0%, #FF7B00 100%);
+      border-color: #FFFFFF; color: #FFFFFF; box-shadow: 3px 3px 0px var(--arcade-cyan);
     }
-    .asset-tab-btn.active .tab-num-box { background: #090D14; border-color: #090D14; color: var(--accent-gold); }
-    .asset-tab-btn.active .tab-main-title { color: #090D14; }
+    .asset-tab-btn.active .tab-num-box { background: #08101E; border-color: #08101E; color: var(--arcade-lime); }
+    .asset-tab-btn.active .tab-main-title { color: #FFFFFF; }
     .deck-step-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .deck-step-btn {
       background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #FFFFFF; font-size: 0.78rem; font-weight: 700; padding: 6px 10px; border-radius: 6px; cursor: pointer;
+      color: #FFFFFF; font-size: 0.78rem; font-weight: 700; padding: 6px 10px; border-radius: 5px; cursor: pointer;
     }
-    .deck-step-btn.next-emph { background: rgba(251, 191, 36, 0.18); border-color: var(--accent-gold); color: var(--accent-gold); font-weight: 800; }
-    .deck-step-btn.next-emph:hover { background: var(--accent-gold); color: #090D14; }
-    .deck-page-num { font-family: 'Chakra Petch', sans-serif; font-size: 0.84rem; font-weight: 800; color: var(--accent-gold); min-width: 38px; text-align: center; }
+    .deck-step-btn.next-emph { background: var(--arcade-cyan-soft); border-color: var(--arcade-cyan); color: var(--arcade-cyan); font-weight: 800; }
+    .deck-step-btn.next-emph:hover { background: var(--arcade-cyan); color: #05111E; }
+    .deck-page-num { font-family: 'Chakra Petch', sans-serif; font-size: 0.84rem; font-weight: 800; color: var(--arcade-lime); min-width: 38px; text-align: center; }
 
     .modal-cockpit-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 344px 1fr; overflow: hidden; }
     .modal-cockpit-body.sidebar-collapsed { grid-template-columns: 1fr; }
     .modal-cockpit-body.sidebar-collapsed .modal-left-info { display: none; }
 
     .modal-left-info {
-      height: 100%; background: linear-gradient(180deg, #0B1424 0%, #080E1A 100%);
-      border-right: 1px solid rgba(255, 255, 255, 0.11); padding: 14px 15px;
+      height: 100%; background: linear-gradient(180deg, #0B1426 0%, #070D19 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.12); padding: 14px 15px;
       overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
     }
+
+    /* TEAM ROLE BOARD (ONLY RENDERED FOR TEAM COLLAB PROJECT) */
     .modal-role-board {
       flex-shrink: 0;
-      background: linear-gradient(160deg, rgba(16, 33, 56, 0.94) 0%, rgba(10, 19, 34, 0.98) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.36); border-top: 3px solid var(--accent-sky);
-      border-radius: 10px; padding: 11px 13px; display: flex; flex-direction: column; gap: 8px;
+      background: linear-gradient(160deg, rgba(14, 45, 42, 0.94) 0%, rgba(10, 21, 35, 0.98) 100%);
+      border: 1px solid rgba(163, 255, 18, 0.48); border-top: 3px solid var(--arcade-lime);
+      border-radius: 9px; padding: 11px 13px; display: none; flex-direction: column; gap: 8px;
     }
-    .modal-role-board.is-team {
-      background: linear-gradient(160deg, rgba(14, 43, 41, 0.94) 0%, rgba(10, 21, 35, 0.98) 100%);
-      border-color: rgba(52, 211, 153, 0.5); border-top-color: var(--accent-green-bright);
-    }
-    .rb-head-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; padding-bottom: 7px; border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
-    .rb-mode-badge { font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; background: var(--accent-sky-soft); border: 1px solid var(--border-sky); color: #BAE6FD; }
-    .modal-role-board.is-team .rb-mode-badge { background: rgba(16, 185, 129, 0.22); border-color: #34D399; color: #6EE7B7; }
-    .rb-total-pill { font-family: 'Chakra Petch', sans-serif; font-size: 0.72rem; font-weight: 800; color: var(--accent-gold); background: var(--accent-gold-soft); border: 1px solid rgba(251, 191, 36, 0.4); padding: 2px 8px; border-radius: 4px; }
-    .rb-team-meta { font-size: 0.75rem; font-weight: 700; color: #E2E8F0; background: rgba(255, 255, 255, 0.04); border-radius: 6px; padding: 5px 9px; }
+    .rb-head-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; padding-bottom: 7px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .rb-mode-badge { font-size: 0.72rem; font-weight: 900; padding: 2px 8px; border-radius: 3px; background: rgba(163, 255, 18, 0.2); border: 1px solid var(--arcade-lime); color: var(--arcade-lime); }
+    .rb-total-pill { font-family: 'Chakra Petch', sans-serif; font-size: 0.72rem; font-weight: 800; color: var(--arcade-amber); background: var(--arcade-amber-soft); border: 1px solid rgba(255, 184, 0, 0.45); padding: 2px 8px; border-radius: 3px; }
+    .rb-team-meta { font-size: 0.75rem; font-weight: 700; color: #E2E8F0; background: rgba(255, 255, 255, 0.04); border-radius: 5px; padding: 5px 9px; }
     .rb-gauge-list { display: flex; flex-direction: column; gap: 7px; }
     .rb-gauge-item { display: flex; flex-direction: column; gap: 3px; }
     .rb-gauge-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.75rem; }
     .rb-gauge-label { color: #F1F5F9; font-weight: 700; line-height: 1.3; }
-    .rb-gauge-pct { font-family: 'Chakra Petch', sans-serif; font-size: 0.72rem; font-weight: 800; color: var(--accent-sky); white-space: nowrap; }
-    .modal-role-board.is-team .rb-gauge-pct { color: #6EE7B7; }
+    .rb-gauge-pct { font-family: 'Chakra Petch', sans-serif; font-size: 0.72rem; font-weight: 800; color: var(--arcade-lime); white-space: nowrap; }
     .rb-gauge-track { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.09); border-radius: 999px; overflow: hidden; }
-    .rb-gauge-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-sky) 0%, #60A5FA 100%); }
-    .modal-role-board.is-team .rb-gauge-fill { background: linear-gradient(90deg, #10B981 0%, var(--accent-gold) 100%); }
+    .rb-gauge-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10F59B 0%, var(--arcade-lime) 100%); }
 
     .modal-summary-box {
-      background: linear-gradient(160deg, rgba(22, 39, 64, 0.78) 0%, rgba(14, 24, 41, 0.94) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.28); border-left: 3.5px solid var(--accent-gold);
-      border-radius: 10px; padding: 12px 14px; font-size: 0.83rem; color: var(--text-main); line-height: 1.56;
+      background: linear-gradient(160deg, rgba(22, 39, 68, 0.82) 0%, rgba(13, 23, 42, 0.95) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.3); border-left: 4px solid var(--arcade-orange);
+      border-radius: 9px; padding: 12px 14px; font-size: 0.84rem; color: var(--text-main); line-height: 1.58;
     }
     .modal-ach-stack { display: flex; flex-direction: column; gap: 9px; }
     .ach-card {
-      background: linear-gradient(165deg, #111E33 0%, #0C1525 100%);
-      border: 1px solid rgba(255, 255, 255, 0.1); border-left: 3px solid rgba(56, 189, 248, 0.55);
-      border-radius: 9px; padding: 11px 13px;
+      background: linear-gradient(165deg, #111F38 0%, #0C1526 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1); border-left: 3px solid var(--arcade-cyan);
+      border-radius: 8px; padding: 11px 13px;
     }
-    .ach-step { display: inline-block; font-size: 0.65rem; font-weight: 800; color: var(--accent-gold); background: var(--accent-gold-soft); border: 1px solid rgba(251, 191, 36, 0.28); padding: 1px 6px; border-radius: 4px; margin-bottom: 4px; }
-    .ach-card strong { display: block; font-size: 0.86rem; color: #FFFFFF; line-height: 1.34; margin-bottom: 4px; }
-    .ach-card p { margin: 0; font-size: 0.79rem; color: var(--text-sub); line-height: 1.48; }
-    .modal-kbd-hint { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 8px 10px; font-size: 0.73rem; color: var(--text-muted); text-align: center; }
-    .modal-kbd-hint strong { color: var(--accent-gold); }
+    .ach-step { display: inline-block; font-size: 0.65rem; font-weight: 900; color: var(--arcade-lime); background: var(--arcade-lime-soft); border: 1px solid rgba(163, 255, 18, 0.35); padding: 1px 7px; border-radius: 3px; margin-bottom: 4px; }
+    .ach-card strong { display: block; font-size: 0.87rem; color: #FFFFFF; line-height: 1.34; margin-bottom: 4px; }
+    .ach-card p { margin: 0; font-size: 0.795rem; color: var(--text-sub); line-height: 1.48; }
+    .modal-kbd-hint { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 7px; padding: 8px 10px; font-size: 0.73rem; color: var(--text-muted); text-align: center; }
+    .modal-kbd-hint strong { color: var(--arcade-cyan); }
 
-    .modal-right-stage { background: #050911; display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; overflow: hidden; }
+    .modal-right-stage { background: #050912; display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; overflow: hidden; }
     .asset-view-pane { display: none; width: 100%; height: 100%; flex-direction: column; min-height: 0; }
     .asset-view-pane.active { display: flex; }
     .stage-control-bar {
-      background: linear-gradient(90deg, rgba(22, 59, 122, 0.36) 0%, rgba(15, 25, 41, 0.98) 100%);
-      border-bottom: 1px solid var(--border-sky); padding: 8px 16px;
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.16) 0%, rgba(15, 25, 44, 0.98) 100%);
+      border-bottom: 1px solid var(--border-cyan); padding: 8px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; flex-wrap: wrap;
     }
-    .stage-doc-info { display: flex; align-items: center; gap: 9px; font-size: 0.9rem; font-weight: 700; color: #FFFFFF; }
+    .stage-doc-info { display: flex; align-items: center; gap: 9px; font-size: 0.9rem; font-weight: 800; color: #FFFFFF; }
     .stage-right-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .fit-mode-switch { display: inline-flex; background: #09101C; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 6px; overflow: hidden; }
+    .fit-mode-switch { display: inline-flex; background: #08101E; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 5px; overflow: hidden; }
     .fit-mode-btn { background: transparent; border: none; color: var(--text-sub); font-size: 0.79rem; font-weight: 700; padding: 6px 12px; cursor: pointer; }
-    .fit-mode-btn.active { background: var(--accent-sky-soft); color: var(--accent-sky); font-weight: 800; }
+    .fit-mode-btn.active { background: var(--arcade-cyan-soft); color: var(--arcade-cyan); font-weight: 800; }
     .btn-large-orig {
-      display: inline-flex; align-items: center; gap: 7px; background: var(--accent-gold); color: #090D14;
-      font-size: 0.88rem; font-weight: 800; padding: 8px 16px; border-radius: 7px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: linear-gradient(90deg, var(--arcade-orange), #FF7B00); color: #FFFFFF;
+      font-size: 0.86rem; font-weight: 800; padding: 8px 16px; border-radius: 6px; text-decoration: none;
     }
-    .btn-large-orig:hover { background: var(--accent-gold-bright); }
+    .btn-large-orig:hover { filter: brightness(1.1); }
 
     .mobile-pdf-banner {
-      display: none; background: rgba(22, 59, 122, 0.45); border-bottom: 1px solid var(--border-gold);
+      display: none; background: rgba(22, 59, 122, 0.45); border-bottom: 1px solid var(--border-cyan);
       padding: 8px 14px; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      font-size: 0.78rem; color: #FEF3C7;
+      font-size: 0.78rem; color: #E0F2FE;
     }
-    .mobile-pdf-banner a { background: var(--accent-gold); color: #090D14; font-weight: 800; padding: 5px 11px; border-radius: 5px; text-decoration: none; font-size: 0.76rem; }
+    .mobile-pdf-banner a { background: var(--arcade-cyan); color: #06121E; font-weight: 800; padding: 5px 11px; border-radius: 4px; text-decoration: none; font-size: 0.76rem; }
     @media (max-width: 1040px), (hover: none) and (pointer: coarse) { .mobile-pdf-banner { display: flex; } }
 
     .stage-canvas-center { flex: 1; min-height: 0; width: 100%; padding: 8px 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .pdf-frame-holder { position: relative; width: 100%; height: 100%; container-type: size; display: flex; align-items: center; justify-content: center; }
     .pdf-loading-overlay {
       position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; gap: 10px; background: rgba(9, 15, 26, 0.88);
+      justify-content: center; gap: 10px; background: rgba(8, 14, 26, 0.88);
       z-index: 5; pointer-events: none; transition: opacity 0.3s ease;
     }
     .pdf-loading-overlay.is-loaded { opacity: 0; }
-    .tactical-spinner { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba(251, 191, 36, 0.2); border-top-color: var(--accent-gold); animation: spinLoader 0.8s linear infinite; }
+    .tactical-spinner { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba(0, 229, 255, 0.2); border-top-color: var(--arcade-cyan); animation: spinLoader 0.8s linear infinite; }
     @keyframes spinLoader { to { transform: rotate(360deg); } }
     .pdf-embed-frame { position: relative; z-index: 2; width: 100%; height: 100%; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 8px; background: #121B2B; display: block; }
     .pdf-embed-frame.portrait-default { width: 730px; width: min(100%, calc(85cqh + 36px)); }
     .pdf-embed-frame.portrait-fullpage { width: 610px; width: min(100%, calc(71cqh + 36px)); }
 
     .video-stage-inner { width: 100%; height: 100%; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow-y: auto; }
-    .video-embed-box { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-gold); background: #000; }
+    .video-embed-box { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1.5px solid var(--border-cyan); background: #000; }
     .video-embed-box.with-dl { max-width: 820px; }
     .video-embed-box iframe { width: 100%; height: 100%; border: none; }
     .file-action-card {
       width: 100%; max-width: 820px; background: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.16); border-left: 4px solid var(--accent-gold);
-      border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      border: 1px solid rgba(255, 255, 255, 0.16); border-left: 4px solid var(--arcade-lime);
+      border-radius: 9px; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
     .file-action-text h4 { margin: 0 0 3px 0; font-size: 0.98rem; color: #FFFFFF; }
     .file-action-text p { margin: 0; font-size: 0.84rem; color: var(--text-sub); }
 
-    /* WEB SIMULATORS & FSF2 ORIGINAL SPEC VIEWER */
-    .websim-wrap { width: 100%; height: 100%; padding: 18px; overflow-y: auto; display: flex; justify-content: center; align-items: flex-start; }
+    /* WEB SIMULATORS */
+    .websim-wrap { width: 100%; height: 100%; padding: 20px; overflow-y: auto; display: flex; justify-content: center; align-items: flex-start; }
     .websim-board {
-      width: 100%; max-width: 1020px; background: linear-gradient(180deg, #111D30 0%, #0B1422 100%);
-      border: 1px solid var(--border-gold); border-radius: 12px; padding: 18px 22px;
-      display: flex; flex-direction: column; gap: 15px;
+      width: 100%; max-width: 920px; background: linear-gradient(180deg, #122038 0%, #0B1424 100%);
+      border: 1.5px solid var(--border-cyan); border-radius: 11px; padding: 20px 24px;
+      display: flex; flex-direction: column; gap: 16px;
     }
-    .websim-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border-subtle); padding-bottom: 11px; }
+    .websim-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; }
     .websim-head h3 { margin: 0; font-size: 1.06rem; color: #FFFFFF; }
-    .websim-head p { margin: 3px 0 0; font-size: 0.81rem; color: var(--text-muted); }
+    .websim-head p { margin: 3px 0 0; font-size: 0.82rem; color: var(--text-muted); }
     .websim-controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .sim-ctrl-box { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 8px; padding: 11px 14px; }
+    .sim-ctrl-box { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 11px 14px; }
     .sim-ctrl-label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: var(--text-sub); margin-bottom: 7px; }
-    .sim-ctrl-label strong { color: var(--accent-gold); font-family: 'Chakra Petch', sans-serif; }
-    .sim-ctrl-box input[type="range"] { width: 100%; accent-color: var(--accent-gold); cursor: pointer; }
+    .sim-ctrl-label strong { color: var(--arcade-lime); font-family: 'Chakra Petch', sans-serif; }
+    .sim-ctrl-box input[type="range"] { width: 100%; accent-color: var(--arcade-cyan); cursor: pointer; }
     .websim-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .sim-kpi-card { background: rgba(6, 11, 20, 0.72); border: 1px solid rgba(255, 255, 255, 0.11); border-top: 3px solid var(--accent-sky); border-radius: 9px; padding: 12px 14px; }
-    .sim-kpi-card.gold { border-top-color: var(--accent-gold); }
+    .sim-kpi-card { background: rgba(6, 11, 20, 0.75); border: 1px solid rgba(255, 255, 255, 0.12); border-top: 3px solid var(--arcade-cyan); border-radius: 8px; padding: 12px 14px; }
+    .sim-kpi-card.orange { border-top-color: var(--arcade-orange); }
     .sim-kpi-card span { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; display: block; }
-    .sim-kpi-card strong { font-family: 'Chakra Petch', sans-serif; font-size: 1.32rem; color: #FFFFFF; display: block; margin-top: 3px; }
-    .sim-kpi-card small { font-size: 0.74rem; color: var(--accent-gold); font-weight: 700; }
-    .sim-bars-panel { display: flex; flex-direction: column; gap: 10px; background: rgba(6, 11, 20, 0.55); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 14px 16px; }
+    .sim-kpi-card strong { font-family: 'Chakra Petch', sans-serif; font-size: 1.35rem; color: #FFFFFF; display: block; margin-top: 3px; }
+    .sim-kpi-card small { font-size: 0.74rem; color: var(--arcade-lime); font-weight: 700; }
+    .sim-bars-panel { display: flex; flex-direction: column; gap: 10px; background: rgba(6, 11, 20, 0.55); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 14px 16px; }
     .sim-bar-row { display: flex; flex-direction: column; gap: 4px; }
     .sim-bar-top { display: flex; justify-content: space-between; font-size: 0.81rem; font-weight: 700; }
     .sim-bar-track { width: 100%; height: 11px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
     .sim-bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
-    .sim-run-btn { background: var(--accent-gold); color: #090D14; border: none; border-radius: 7px; padding: 8px 15px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
-    .sim-run-btn:hover { background: var(--accent-gold-bright); }
-
-    /* FSF2 INTERACTIVE DESIGN SPEC STYLES */
-    .fsf2-subnav { display: flex; gap: 8px; flex-wrap: wrap; }
-    .fsf2-subbtn {
-      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--text-sub); font-size: 0.81rem; font-weight: 800; padding: 7px 13px;
-      border-radius: 7px; cursor: pointer; transition: all 0.16s;
-    }
-    .fsf2-subbtn:hover { border-color: var(--accent-green-bright); color: #FFFFFF; }
-    .fsf2-subbtn.active {
-      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-      border-color: #A7F3D0; color: #03150E; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
-    }
-    .fsf2-sec { display: none; flex-direction: column; gap: 14px; }
-    .fsf2-sec.active { display: flex; }
-    .fsf2-grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; }
-    .fsf2-box {
-      background: rgba(6, 11, 20, 0.68); border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 10px; padding: 14px 16px;
-    }
-    .fsf2-box h4 { margin: 0 0 8px; font-size: 0.93rem; color: var(--accent-gold); display: flex; align-items: center; gap: 7px; }
-    .fsf2-box p { margin: 0 0 8px; font-size: 0.82rem; color: var(--text-sub); line-height: 1.56; }
-    .fsf2-kv-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .fsf2-tag { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 5px; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.38); color: #BAE6FD; }
-    .fsf2-tag.gold { background: var(--accent-gold-soft); border-color: var(--border-gold); color: #FDE68A; }
-    .fsf2-tag.green { background: var(--accent-green-soft); border-color: rgba(52, 211, 153, 0.45); color: #A7F3D0; }
-    .fsf2-quote {
-      margin: 8px 0; padding: 9px 12px; background: rgba(251, 191, 36, 0.08);
-      border-left: 3px solid var(--accent-gold); border-radius: 5px;
-      font-size: 0.81rem; color: #FEF3C7; font-style: italic;
-    }
-    .fsf2-hud-preview {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18) 0%, rgba(8, 16, 30, 0.95) 100%);
-      border: 1px solid #34D399; border-radius: 10px; padding: 11px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-    }
-    .fsf2-wave { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; }
-    .fsf2-wave i { display: block; width: 4px; background: var(--accent-green-bright); border-radius: 2px; height: 6px; transition: height 0.15s; }
-    .fsf2-hud-preview.playing .fsf2-wave i:nth-child(1) { animation: eqBar 0.45s infinite alternate; }
-    .fsf2-hud-preview.playing .fsf2-wave i:nth-child(2) { animation: eqBar 0.32s infinite alternate 0.1s; }
-    .fsf2-hud-preview.playing .fsf2-wave i:nth-child(3) { animation: eqBar 0.5s infinite alternate 0.05s; }
-    .fsf2-hud-preview.playing .fsf2-wave i:nth-child(4) { animation: eqBar 0.38s infinite alternate 0.15s; }
-    @keyframes eqBar { from { height: 5px; } to { height: 21px; } }
-
-    .fsf2-table-wrap { width: 100%; overflow-x: auto; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 9px; }
-    .fsf2-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; text-align: left; }
-    .fsf2-table th { background: #142238; color: var(--accent-gold); font-weight: 800; padding: 9px 11px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); white-space: nowrap; }
-    .fsf2-table td { padding: 9px 11px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); color: var(--text-sub); vertical-align: top; line-height: 1.45; }
-    .fsf2-table tr.voice-row { cursor: pointer; transition: background 0.15s; }
-    .fsf2-table tr.voice-row:hover { background: rgba(52, 211, 153, 0.11); }
-    .fsf2-table code { font-family: 'Chakra Petch', monospace; color: #7DD3FC; background: rgba(56, 189, 248, 0.12); padding: 1px 5px; border-radius: 4px; font-size: 0.74rem; }
-
-    .fsf2-bm-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .fsf2-bm-item {
-      background: rgba(12, 20, 35, 0.9); border: 1px solid rgba(255, 255, 255, 0.12);
-      border-top: 3px solid var(--accent-gold); border-radius: 9px; padding: 12px 14px;
-    }
-    .fsf2-bm-item h5 { margin: 4px 0 6px; font-size: 0.91rem; color: #FFFFFF; }
-    .fsf2-bm-item ul { margin: 6px 0 0; padding-left: 16px; font-size: 0.78rem; color: var(--text-sub); line-height: 1.48; }
-    .fsf2-valid-log {
-      background: #060D18; border: 1px solid rgba(52, 211, 153, 0.4); border-radius: 8px;
-      padding: 10px 14px; font-size: 0.79rem; color: #A7F3D0; font-weight: 700; display: none;
-    }
-    .fsf2-valid-log.show { display: block; }
+    .sim-run-btn { background: var(--arcade-lime); color: #051405; border: none; border-radius: 6px; padding: 8px 15px; font-size: 0.82rem; font-weight: 900; cursor: pointer; }
+    .sim-run-btn:hover { filter: brightness(1.1); }
 
     .copy-toast {
       position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
-      background: #0D1E38; border: 1.5px solid var(--accent-gold); color: #FFFFFF;
+      background: #0D1E38; border: 2px solid var(--arcade-cyan); color: #FFFFFF;
       font-size: 0.88rem; font-weight: 800; padding: 10px 20px; border-radius: 999px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8); z-index: 100005;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85); z-index: 100005;
       opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
       display: inline-flex; align-items: center; gap: 8px;
     }
     .copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .copy-toast i { color: var(--accent-gold); }
+    .copy-toast i { color: var(--arcade-lime); }
 
     @media (max-width: 1260px) {
       .hero-container { grid-template-columns: 1.2fr 0.98fr; gap: 18px; }
@@ -899,13 +941,14 @@
     }
     @media (max-width: 1040px) {
       .hero-container { grid-template-columns: 1fr; max-width: 780px; }
-      .cap-role-grid, .squad-list-view, .fsf2-grid-2, .fsf2-bm-cards { grid-template-columns: 1fr; }
+      .cap-role-grid, .squad-list-view { grid-template-columns: 1fr; }
       .pc-hover-tooltip { display: none !important; }
-      .stadium-pitch { min-height: auto; padding: 28px 16px; }
+      .stadium-pitch { min-height: auto; }
+      .arena-court-body { padding: 24px 16px; }
       .pitch-markings-svg { display: none; }
       .formation-columns { min-height: auto; display: flex; flex-direction: column; gap: 22px; }
       .pitch-col { flex-direction: row; flex-wrap: wrap; justify-content: center !important; gap: 16px; padding: 0 !important; }
-      .player-card { width: 250px; }
+      .player-card { width: 252px; }
       .toggle-sidebar-btn { display: none; }
       .modal-cockpit-body { display: flex; flex-direction: column; overflow-y: auto; }
       .modal-left-info { height: auto; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.1); overflow-y: visible; }
@@ -914,49 +957,49 @@
     @media (max-width: 720px) {
       .toolkit-grid, .websim-controls, .websim-metrics { grid-template-columns: 1fr; }
       .sf-divider, .hud-links, .hud-badges { display: none; }
-      .hero-name-en { font-size: 1.85rem; }
+      .hero-name-en { font-size: 1.9rem; }
       .cp-contact-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body class="intro-active">
 
-  <!-- 0. 킥오프 타이핑 인트로 스플래시 -->
+  <!-- 0. ARCADE KICKOFF INTRO SPLASH -->
   <div id="introSplash" class="intro-splash" onclick="finishIntro(false)" title="클릭하면 바로 시작합니다">
-    <span class="intro-kicker-badge tactical-font">WOORE · FREESTYLE FOOTBALL 2 · CONTENT &amp; SCENARIO DESIGNER</span>
+    <span class="intro-kicker-badge tactical-font">FREESTYLE 5v5 ARENA // CONTENT &amp; BM DESIGNER</span>
     <div class="intro-typing-title tactical-font">
       <span id="introTypingName"></span><span class="cursor-blink">_</span>
     </div>
-    <div class="intro-gold-line"></div>
-    <span class="intro-skip-hint">화면을 클릭하거나 ESC를 누르면 바로 열립니다</span>
+    <div class="intro-neon-line"></div>
+    <span class="intro-skip-hint">화면을 클릭하거나 ESC를 누르면 바로 입장합니다</span>
   </div>
 
   <!-- 1. TOP HUD BAR -->
   <nav class="top-hud-bar">
     <div class="hud-nav">
       <a href="#top-profile" class="hud-brand tactical-font">
-        <i class="fas fa-futbol"></i> LEE JAE YOUNG
+        <span class="hud-ball-icon"><i class="fas fa-futbol"></i></span>
+        LEE JAE YOUNG
       </a>
       <div class="hud-links">
         <a href="#top-profile">PROFILE &amp; 경력</a>
-        <a href="#squad-pitch-section">5v5 + GK SQUAD (6)</a>
+        <a href="#squad-pitch-section">5v5 + GK ARENA (6)</a>
         <a href="#capabilities-section">프리스타일 풋볼2 직무 역량</a>
       </div>
     </div>
     <div class="hud-badges tactical-font">
-      <button type="button" class="hud-fsf2-btn" onclick="openFsf2Spec(0)">
-        <i class="fas fa-star"></i> FSF2 전용 캐릭터·성우·BM 기획서
-      </button>
       <button type="button" class="hud-portfolio-btn" onclick="openMasterPortfolio()">
-        <i class="fas fa-file-pdf"></i> 종합 포폴 PDF
+        <i class="fas fa-file-pdf"></i> 종합 포트폴리오 PDF (36p)
       </button>
+      <span class="hud-stat-pill">CAREER <strong>EA KOREA · COM2US</strong></span>
+      <span class="hud-stat-pill">FOOTBALL <strong>15Y+ · CHAMPIONS</strong></span>
       <button type="button" class="hud-contact-btn" onclick="copyText('skh03081@naver.com', '이메일 주소(skh03081@naver.com)가 복사되었습니다!')">
         <i class="fas fa-envelope"></i> skh03081@naver.com
       </button>
     </div>
   </nav>
 
-  <!-- 2. HERO / SELF-INTRODUCTION & CAREER SECTION -->
+  <!-- 2. STREET-STADIUM HERO SECTION -->
   <header class="hero-intro" id="top-profile">
     <div class="hero-marquee">
       <div class="marquee-track">
@@ -978,54 +1021,51 @@
     <div class="hero-container">
       <div>
         <div class="profile-badge tactical-font">
-          <i class="fas fa-bolt"></i> FREESTYLE FOOTBALL 2 · CONTENT, SCENARIO, SOUND &amp; BM DESIGNER
+          <i class="fas fa-bolt"></i> FREESTYLE FOOTBALL 2 // CONTENT · BM · LOOK&amp;FEEL DESIGNER
         </div>
         <h1 class="hero-name-en tactical-font">
           <span id="typingName">LEE JAE YOUNG</span><span class="cursor-blink">_</span>
         </h1>
         <div class="hero-slogan-box">
-          <span>리얼 축구의 Look&amp;Feel 위에 캐릭터 서사·사운드·매력적인 BM 상품을 설계하는</span> · 이재영입니다.
+          <span>축구의 Look&amp;Feel 위에 매력적인 BM 상품과 컨텐츠를 설계하는</span> · 기획자 이재영입니다.
         </div>
 
         <div class="fc-career-strip">
           <div class="fc-career-pill">
             <i class="fas fa-futbol"></i>
-            <span><strong>축구 게임 15년+ 챔피언스</strong> · 캐릭터 중심 경쟁 PVP 깊은 이해</span>
+            <span><strong>축구 게임 15년+ 챔피언스</strong> · PC/콘솔 캐릭터 경쟁 게임 이해</span>
           </div>
           <div class="fc-career-pill">
-            <i class="fas fa-microphone-lines"></i>
-            <span><strong>캐릭터 세계관 · 성우 대본</strong> · 사운드 엔진 적용 &amp; <strong>아이템 테이블 관리</strong></span>
+            <i class="fas fa-sliders"></i>
+            <span><strong>BM 상품 · 컨셉 기획</strong> · 사운드 엔진 적용 &amp; <strong>아이템 테이블 관리</strong></span>
           </div>
         </div>
 
         <div class="hero-bio-text">
           <p class="bio-para">
-            15년 이상의 축구 게임 고티어(<span class="gold-hl">챔피언스 유지</span>) 경험과 <strong>EA Korea·컴투스 QA 실무</strong>를 거치며,<br class="bio-br">
-            모션·물리·사운드가 어우러진 <strong>Look &amp; Feel</strong>이 캐릭터의 매력과 코스메틱 상품 가치로 직결됨을 체득했습니다.
+            15년 이상의 축구 게임 고티어(<span class="neon-hl">챔피언스 유지</span>) 플레이와 <strong>EA Korea·컴투스 QA 실무</strong>를 거치며,<br class="bio-br">
+            모션·물리·사운드가 어우러진 <strong>Look &amp; Feel</strong>이 플레이 몰입감과 아이템의 상품 가치로 직결됨을 체득했습니다.
           </p>
           <p class="bio-para">
-            <strong>스킨·모션·보이스·이펙트 BM 상품 기획</strong>, 캐릭터 서사 및 <strong>성우 대본·사운드 엔진 적용 경험</strong>,<br class="bio-br">
-            그리고 오입력을 원천 차단하는 <strong>Excel/VBA 아이템 테이블 관리 역량</strong>으로 프리스타일 풋볼 2의 개성을 완성하겠습니다.
+            시장 분석 기반의 <strong>BM 상품(패스·패키지·아이템) 기획</strong>, 컨셉·세계관 표현 및 <strong>사운드 엔진 적용 경험</strong>,<br class="bio-br">
+            그리고 휴먼 에러를 차단하는 <strong>Excel/VBA 테이블 관리 역량</strong>으로 프리스타일 풋볼 2의 라이브 경쟁력을 높이겠습니다.
           </p>
         </div>
 
         <div class="hero-action-row">
-          <button type="button" class="btn-open-fsf2-spec" onclick="openFsf2Spec(0)">
-            <i class="fas fa-wand-magic-sparkles"></i> FSF2 맞춤 신규 기획서 열기 (캐릭터·성우·BM)
-          </button>
           <button type="button" class="btn-open-portfolio-pdf" onclick="openMasterPortfolio()">
-            <i class="fas fa-file-pdf"></i> 종합 포트폴리오 (36p PDF)
+            <i class="fas fa-file-pdf"></i> 종합 포트폴리오 원본 보기 (36p PDF)
           </button>
           <a href="#squad-pitch-section" class="btn-scroll-squad">
-            <i class="fas fa-futbol" style="color:var(--accent-gold);"></i> 5v5+GK 스쿼드 ↓
+            <i class="fas fa-bolt"></i> 5v5 아케이드 로스터 보기 ↓
           </a>
         </div>
       </div>
 
       <div class="career-profile-card">
         <div class="cp-header">
-          <span class="cp-header-title"><i class="fas fa-id-badge"></i> CAREER &amp; PROFILE SUMMARY</span>
-          <span class="cp-exp-badge tactical-font">LIVE QA · 16M GAME DESIGN</span>
+          <span class="cp-header-title tactical-font"><i class="fas fa-id-badge"></i> PLAYER CAREER &amp; PROFILE</span>
+          <span class="cp-exp-badge tactical-font">LIVE QA · GAME DESIGN</span>
         </div>
 
         <div class="cp-timeline">
@@ -1036,7 +1076,7 @@
                 <strong>컴투스 (Com2uS) — 게임 QA</strong>
                 <span class="cp-period live-dot">2026.10 ~ 현재</span>
               </div>
-              <span class="cp-desc">상용 라이브 BM 상품·이벤트·아이템 테이블 검증 및 인게임·아웃게임 Look&amp;Feel 품질 테스트 수행</span>
+              <span class="cp-desc">상용 라이브 상품·이벤트·아이템 테이블 검증 및 인게임·아웃게임 Look&amp;Feel 품질 테스트 수행</span>
             </div>
           </div>
 
@@ -1051,14 +1091,14 @@
             </div>
           </div>
 
-          <div class="cp-item solo-career">
-            <span class="cp-tag solo tactical-font">1인개발</span>
+          <div class="cp-item dev-career">
+            <span class="cp-tag dev tactical-font">자체개발</span>
             <div class="cp-body">
               <div class="cp-top-line">
-                <strong>사운드 축구 리듬 &amp; 디펜스 1인 기획·개발 (100%)</strong>
+                <strong>사운드 축구 리듬 &amp; 디펜스 게임 기획·개발</strong>
                 <span class="cp-period">2026.02 ~ 2026.09 (8개월)</span>
               </div>
-              <span class="cp-desc">컨셉·세계관 설정, 음원 관리·비트 판정 사운드 및 연출 엔진 직접 적용, VBA 테이블 검증 툴 구축</span>
+              <span class="cp-desc">컨셉 기획, 음원 관리·비트 판정 사운드 및 애니메이션 엔진 적용, VBA 밸런스 시뮬레이터 구축</span>
             </div>
           </div>
 
@@ -1069,7 +1109,7 @@
                 <strong>유니티 엔진 기반 게임 기획자 양성 (최우수 수료)</strong>
                 <span class="cp-period">2025.06 ~ 2026.01 (8개월)</span>
               </div>
-              <span class="cp-desc">10인 팀(기획 4·개발 6) 초기 세계관·컨셉 기획, PM 일정 조율 및 VBA 데이터 테이블 입력 툴 배포</span>
+              <span class="cp-desc">10인 팀 협업(기획 4·개발 6) 초기 컨셉·기믹 기획, PM 일정 조율 및 VBA 데이터 테이블 입력 툴 제작</span>
             </div>
           </div>
 
@@ -1098,19 +1138,19 @@
     </div>
   </header>
 
-  <!-- 3. 5v5 + GK (2-1-2 FORMATION) TACTICAL PITCH -->
+  <!-- 3. 5v5 + GK (2-1-2 FORMATION) STREET-STADIUM ARENA -->
   <main class="squad-section" id="squad-pitch-section">
     <div class="squad-header-bar">
       <div class="squad-title-wrap">
         <h2>
-          <span class="squad-badge tactical-font">5v5 + GK (2-1-2)</span>
-          FREESTYLE TACTICAL SIX
+          <span class="squad-badge tactical-font">5v5 + GK // 2-1-2</span>
+          ARCADE ROSTER SELECT
         </h2>
-        <p class="squad-subhint">프리스타일 풋볼 2의 <strong>5대5(+GK) 대표 2-1-2 포메이션</strong>에 맞춰 기존 11개 프로젝트와 <strong>FSF2 전용 오리지널 기획서</strong>를 <strong>6개 포지션 슬롯</strong>으로 집약했습니다.</p>
+        <p class="squad-subhint">프리스타일 풋볼 2의 <strong>5대5(+GK) 대표 2-1-2 포메이션</strong>에 맞춰 11개 프로젝트를 역할별 <strong>6개 슬롯</strong>으로 구성했습니다.</p>
       </div>
       <div class="view-controls">
         <button type="button" class="view-toggle-btn active" id="btnPitchView" onclick="switchSquadView('pitch')">
-          <i class="fas fa-futbol"></i> 2-1-2 경기장 뷰
+          <i class="fas fa-futbol"></i> 5v5 아레나 뷰
         </button>
         <button type="button" class="view-toggle-btn" id="btnListView" onclick="switchSquadView('list')">
           <i class="fas fa-table-list"></i> 한눈에 리스트 뷰
@@ -1120,53 +1160,84 @@
 
     <div class="spotlight-filter-bar">
       <div class="sf-pills">
-        <span class="sf-label tactical-font"><i class="fas fa-crosshairs"></i> TACTICAL FILTER</span>
-        <button type="button" class="sf-btn active" onclick="applySpotlightFilter('all', this)">전체 스쿼드 (6)</button>
-        <button type="button" class="sf-btn" onclick="applySpotlightFilter('core', this)">👑 [C] 핵심 주전 (4)</button>
-        <span class="sf-divider"></span>
-        <button type="button" class="sf-btn solo-filter-btn" onclick="applySpotlightFilter('solo', this)">👤 개인 100% (5)</button>
+        <span class="sf-label tactical-font"><i class="fas fa-bolt"></i> ROLE FILTER</span>
+        <button type="button" class="sf-btn active" onclick="applySpotlightFilter('all', this)">ALL ROSTER (6)</button>
+        <button type="button" class="sf-btn" onclick="applySpotlightFilter('core', this)">★ 핵심 주전 (4)</button>
         <button type="button" class="sf-btn team-filter-btn" onclick="applySpotlightFilter('team', this)">👥 10인 팀 협업 (1)</button>
         <span class="sf-divider"></span>
-        <button type="button" class="sf-btn" onclick="applySpotlightFilter('bm', this)">💎 BM · 상품성 기획 (2)</button>
-        <button type="button" class="sf-btn" onclick="applySpotlightFilter('concept', this)">🎭 캐릭터 서사 · 사운드 · Look&amp;Feel (4)</button>
-        <button type="button" class="sf-btn" onclick="applySpotlightFilter('table', this)">📊 아이템 테이블 · 시뮬레이터 (4)</button>
+        <button type="button" class="sf-btn" onclick="applySpotlightFilter('bm', this)">💎 BM · 패스 상품 (2)</button>
+        <button type="button" class="sf-btn" onclick="applySpotlightFilter('concept', this)">🎧 컨셉 · 사운드 · Look&amp;Feel (4)</button>
+        <button type="button" class="sf-btn" onclick="applySpotlightFilter('table', this)">📊 테이블 · 시뮬레이터 (3)</button>
       </div>
       <div class="sf-right-status">
         <span class="viewed-progress-pill">
-          <i class="fas fa-circle-check" style="color:var(--accent-sky);"></i>
+          <i class="fas fa-circle-check" style="color:var(--arcade-cyan);"></i>
           열람 현황 <strong id="viewedCountLabel">0 / 6</strong>
           <button type="button" class="viewed-reset-btn" id="viewedResetBtn" onclick="resetViewedProjects()" style="display:none;">초기화</button>
         </span>
       </div>
     </div>
 
+    <!-- [A] 5v5 + GK 아케이드 스트리트 스타디움 코트 -->
     <div class="stadium-pitch" id="pitchBoard">
-      <div class="pitch-turf-backdrop"></div>
+      <div class="arena-led-ribbon tactical-font">
+        <div class="led-left">
+          <span class="led-live-chip">5v5 ARENA</span>
+          <span>FREESTYLE TACTICAL COURT // 2-1-2 FORMATION</span>
+        </div>
+        <div class="led-tags">
+          <span>// BM &amp; ITEM TABLE</span>
+          <span class="lime">// SOUND &amp; CONCEPT</span>
+          <span class="amber">// REAL FOOTBALL LOOK &amp; FEEL</span>
+        </div>
+      </div>
 
-      <svg class="pitch-markings-svg" viewBox="0 0 1050 560" xmlns="http://www.w3.org/2000/svg">
-        <rect x="25" y="22" width="1000" height="516" rx="6" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.2"/>
-        <line x1="525" y1="22" x2="525" y2="538" stroke="rgba(255,255,255,0.28)" stroke-width="2.2"/>
-        <circle cx="525" cy="280" r="78" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.2"/>
-        <circle cx="525" cy="280" r="4.5" fill="rgba(255,255,255,0.45)"/>
-        <rect x="25" y="122" width="145" height="316" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2.2"/>
-        <rect x="25" y="204" width="48" height="152" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2.2"/>
-        <rect x="880" y="122" width="145" height="316" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2.2"/>
-        <rect x="977" y="204" width="48" height="152" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2.2"/>
-        <g stroke="rgba(251,191,36,0.24)" stroke-width="2" stroke-dasharray="7 7">
-          <line x1="175" y1="145" x2="425" y2="280"/>
-          <line x1="175" y1="415" x2="425" y2="280"/>
-          <line x1="425" y1="280" x2="675" y2="145"/>
-          <line x1="425" y1="280" x2="675" y2="415"/>
-          <line x1="675" y1="145" x2="905" y2="280"/>
-          <line x1="675" y1="415" x2="905" y2="280"/>
-          <line x1="675" y1="145" x2="675" y2="415" stroke="rgba(56,189,248,0.22)"/>
-          <line x1="175" y1="145" x2="175" y2="415" stroke="rgba(251,113,133,0.22)"/>
-        </g>
-      </svg>
+      <div class="arena-court-body">
+        <div class="pitch-turf-backdrop"></div>
 
-      <div class="formation-columns" id="pitchColumnsContainer"></div>
+        <svg class="pitch-markings-svg" viewBox="0 0 1050 560" xmlns="http://www.w3.org/2000/svg">
+          <!-- 네온 아레나 코트 외곽 라인 -->
+          <rect x="24" y="20" width="1002" height="520" rx="10" fill="none" stroke="rgba(0,229,255,0.42)" stroke-width="2.6"/>
+          <rect x="30" y="26" width="990" height="508" rx="7" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+
+          <!-- 코너 스피드 액센트 -->
+          <path d="M 24 65 L 24 20 L 69 20" fill="none" stroke="#FF5526" stroke-width="4"/>
+          <path d="M 981 20 L 1026 20 L 1026 65" fill="none" stroke="#00E5FF" stroke-width="4"/>
+          <path d="M 24 495 L 24 540 L 69 540" fill="none" stroke="#FF5526" stroke-width="4"/>
+          <path d="M 981 540 L 1026 540 L 1026 495" fill="none" stroke="#A3FF12" stroke-width="4"/>
+
+          <!-- 하프라인 및 아케이드 센터 엠블럼 -->
+          <line x1="525" y1="20" x2="525" y2="540" stroke="rgba(255,255,255,0.3)" stroke-width="2.4"/>
+          <circle cx="525" cy="280" r="84" fill="rgba(0,229,255,0.04)" stroke="rgba(0,229,255,0.42)" stroke-width="2.5"/>
+          <circle cx="525" cy="280" r="62" fill="none" stroke="rgba(163,255,18,0.28)" stroke-width="1.6" stroke-dasharray="10 8"/>
+          <polygon points="525,252 552,271 542,302 508,302 498,271" fill="rgba(255,85,38,0.12)" stroke="rgba(255,85,38,0.45)" stroke-width="2"/>
+
+          <!-- 좌·우 페널티 박스 -->
+          <rect x="24" y="122" width="142" height="316" fill="rgba(255,85,38,0.04)" stroke="rgba(255,255,255,0.28)" stroke-width="2.2"/>
+          <rect x="24" y="204" width="48" height="152" fill="none" stroke="rgba(255,85,38,0.45)" stroke-width="2.2"/>
+          <rect x="884" y="122" width="142" height="316" fill="rgba(0,229,255,0.04)" stroke="rgba(255,255,255,0.28)" stroke-width="2.2"/>
+          <rect x="978" y="204" width="48" height="152" fill="none" stroke="rgba(255,184,0,0.5)" stroke-width="2.2"/>
+
+          <!-- 코트 바닥 아케이드 존 워터마크 -->
+          <text x="175" y="288" text-anchor="middle" fill="rgba(255,255,255,0.07)" font-family="Chakra Petch, sans-serif" font-weight="700" font-style="italic" font-size="34">ATTACK // FW</text>
+          <text x="680" y="288" text-anchor="middle" fill="rgba(255,255,255,0.07)" font-family="Chakra Petch, sans-serif" font-weight="700" font-style="italic" font-size="34">DEFENSE // DF</text>
+
+          <!-- 2-1-2 + GK 네온 패스 링크 애니메이션 -->
+          <g class="tactical-flow-line" stroke-width="2.6" stroke-dasharray="9 7">
+            <line x1="175" y1="145" x2="425" y2="280" stroke="rgba(255,85,38,0.45)"/>
+            <line x1="175" y1="415" x2="425" y2="280" stroke="rgba(255,85,38,0.45)"/>
+            <line x1="425" y1="280" x2="675" y2="145" stroke="rgba(163,255,18,0.48)"/>
+            <line x1="425" y1="280" x2="675" y2="415" stroke="rgba(163,255,18,0.48)"/>
+            <line x1="675" y1="145" x2="905" y2="280" stroke="rgba(0,229,255,0.48)"/>
+            <line x1="675" y1="415" x2="905" y2="280" stroke="rgba(0,229,255,0.48)"/>
+          </g>
+        </svg>
+
+        <div class="formation-columns" id="pitchColumnsContainer"></div>
+      </div>
     </div>
 
+    <!-- [B] 한눈에 보는 리스트 뷰 -->
     <div class="squad-list-view" id="squadListView"></div>
   </main>
 
@@ -1174,123 +1245,126 @@
   <section class="capabilities-section" id="capabilities-section">
     <div class="squad-title-wrap">
       <h2>
-        <span class="squad-badge tactical-font">FIT</span>
-        FREESTYLE FOOTBALL 2 · ROLE FIT &amp; PROOF
+        <span class="squad-badge tactical-font">ROLE FIT</span>
+        FREESTYLE FOOTBALL 2 · CAPABILITIES
       </h2>
-      <p class="squad-subhint">각 역량 카드를 클릭하면 해당 업무 역량을 증명하는 <strong>FSF2 오리지널 기획서</strong> 또는 실무 분석 탭이 즉시 열립니다.</p>
+      <p class="squad-subhint">각 역량 카드를 클릭하면 해당 성과를 증명하는 실제 기획서 및 시뮬레이터 탭이 즉시 열립니다.</p>
     </div>
 
     <div class="cap-role-grid">
-      <div class="cap-role-card gold-accent">
+      <!-- 01: BM 상품 기획 & 아이템 테이블 관리 -->
+      <div class="cap-role-card orange-accent">
         <div class="cap-role-head">
           <div class="cap-role-title-group">
             <div class="cap-role-icon"><i class="fas fa-gem"></i></div>
             <div>
-              <span class="cap-role-sub tactical-font">01 · BM PRODUCT &amp; ITEM TABLE</span>
+              <span class="cap-role-sub tactical-font">01 // BM PRODUCT &amp; ITEM TABLE</span>
               <h3>BM 상품 기획 · 아이템 테이블 관리</h3>
             </div>
           </div>
         </div>
         <ul class="cap-points-list">
-          <li class="cap-interactive" onclick="openFsf2Spec(2)">
+          <li class="cap-interactive" onclick="openModal(0, 0)">
             <div class="cap-point-head">
-              <strong>스킨·모션·보이스·이펙트 코스메틱 BM 기획</strong>
-              <span class="cap-proof-tag">★ FSF2 신규 기획</span>
+              <strong>시장 분석 기반 시즌패스 · 패키지 상품 기획</strong>
+              <span class="cap-proof-tag">투트랙·소급형 BM</span>
             </div>
-            <p>Pay-to-Win을 배제한 5v5 환경에 맞춰 세계관 플레이버와 시인성 예외 규칙까지 완비한 캐릭터 번들 상품을 기획했습니다.</p>
-            <span class="cap-jump-link">근거 열람: FSF2 사운드웨이브 BM 번들 명세 ↗</span>
+            <p>유저 소비 성향과 이탈 구간을 데이터로 파악하여 공정성을 해치지 않으면서 구매 매력도를 높이는 시즌패스·패키지 상품을 설계합니다.</p>
+            <span class="cap-jump-link">근거 열람: LFW 시즌패스·BM 제안서 ↗</span>
           </li>
-          <li class="cap-interactive" onclick="openFsf2Spec(3)">
+          <li class="cap-interactive" onclick="openModal(2, 3)">
             <div class="cap-point-head">
-              <strong>아이템·사운드 테이블 설계 &amp; VBA 오류 차단</strong>
-              <span class="cap-proof-tag">정합성 자동 검증</span>
+              <strong>오입력 방지 VBA 아이템·데이터 테이블 관리</strong>
+              <span class="cap-proof-tag">휴먼 에러 0%</span>
             </div>
-            <p>Item_Master·SoundCue 참조 테이블 설계부터 오입력을 원천 차단하는 Excel VBA 입력기까지 무결점 테이블 파이프라인을 운용합니다.</p>
-            <span class="cap-jump-link">근거 열람: FSF2 아이템·사운드 테이블 검증기 ↗</span>
+            <p>스킨, 모션, 음성, 이펙트 등 방대한 아이템 ID와 참조 테이블 관리 시 오입력을 원천 차단하는 전용 검증 툴을 구축·운용합니다.</p>
+            <span class="cap-jump-link">근거 열람: CMF 코코두기 VBA 테이블 입력기 ↗</span>
           </li>
-          <li class="cap-interactive" onclick="openModal(0, 2)">
+          <li class="cap-interactive" onclick="openModal(0, 1)">
             <div class="cap-point-head">
-              <strong>시장 분석 기반 패스 경제 &amp; 로비 UX 직관화</strong>
+              <strong>과금 A/B 체감 검증 &amp; 상점·로비 UX 개선</strong>
               <span class="cap-proof-tag">조작 90% 단축</span>
             </div>
-            <p>3주 무과금 vs 과금 비교 육성과 API 표본 분석으로 상품 효용을 검증하고 아웃게임 조작 동선을 90% 단축했습니다.</p>
+            <p>무과금 vs 과금 계정을 직접 비교 육성해 상품 효용을 검증하고, 아웃게임 로비·장착·진행 동선의 조작 피로도를 낮춥니다.</p>
             <span class="cap-jump-link">근거 열람: LFW MLB 라이벌 과금·UX 분석서 ↗</span>
           </li>
         </ul>
       </div>
 
+      <!-- 02: 컨셉·세계관 표현 & 사운드 엔진 적용 -->
       <div class="cap-role-card">
         <div class="cap-role-head">
           <div class="cap-role-title-group">
-            <div class="cap-role-icon"><i class="fas fa-microphone-lines"></i></div>
+            <div class="cap-role-icon"><i class="fas fa-headphones-simple"></i></div>
             <div>
-              <span class="cap-role-sub tactical-font">02 · STORY, VOICE &amp; SOUND ENGINE</span>
-              <h3>캐릭터 서사 · 성우 대본 · 사운드 적용</h3>
+              <span class="cap-role-sub tactical-font">02 // CONCEPT, WORLDVIEW &amp; SOUND</span>
+              <h3>컨셉·세계관 표현 &amp; 사운드 엔진 적용</h3>
             </div>
           </div>
         </div>
         <ul class="cap-points-list">
-          <li class="cap-interactive" onclick="openFsf2Spec(1)">
-            <div class="cap-point-head">
-              <strong>성우 대본 작성 &amp; 연기·사운드 디렉팅 명세</strong>
-              <span class="cap-proof-tag">★ 한/영 대본·디렉팅</span>
-            </div>
-            <p>인게임 상황 트리거별 한/영 글로벌 대사, 성우 호흡·감정선 디렉팅 노트, 언리얼 오디오 덕킹 우선순위까지 구체화합니다.</p>
-            <span class="cap-jump-link">근거 열람: FSF2 성우 대본 &amp; 보이스 HUD 프리뷰 ↗</span>
-          </li>
-          <li class="cap-interactive" onclick="openFsf2Spec(0)">
-            <div class="cap-point-head">
-              <strong>캐릭터 설정·스토리 창작 및 세계관적 표현</strong>
-              <span class="cap-proof-tag">서사 → 스킬·아이템</span>
-            </div>
-            <p>캐릭터의 출신·결핍 서사가 모션캡처 키워드, 시그니처 프리스타일 무브 2종, 스킨 플레이버 텍스트로 일관되게 이어지도록 창작합니다.</p>
-            <span class="cap-jump-link">근거 열람: FSF2 신규 MF '카이' 캐릭터 설정집 ↗</span>
-          </li>
           <li class="cap-interactive" onclick="openModal(3, 0)">
             <div class="cap-point-head">
-              <strong>음원 관리 · 비트 판정 사운드 엔진 직접 적용</strong>
-              <span class="cap-proof-tag">1인 엔진 구현</span>
+              <strong>사운드 기획 · 음원 싱크 및 엔진 적용</strong>
+              <span class="cap-proof-tag">음원·연출 구현</span>
             </div>
-            <p>1인 개발 축구 리듬 게임 'RHYTHM ELEVEN'에서 음원 싱크, 타격 효과음 피드백, 애니메이션 배열 호출을 엔진에 직접 구현했습니다.</p>
+            <p>축구와 리듬 액션을 결합한 자체 개발작에서 음원 비트 판정, 효과음 피드백, 캐릭터 모션 배열 호출을 기획하고 엔진에 적용했습니다.</p>
             <span class="cap-jump-link">근거 열람: LDF RHYTHM ELEVEN 플레이 영상 ↗</span>
+          </li>
+          <li class="cap-interactive" onclick="openModal(4, 0)">
+            <div class="cap-point-head">
+              <strong>아이템의 세계관적·고증적 컨셉 표현력</strong>
+              <span class="cap-proof-tag">컨셉 → 기믹 연결</span>
+            </div>
+            <p>실제 메커니즘과 배경 설정을 아이템 고유 개성(2점사 하이퍼 버스트, 물리 부위 파쇄 피드백)으로 치환해 납득감 있는 손맛을 만듭니다.</p>
+            <span class="cap-jump-link">근거 열람: RDF 배그 신규 아이템 제안서 ↗</span>
+          </li>
+          <li class="cap-interactive" onclick="openModal(2, 1)">
+            <div class="cap-point-head">
+              <strong>초기 세계관·캐릭터 기믹 창작 및 기획 문장력</strong>
+              <span class="cap-proof-tag">10인 협업 리드</span>
+            </div>
+            <p>10인 팀 협업 초기 컨셉 기획서를 주도해 세계관과 코어 기믹을 정립했으며, 개발·아트·사운드 직군이 즉시 이해하는 명확한 문서를 작성합니다.</p>
+            <span class="cap-jump-link">근거 열람: CMF 코코두기 컨셉·협업 보고서 ↗</span>
           </li>
         </ul>
       </div>
 
-      <div class="cap-role-card green-accent">
+      <!-- 03: 축구 Look&Feel & 글로벌 캐릭터 PVP -->
+      <div class="cap-role-card lime-accent">
         <div class="cap-role-head">
           <div class="cap-role-title-group">
             <div class="cap-role-icon"><i class="fas fa-futbol"></i></div>
             <div>
-              <span class="cap-role-sub tactical-font">03 · LOOK&amp;FEEL &amp; GLOBAL PVP</span>
-              <h3>리얼 축구 Look&amp;Feel &amp; 캐릭터 PVP</h3>
+              <span class="cap-role-sub tactical-font">03 // LOOK&amp;FEEL &amp; GLOBAL PVP</span>
+              <h3>축구 Look&amp;Feel &amp; 캐릭터 PVP 협업</h3>
             </div>
           </div>
         </div>
         <ul class="cap-points-list">
           <li class="cap-interactive" onclick="openModal(1, 0)">
             <div class="cap-point-head">
-              <strong>15년 축구 고티어 &amp; 물리·모션 감각 분석</strong>
+              <strong>15년 축구 고티어 &amp; 모션·물리 감각 분석</strong>
               <span class="cap-proof-tag">EA Korea 2년</span>
             </div>
-            <p>수비 캐릭터의 미세한 멈칫 모션 수정이 패스 물리 궤적에 미친 간접 너프를 규명할 만큼 리얼 축구 Look&amp;Feel에 정통합니다.</p>
+            <p>수비 AI의 미세한 멈칫 모션 수정이 패스 메타에 미치는 나비효과를 규명할 만큼 리얼 축구 게임의 물리·모션 Look&amp;Feel에 민감합니다.</p>
             <span class="cap-jump-link">근거 열람: RFW 축구 물리·모션 개선안 ↗</span>
           </li>
-          <li class="cap-interactive" onclick="openModal(4, 0)">
+          <li class="cap-interactive" onclick="openModal(4, 1)">
             <div class="cap-point-head">
-              <strong>글로벌 PC/콘솔 경쟁 게임 아이템 고증·피드백</strong>
+              <strong>글로벌 PC/콘솔 경쟁 생태계 &amp; 피드백 분석</strong>
               <span class="cap-proof-tag">PC·콘솔 역기획</span>
             </div>
-            <p>실제 메커니즘 고증을 통한 아이템 개성 부여(배그 AN-94)와 부위 파괴 시청각 피드백 생태계(아크레이더스)를 심층 설계·분석했습니다.</p>
-            <span class="cap-jump-link">근거 열람: RDF 글로벌 PC/콘솔 아이템 기획 ↗</span>
+            <p>다대다 경쟁·협동 게임의 역할 분담, 시각·청각 타격 피드백, 숙련도 격차 완화 구조를 분석해 글로벌 타깃 컨텐츠에 반영합니다.</p>
+            <span class="cap-jump-link">근거 열람: RDF 아크레이더스 시스템 분석서 ↗</span>
           </li>
-          <li class="cap-interactive" onclick="openModal(2, 1)">
+          <li class="cap-interactive" onclick="openModal(5, 2)">
             <div class="cap-point-head">
-              <strong>10인 다직군 협업 PM &amp; 라이브 품질 검증</strong>
-              <span class="cap-proof-tag">최우수 수료</span>
+              <strong>사전 시뮬레이션 검증 &amp; 라이브 품질 관리</strong>
+              <span class="cap-proof-tag">검토 시간 70%↓</span>
             </div>
-            <p>기획 4·개발 6 협업 PM 경험과 EA Korea·컴투스 현업 QA 프로세스를 바탕으로 아트·사운드·개발팀과 오차 없이 소통합니다.</p>
-            <span class="cap-jump-link">근거 열람: CMF 코코두기 10인 협업 보고서 ↗</span>
+            <p>컴투스·EA Korea 현업 프로세스 경험과 웹/VBA 시뮬레이터를 결합해 신규 상품·컨텐츠 업데이트 전 사이드 이펙트를 선제 차단합니다.</p>
+            <span class="cap-jump-link">근거 열람: GK 웹 밸런스 시뮬레이터 체험 ↗</span>
           </li>
         </ul>
       </div>
@@ -1299,7 +1373,7 @@
     <div class="toolkit-strip">
       <div class="toolkit-header">
         <div class="toolkit-label tactical-font"><i class="fas fa-toolbox"></i> PRACTICAL TOOLKIT</div>
-        <span class="toolkit-sub">아이템·사운드 테이블 관리 · 캐릭터/성우 대본 문서화 · 엔진 적용 및 라이브 협업 도구</span>
+        <span class="toolkit-sub">아이템 테이블 관리 · 컨셉/UI 문서화 · 사운드/엔진 적용 및 라이브 협업 도구</span>
       </div>
       <div class="toolkit-grid">
         <div class="tool-pill">
@@ -1308,7 +1382,7 @@
         </div>
         <div class="tool-pill">
           <span class="tool-main"><i class="fas fa-volume-high"></i> Sound &amp; Engine</span>
-          <span class="tool-role">성우 대본 · 음원 싱크 · 엔진 적용</span>
+          <span class="tool-role">음원·연출 적용 · 프로토타이핑</span>
         </div>
         <div class="tool-pill">
           <span class="tool-main"><i class="fab fa-figma"></i> Figma</span>
@@ -1316,37 +1390,34 @@
         </div>
         <div class="tool-pill">
           <span class="tool-main"><i class="fab fa-jira"></i> Jira &amp; Confluence</span>
-          <span class="tool-role">마일스톤 · 에셋 이슈 트래킹</span>
+          <span class="tool-role">마일스톤 · 이슈 트래킹</span>
         </div>
         <div class="tool-pill">
-          <span class="tool-main"><i class="fas fa-book-open"></i> Notion · Office</span>
-          <span class="tool-role">세계관 설정집 · 대사 스크립트</span>
+          <span class="tool-main"><i class="fas fa-book"></i> Notion · Office</span>
+          <span class="tool-role">컨셉 설정 문서화 · DB</span>
         </div>
         <div class="tool-pill">
           <span class="tool-main"><i class="fab fa-slack"></i> Slack &amp; Python</span>
-          <span class="tool-role">다직군 협업 · 시장 데이터 분석</span>
+          <span class="tool-role">유관 부서 협업 · 데이터 분석</span>
         </div>
       </div>
     </div>
   </section>
 
   <footer class="site-footer">
-    <div><strong>이재영 (LEE JAE YOUNG)</strong> — Game Designer Portfolio (5v5 + GK Tactical Six) · EA Korea &amp; Com2uS QA Experience</div>
+    <div><strong>이재영 (LEE JAE YOUNG)</strong> — Game Designer Portfolio (5v5 + GK Arcade Roster) · EA Korea &amp; Com2uS QA Experience</div>
     <div class="footer-contact-links">
-      <button type="button" class="footer-copy-chip" onclick="openFsf2Spec(0)">
-        <i class="fas fa-star" style="color:var(--accent-green-bright);"></i> FSF2 전용 캐릭터·성우·BM 기획서 열기
-      </button>
       <button type="button" class="footer-copy-chip" onclick="openMasterPortfolio()">
-        <i class="fas fa-file-pdf" style="color:var(--accent-gold);"></i> 종합 포트폴리오 (36p PDF)
+        <i class="fas fa-file-pdf" style="color:var(--arcade-orange);"></i> 종합 포트폴리오 (36p PDF) 열기
       </button>
       <button type="button" class="footer-copy-chip" onclick="copyText('skh03081@naver.com', '이메일 주소(skh03081@naver.com)가 복사되었습니다!')">
-        <i class="fas fa-envelope" style="color:var(--accent-sky);"></i> skh03081@naver.com
+        <i class="fas fa-envelope" style="color:var(--arcade-cyan);"></i> skh03081@naver.com (클릭 복사)
       </button>
       <button type="button" class="footer-copy-chip" onclick="copyText('010-8839-6684', '연락처(010-8839-6684)가 복사되었습니다!')">
-        <i class="fas fa-phone" style="color:var(--accent-sky);"></i> 010.8839.6684
+        <i class="fas fa-phone" style="color:var(--arcade-cyan);"></i> 010.8839.6684 (클릭 복사)
       </button>
       <button type="button" class="footer-copy-chip" onclick="replayIntro()">
-        <i class="fas fa-rotate-right" style="color:var(--accent-gold);"></i> 인트로 다시보기
+        <i class="fas fa-rotate-right" style="color:var(--arcade-lime);"></i> 인트로 다시보기
       </button>
     </div>
   </footer>
@@ -1366,7 +1437,7 @@
             <button type="button" class="pos-nav-btn" id="nextProjBtn" onclick="navigateProject(1)" title="키보드 오른쪽 방향키(→)">다음 ▶</button>
           </div>
           <button type="button" class="share-link-btn" onclick="copyCurrentProjectLink()" title="이 문서가 바로 열리는 링크 복사">
-            <i class="fas fa-link" style="color:var(--accent-gold);"></i> 링크 복사
+            <i class="fas fa-link" style="color:var(--arcade-cyan);"></i> 링크 복사
           </button>
           <button type="button" class="toggle-sidebar-btn" id="toggleSidebarBtn" onclick="toggleModalSidebar()">◀ 좌측 요약 접기</button>
           <button type="button" class="modal-close-btn" id="modalCloseBtn">✕ 닫기 (ESC)</button>
@@ -1378,7 +1449,7 @@
           <div class="deck-tabs-grid" id="modalAssetTabs"></div>
           <div class="deck-step-controls">
             <button type="button" class="deck-step-btn" onclick="stepModalAsset(-1)">◀ 이전 자료</button>
-            <span class="deck-page-num" id="deckPageNum">1 / 4</span>
+            <span class="deck-page-num" id="deckPageNum">1 / 3</span>
             <button type="button" class="deck-step-btn next-emph" onclick="stepModalAsset(1)">다음 자료 ▶</button>
           </div>
         </div>
@@ -1386,6 +1457,7 @@
 
       <div class="modal-cockpit-body" id="modalCockpitBody">
         <aside class="modal-left-info" id="modalLeftInfo">
+          <!-- 팀 프로젝트(CMF) 열람 시에만 노출되는 협업 기여도 보드 -->
           <div id="modalRoleBox" class="modal-role-board"></div>
           <div class="modal-summary-box" id="modalDesc"></div>
           <div class="modal-ach-stack" id="modalAchievements"></div>
@@ -1411,150 +1483,131 @@
     var introStepTimer = null;
     var viewedMap = {};
 
-    /* 5v5 + GK (2-1-2) 6개 슬롯 데이터 (FSF2 오리지널 기획서 + 기존 11개 프로젝트 전체 통합) */
+    /* 5v5 + GK (2-1-2) 6개 슬롯: 사용자 원본 11개 프로젝트 통합 (팀 프로젝트만 협업/기여도 명시, LDF 화면 설계도 제외) */
     var projectsData = [
       {
         pos: "LFW", posGroup: "fw", colGroup: "fw", tooltipBelow: true,
-        isCore: true, workMode: "fsf2-new", chipText: "★ FSF2 신규기획 + BM 3종", listBadge: "★ FSF2 캐릭터·성우·BM + 라이브 BM 3종",
-        cats: "solo core bm concept table",
-        docLabel: "★ FSF2 기획 + 3종",
-        title: "FSF2 캐릭터·성우·BM & 패스 경제",
-        metric: "스킨·보이스·테이블 + 과금 A/B 검증",
-        tipSub: "★ FSF2 맞춤 신규 기획서 탑재 · 라이브 BM 통합",
-        tipDesc: "프리스타일 풋볼 2 전용 캐릭터 서사·성우 대본·사운드웨이브 BM 번들·테이블 명세 및 스포츠/라이브 패스 기획 3종",
-        tag: "LFW · [C] 핵심 주전 · FSF2 캐릭터·성우·코스메틱 BM 기획서 & 라이브 패스 경제 (4종 수록)",
+        isCore: true, isTeam: false,
+        cats: "core bm",
+        docLabel: "📑 기획서 3종",
+        title: "라이브 BM 상품 · 패스 & UX 기획",
+        metric: "투트랙·소급형 패스 · 과금 A/B 검증",
+        tipSub: "LIVE BM & OUT-GAME UX // 3종 통합",
+        tipDesc: "시즌패스·패키지 상품 기획(FCO·던파) 및 3주 과금 A/B 체감 검증·조작 90% 단축 UX 개선안(MLB 라이벌)",
+        tag: "LFW // MAIN PICK · 라이브 BM 상품 · 시즌패스 경제 & 아웃게임 UX",
         img: "P4.png",
-        roleBoard: {
-          badge: "★ FSF2 맞춤형 신규 기획 + BM 3종", total: "전체 기여도 100%",
-          bars: [
-            ["FSF2 신규 캐릭터 서사 · 성우 대본 · 코스메틱 BM · 테이블", 100, "100% (신규 창작)"],
-            ["라이브 시즌패스·패키지 설계 & 3주 과금 A/B·UX 검증", 100, "100% (단독)"]
-          ]
-        },
-        desc: "우레 [컨텐츠/시나리오 기획자] 직무에 맞춰 신규 작성한 '프리스타일 풋볼 2 캐릭터(KAI) 세계관·성우 대본·코스메틱 번들·테이블 명세서'와 함께, 투트랙 시즌패스(FCO), 3주 무과금 vs 과금 비교 육성 및 로비 조작 90% 단축 UX(MLB 라이벌), 후결제 소급형 패스(던파)를 집약한 핵심 공격 슬롯입니다.",
+        roleBoard: null,
+        desc: "시장과 유저 소비 성향을 분석해 상품성 있는 패키지·시즌패스를 설계한 3종의 라이브 BM 기획 슬롯입니다. 유저 성향별 투트랙 시즌패스/패키지 제안(FCO), 3주간의 무과금 vs 과금 계정 비교 육성 및 로비 조작 90% 단축 UX 명세(MLB 라이벌), Open API 이탈 구간 분석 기반 후결제 소급형 패스 BM(던파)을 수록했습니다.",
         bullets: [
-          "[FSF2 전용 기획] 신규 MF '카이' 세계관 서사, 한/영 성우 연기 디렉팅 대본, 스킨·모션·보이스·홀로그램 번들 및 테이블 검증기",
-          "[라이브 BM 3종] 투트랙 시즌패스/패키지 설계, 3주 과금 A/B 체감 검증 및 상점·로비 조작 90% 단축 UX 명세"
+          "라이트·헤비 유저 맞춤형 시즌패스/패키지 상품 구조 및 후결제 소급형 패스 BM 설계",
+          "무과금 vs 과금 3주 비교 육성 기반 상품 효용 검증 및 로비·라인업 조작 90% 단축 UX 명세"
         ],
         achievements: [
-          { title: "Non-P2W 5v5 맞춤형 코스메틱 BM & 세계관 표현", desc: "능력치 판매 없이도 소장 욕구를 자극하도록 캐릭터의 서사를 스킨·세리머니 모션·보이스팩·리플레이 홀로그램 이펙트에 일관되게 녹여냈습니다." },
-          { title: "성우 연기 디렉팅 & 인게임 시인성/청각 예외 설계", desc: "상황별 호흡·감정선 디렉팅 노트와 함께, 문전 혼전 시 이펙트/보이스가 시야와 패스 콜을 방해하지 않도록 리플레이 한정 출력·오디오 덕킹 규칙을 명세했습니다." },
-          { title: "실유저 API & 3주 A/B 과금 육성 기반 시장 검증력", desc: "직접 과금 계정을 비교 육성하고 API 데이터를 분석해 유저가 지갑을 여는 효용 구간과 아웃게임 UX 병목을 정확히 짚어냅니다." }
+          { title: "소비 성향별 시즌패스 & 시너지 패키지 기획", desc: "기존 스쿼드·캐릭터 가치를 보존하면서 수집·조합 동기를 부여하는 확정 성장형 시즌패스와 즉시 체감형 패키지 상품을 구분 설계했습니다." },
+          { title: "실유저 API & 3주 A/B 과금 육성 기반 시장 검증", desc: "Open API 표본과 3주간의 무과금(94.4) vs 과금(108.3) 비교 육성 데이터를 통해 과금 정체 구간과 재화 수급 불균형을 진단했습니다." },
+          { title: "아웃게임 로비·장착 UX 직관화 및 QA 예외 명세", desc: "드래그 앤 드롭 교체(6→1회), 연속 진행 바(40→3회) 등 아웃게임 조작 피로도를 90% 줄이고 재화 차감 예외 처리 규칙을 명세했습니다." }
         ],
         assets: [
-          { type: "websim-fsf2", title: "★ FSF2 캐릭터·성우·BM 기획서" },
-          { type: "pdf", title: "FCO 투트랙 시즌패스·시스템 제안", url: "P4_1_신규 시스템 제안서.pdf", portrait: false },
+          { type: "pdf", title: "FCO 신규 시스템·투트랙 BM 제안서", url: "P4_1_신규 시스템 제안서.pdf", portrait: false },
           { type: "pdf", title: "MLB 라이벌 과금·UX 분석서 (13p)", url: "P11.pdf", altUrls: ["P11.PDF", "P11_1.pdf", "MLB 라이벌 보고서.pdf"], portrait: true },
           { type: "pdf", title: "던파 Open API·소급형 패스 BM", url: "P10_1.pdf", portrait: true }
         ]
       },
       {
         pos: "RFW", posGroup: "fw", colGroup: "fw", tooltipBelow: false,
-        isCore: true, workMode: "solo", chipText: "👤 1인 100% · EA 실무 기반", listBadge: "👤 개인 100% (축구 Look&Feel)",
-        cats: "solo core concept",
+        isCore: true, isTeam: false,
+        cats: "core concept",
         docLabel: "📑 자료 4종",
-        title: "리얼 축구 Look&Feel · 메타 기획",
+        title: "축구 Look&Feel · 물리/모션 개선",
         metric: "모션·물리 상호작용 · 2,000건+ 리서치",
-        tipSub: "👤 개인 100% · 리얼 축구 모션·물리 감각 & 메타",
-        tipDesc: "수비 AI 멈칫 모션 수정이 패스 물리 메타(83% 급감)에 미친 상호작용 규명 및 조작 손맛 개선안",
-        tag: "RFW · [C] 핵심 주전 · 리얼 축구 물리·모션 Look&Feel 개선 (EA KOREA 실무 기반)",
+        tipSub: "FOOTBALL LOOK & FEEL // EA KOREA 실무 기반",
+        tipDesc: "수비 AI 멈칫 모션 수정이 패스 메타(83% 급감)에 미친 물리 상호작용 규명 및 조작 체감 개선안",
+        tag: "RFW // MAIN PICK · 축구 물리·모션 Look&Feel 개선 (EA KOREA 실무 기반)",
         img: "P3.png",
-        roleBoard: {
-          badge: "👤 1인 단독 축구 감각·시스템 분석", total: "전체 기여도 100%",
-          bars: [
-            ["2,000건+ 유저 체감 여론 · 경기 지표 교차 리서치", 100, "100% (단독)"],
-            ["모션·물리 상호작용(간접 너프) 규명 및 타게팅 설계", 100, "100% (단독)"]
-          ]
-        },
-        desc: "EA Korea Gameplay 밸런스 QA 2년 경력과 15년 축구 게임 고티어 경험을 바탕으로, 캐릭터의 미세한 모션(수비 AI 멈칫 동작) 수정이 인게임 공수 템포와 패스 체감(로빙 스루 83% 급감)에 미친 물리적 나비효과를 규명하고 조작 Look&Feel 개선안을 설계한 대표작입니다.",
+        roleBoard: null,
+        desc: "EA Korea Gameplay 밸런스 QA 실무 경험과 15년 이상의 축구 게임 플레이 감각을 바탕으로, 캐릭터의 미세한 모션(수비 AI 멈칫 동작) 수정이 인게임 공수 템포와 패스 체감(로빙 스루 83% 급감)에 미친 영향을 데이터로 규명하고 물리·타게팅 개선안을 도출한 프로젝트입니다.",
         bullets: [
-          "선수 역동작 모션과 공 물리 궤적 간 상호작용 분석으로 로빙 스루 83% 급감 원인 규명",
+          "캐릭터 반응 모션과 공 물리 궤적 간 상호작용 분석으로 로빙 스루 83% 급감 원인 규명",
           "2,000건+ 유저 체감 동향 리서치 및 패스 게이지·수동 침투 연동 Look&Feel 개선 검증"
         ],
         achievements: [
-          { title: "선수 모션캡처 반응 · 물리 모델 상호작용 규명", desc: "수비 캐릭터의 멈칫 동작 완화가 공격 패스 궤적의 간접 너프로 이어진 원리를 밝혀내어 리얼 성향 축구 게임의 Look&Feel 분석력을 입증했습니다." },
-          { title: "2,000건+ 유저 체감 피드백 정량화", desc: "커뮤니티 여론 2,000여 건과 경기당 패스 지표를 교차 검증해 유저가 느끼는 조작 답답함의 원인을 데이터로 증명했습니다." },
-          { title: "패스 손맛을 살리는 타게팅 · 공간 밸런스 검증", desc: "게이지 입력과 아군 침투 모션이 직관적으로 맞물리는 타게팅 로직과 수비 간격 시뮬레이션으로 공수 패턴 다변화를 이끌어냈습니다." }
+          { title: "선수 모션 · 물리 모델 상호작용(간접 너프) 규명", desc: "수비 캐릭터의 멈칫 동작 완화가 공격 패스 궤적의 간접 너프로 이어진 메커니즘을 밝혀내어 축구 게임의 모션·물리 Look&Feel 이해도를 입증했습니다." },
+          { title: "2,000건+ 유저 체감 여론 및 경기 지표 교차 분석", desc: "커뮤니티 피드백 2,000여 건과 경기당 패스 지표를 대조해 유저가 느끼는 조작 답답함의 원인을 객관적 수치로 증명했습니다." },
+          { title: "조작 손맛을 살리는 타게팅 · 수비 간격 시뮬레이션", desc: "패스 게이지와 수동 침투 움직임이 직관적으로 연동되는 타게팅 개선안과 수비 라인 시뮬레이션으로 공수 패턴 다변화를 검증했습니다." }
         ],
         assets: [
-          { type: "pdf", title: "물리·타게팅 개선안", url: "P3_1_개선사항.pdf", portrait: false },
-          { type: "pdf", title: "모션·메타 분석 보고서", url: "P3_3.pdf", portrait: true },
-          { type: "pdf", title: "유저 플레이 감각 리서치", url: "P3_4.pdf", portrait: true },
-          { type: "pdf", title: "패치 사이드이펙트 분석서", url: "P3_2_게임분석서.pdf", portrait: true }
+          { type: "pdf", title: "밸런스·물리 개선안", url: "P3_1_개선사항.pdf", portrait: false },
+          { type: "pdf", title: "기획 분석 보고서", url: "P3_3.pdf", portrait: true },
+          { type: "pdf", title: "타인 플레이 리서치", url: "P3_4.pdf", portrait: true },
+          { type: "pdf", title: "패치 영향 분석서", url: "P3_2_게임분석서.pdf", portrait: true }
         ]
       },
       {
         pos: "CMF", posGroup: "mf", colGroup: "mf", tooltipBelow: false,
-        isCore: true, workMode: "team", chipText: "👥 10인 팀 · 컨셉/PM/VBA", listBadge: "👥 10인 팀 협업 (기획4·개발6)",
+        isCore: true, isTeam: true,
+        teamChipText: "👥 10인 팀 협업 (기획4·개발6)",
         cats: "team core concept table",
         docLabel: "📑 자료 5종",
-        title: "10인 협업 세계관 컨셉 · 테이블 툴",
-        metric: "초기 컨셉·세계관 기믹 · VBA 에러 0%",
-        tipSub: "👥 10인 팀(기획4·개발6) · 컨셉 창작 · PM · 테이블 관리",
-        tipDesc: "코코두기 초기 컨셉·세계관 기믹 정립, 전체 레벨·UI 명세, PM 조율 및 오입력 방지 VBA 테이블 입력기 제작",
-        tag: "CMF · [C] 핵심 허브 · 10인 팀 협업 (초기 컨셉·세계관 기믹 · PM · VBA 테이블 관리)",
+        title: "다인 협업 컨셉 · 테이블 관리 (코코두기)",
+        metric: "초기 컨셉·레벨·PM · VBA 에러 0%",
+        tipSub: "👥 10인 팀 협업 (기획 4 · 개발 6) // 최우수 수료",
+        tipDesc: "초기 컨셉·세계관 기믹 정립, 전체 레벨 디자인, PM 일정 조율 및 오입력 방지 Excel VBA 데이터 입력기 구축",
+        tag: "CMF // TEAM COLLAB · 10인 팀 협업 프로젝트 (기획 4명 · 개발 6명)",
         img: "P2.png",
         roleBoard: {
-          isTeam: true,
           badge: "👥 10인 팀 협업 (기획 4 · 개발 6)",
           total: "기획 파트 기여도 40% (리드)",
-          meta: "담당 파트별 수행 기여도 (참여 팀 중 최고 평가 수료)",
+          meta: "담당 파트별 역할 및 기여 내역 (참여 팀 중 최고 평가 수료)",
           bars: [
-            ["초기 컨셉·세계관 기믹 기획서 작성 및 방향성 정립", 30, "30% (주도)"],
-            ["전체 스테이지 레벨 디자인 & 다직군 일정 조율 PM", 100, "100% (전담)"],
-            ["오입력 방지 GUI 기반 Excel VBA 데이터 테이블 입력기", 100, "100% (단독 구축)"]
+            ["초기 컨셉 기획서 작성 & 핵심 세계관 기믹 정립", 30, "30% (주도)"],
+            ["전체 스테이지 레벨 디자인 & 학습 곡선 설계", 100, "전담 수행"],
+            ["기획(4)-개발(6) 일정 조율 및 마일스톤 PM", 100, "전담 수행"],
+            ["데이터 오입력 방지 Excel VBA 전용 입력 툴 제작", 100, "전담 구축"]
           ]
         },
-        desc: "기획 4명·개발 6명 규모의 10인 팀 프로젝트 '코코두기'에서 초기 컨셉·세계관 기믹 기획서 작성, 전체 레벨 디자인, 다직군 일정 조율 PM을 맡고, 테이블 오입력을 원천 차단하는 Excel VBA 전용 입력기를 배포해 최고 평가 수료를 이끈 중원 허브 프로젝트입니다.",
+        desc: "기획 4명·개발 6명으로 구성된 10인 팀 협업 프로젝트 '코코두기'에서 초기 컨셉 기획서 작성, 전체 스테이지 레벨 디자인, 다직군 일정 조율 PM, 데이터 오입력 방지 Excel VBA 전용 툴 제작을 맡아 참여 팀 중 최고 평가로 수료한 프로젝트입니다.",
         bullets: [
-          "초기 컨셉 기획서 작성 및 세계관 기믹·UI Look&Feel 명세, 기획4·개발6 마일스톤 관리 PM",
-          "아이템·스테이지 테이블 오입력을 원천 차단하는 GUI Excel VBA 툴 배포로 휴먼 에러 0% 달성"
+          "10인 팀(기획 4·개발 6) 초기 컨셉 기획, 전체 레벨 디자인 전담 및 직군 간 마일스톤 관리 PM",
+          "테이블 오입력을 원천 차단하는 GUI 기반 Excel VBA 전용 입력기 제작·배포로 휴먼 에러 0% 달성"
         ],
         achievements: [
-          { title: "초기 세계관·캐릭터 기믹 창작 및 명확한 문서화", desc: "캐릭터 설정과 세계관 규칙이 인게임 협동 기믹으로 자연스럽게 표현되도록 초기 컨셉 기획서와 학습 곡선을 설계했습니다." },
-          { title: "아이템·데이터 테이블 무결성 VBA 툴 단독 구축", desc: "스킨·모션·음성·이펙트 테이블 관리에 즉시 적용 가능한 GUI 기반 VBA 유효성 검증 입력기를 배포해 휴먼 에러 0%와 효율 30% 향상을 달성했습니다." },
-          { title: "다직군 협업 PM & Figma Look&Feel 명세", desc: "기획·개발 10인 간 일정을 조율하고 Figma 화면·연출 명세로 구현 오차를 줄여 최우수 평가를 받았습니다." }
+          { title: "초기 컨셉·기믹 기획서 작성 및 전체 레벨 디자인", desc: "초기 컨셉 기획서를 작성해 세계관과 코어 방향성을 정립하고, 유저 테스트 기반의 기믹 학습 곡선과 전체 레벨을 설계했습니다." },
+          { title: "데이터 테이블 무결성 확보용 Excel VBA 툴 제작", desc: "협업 중 발생하는 테이블 오입력을 막기 위해 GUI 입력창·유효성 검증 VBA 툴을 제작·배포하여 휴먼 에러 0%와 작업 효율 30% 향상을 이끌었습니다." },
+          { title: "기획(4)-개발(6) 일정 관리 PM & Figma UI/UX 명세", desc: "PM으로서 직군 간 일정과 우선순위를 조율하고 Figma 상세 화면 명세로 구현 오차를 줄여 최우수 평가를 받았습니다." }
         ],
         assets: [
           { type: "video", title: "인게임 플레이 영상", url: "https://www.youtube.com/embed/vZwONdPPuOw" },
-          { type: "pdf", title: "컨셉·협업 프로젝트 보고서", url: "P2_1.pdf", portrait: false },
-          { type: "pdf", title: "Figma Look&Feel UI 명세", url: "P2_2.pdf", portrait: false },
+          { type: "pdf", title: "프로젝트 보고서", url: "P2_1.pdf", portrait: false },
+          { type: "pdf", title: "피그마 UI/UX 명세", url: "P2_2.pdf", portrait: false },
           { type: "excel-combined", title: "VBA 데이터 테이블 입력기", videoUrl: "https://www.youtube.com/embed/ZYoy6ipJgSg", downloadUrl: "./KOKO_Data_Manager.xlsm.xlsm" },
           { type: "link", title: "Notion 상세 기획·테이블 DB", url: "https://www.notion.so/2bedfa2a48818195bbcdc00abec311d2" }
         ]
       },
       {
         pos: "LDF", posGroup: "df", colGroup: "df", tooltipBelow: true,
-        isCore: true, workMode: "solo-dev", chipText: "👤 1인 개발 100% · 통합 2종", listBadge: "👤 1인 기획·개발 100% (2종 통합)",
-        cats: "solo core concept",
-        docLabel: "🎵 사운드·개발 7종",
-        title: "1인 개발 (사운드 축구 리듬 & 디펜스)",
-        metric: "음원·판정 엔진 적용 · 컨셉~빌드 완수",
-        tipSub: "👤 1인 기획·개발 100% · RHYTHM ELEVEN & Mazing 디펜스",
-        tipDesc: "음원 관리·비트 판정 사운드 및 축구 연출을 엔진에 직접 적용한 리듬일레븐과 실시간 경로 디펜스 통합 슬롯",
-        tag: "LDF · [C] 핵심 주전 · 1인 기획·엔진 개발 2종 통합 (사운드 축구 리듬 & Mazing 디펜스)",
+        isCore: true, isTeam: false,
+        cats: "core concept",
+        docLabel: "🎵 사운드·개발 6종",
+        title: "자체 개발 (사운드 축구 리듬 & 디펜스)",
+        metric: "음원·판정 엔진 적용 · 컨셉~구현",
+        tipSub: "SOUND & ENGINE DEV // RHYTHM ELEVEN & 디펜스",
+        tipDesc: "음원 비트 판정·사운드 피드백 및 축구 연출을 엔진에 구현한 리듬일레븐과 실시간 경로 탐색 Mazing 디펜스",
+        tag: "LDF // MAIN PICK · 자체 기획·개발 (사운드 축구 리듬 & Mazing 디펜스)",
         img: "P1.png",
-        roleBoard: {
-          badge: "👤 1인 단독 기획 · 사운드/엔진 구현", total: "전체 기여도 100%",
-          bars: [
-            ["축구 리듬 'RHYTHM ELEVEN' 음원 싱크·효과음·연출 엔진 적용", 100, "100% (단독)"],
-            ["실시간 경로 'Mazing 디펜스' 컨셉 기획·밸런싱·엔진 구현", 100, "100% (단독)"]
-          ]
-        },
-        desc: "기획 문서를 넘어 실제 게임 엔진 위에서 음원 관리, 비트 판정 사운드, 캐릭터 애니메이션 호출의 Look&Feel을 직접 구현한 1인 개발작 2종 통합 슬롯입니다. 축구의 패스·슛 판단과 리듬 액션을 융합한 'RHYTHM ELEVEN'과 실시간 동선 설계 'Mazing 디펜스'를 컨셉 기획부터 포스트모템까지 단독 완수했습니다.",
+        roleBoard: null,
+        desc: "게임 엔진 위에서 음원 싱크, 판정 효과음, 캐릭터 애니메이션과 레벨 규칙의 Look&Feel을 직접 구현한 자체 개발작 2종 슬롯입니다. 축구의 패스·슛 판단과 리듬 액션을 융합한 'RHYTHM ELEVEN'과 타워 배치가 실시간 적 이동 경로가 되는 'Mazing 디펜스'의 컨셉 기획서·플레이 영상·포스트모템을 수록했습니다.",
         bullets: [
-          "[RHYTHM ELEVEN] 포지션 거리 기반 9단계 난이도와 음원 비트 판정·효과음·연출 배열 엔진 직접 적용",
-          "[Mazing 디펜스] 실시간 경로 탐색 레벨 구현 및 Excel 성장 시뮬레이션으로 2시간+ 몰입 검증"
+          "[RHYTHM ELEVEN] 축구 규칙·포지션 거리 기반 9단계 동적 난이도 설계 및 음원 비트 판정·연출 엔진 적용",
+          "[Mazing 디펜스] 실시간 경로 탐색 레벨 구축 및 Excel 웨이브 성장 시뮬레이션으로 2시간+ 몰입 검증"
         ],
         achievements: [
-          { title: "사운드 기획 · 음원 싱크 및 엔진 직접 적용", desc: "패스·슈팅 상황에 맞춘 음원 템포 연동, 판정 효과음 피드백, 중복 입력 방지 로직 및 배열 기반 캐릭터 모션 호출을 엔진에 직접 구현했습니다." },
-          { title: "축구 규칙의 세계관적 재해석과 문서 자산화", desc: "오프사이드·반칙 등 축구 규칙을 리듬 미스 연출과 결합하여 컨셉 기획서·화면 설계도·포스트모템으로 체계화했습니다." },
-          { title: "엔진 리소스 파이프라인 이해 기반 협업력", desc: "사운드·스프라이트 리소스 등록과 이벤트 트리거 구조를 직접 다루어 사운드팀·클라이언트 개발자와 실무 언어로 소통합니다." }
+          { title: "사운드·음원 비트 판정 기획 및 엔진 적용", desc: "패스·슈팅 선택에 연동되는 음원 템포와 타격 효과음 피드백, 중복 판정 방지 로직 및 배열 기반 애니메이션 호출 구조를 엔진에 직접 적용했습니다." },
+          { title: "축구 규칙의 게임적 재해석 및 동적 난이도(DDA)", desc: "오프사이드·반칙 등 축구 규칙을 리듬 미스 연출과 결합하고 포지션 거리에 따라 9단계로 변화하는 동적 난이도 테이블을 설계했습니다." },
+          { title: "컨셉 기획부터 시뮬레이션 밸런싱·포스트모템까지 완주", desc: "두 프로젝트의 초기 컨셉 기획부터 Excel 성장 곡선 밸런싱, 디버깅 및 개발 후 회고(포스트모템)까지 체계적인 문서로 정리했습니다." }
         ],
         assets: [
           { type: "video", title: "리듬일레븐 사운드·플레이 영상", url: "https://www.youtube.com/embed/F5uLaCbsxe8" },
           { type: "pdf", title: "리듬일레븐 컨셉 기획서", url: "P1_2.pdf", portrait: false },
-          { type: "pdf", title: "리듬일레븐 화면·연출 설계도", url: "P1_3.pdf", portrait: false },
           { type: "pdf", title: "리듬일레븐 포스트모템", url: "P1_4.pdf", portrait: false },
           { type: "video", title: "Mazing 디펜스 플레이 영상", url: "https://www.youtube.com/embed/ZRdI9KmiHtA" },
           { type: "pdf", title: "Mazing 디펜스 컨셉 기획서", url: "P8_1.pdf", portrait: false },
@@ -1563,307 +1616,76 @@
       },
       {
         pos: "RDF", posGroup: "df", colGroup: "df", tooltipBelow: false,
-        isCore: false, workMode: "solo", chipText: "👤 1인 100% · 통합 2종", listBadge: "👤 개인 100% (글로벌 PC/콘솔 2종)",
-        cats: "solo concept bm table",
-        docLabel: "⚡ 기획·웹시뮬 4종",
+        isCore: false, isTeam: false,
+        cats: "concept bm table",
+        docLabel: "⚡ 기획·시뮬 4종",
         title: "글로벌 PC/콘솔 아이템·피드백 기획",
-        metric: "아이템 세계관 고증 · 파괴 Look&Feel",
-        tipSub: "👤 개인 100% · 배그 신규 아이템(AN-94) & 아크레이더스 분석",
-        tipDesc: "글로벌 PC/콘솔 경쟁 게임의 아이템 메커니즘 세계관 고증(배그) 및 물리 파괴 시청각 피드백·생태계(아크레이더스)",
-        tag: "RDF · 글로벌 PC/콘솔 경쟁 게임 아이템 컨셉 고증 & 타격 Look&Feel 분석 (2종 통합)",
+        metric: "아이템 고증 컨셉 · 파괴 Look&Feel",
+        tipSub: "GLOBAL PC/CONSOLE // 배그 AN-94 & 아크레이더스",
+        tipDesc: "실제 메커니즘 고증 기반 브릿지 아이템 기획·TTK 시뮬레이터(배그) 및 물리 파괴 피드백·생태계 분석(아크레이더스)",
+        tag: "RDF // GLOBAL PC & CONSOLE · 아이템 컨셉 고증 & 타격 피드백 분석",
         img: "P7.png",
-        roleBoard: {
-          badge: "👤 1인 단독 글로벌 PC/콘솔 기획·분석", total: "전체 기여도 100%",
-          bars: [
-            ["배그 AN-94 메커니즘 고증 아이템 기획 & TTK 시뮬레이터", 100, "100% (단독)"],
-            ["아크레이더스 개체 세계관 상성 & 부위 파괴 피드백 역기획", 100, "100% (단독)"]
-          ]
-        },
-        desc: "글로벌 타깃 PC/콘솔 멀티플레이 경쟁 게임 2종을 다룬 통합 슬롯입니다. 실제 풀리 메커니즘 고증을 통해 입문~숙련 브릿지 역할을 하는 신규 아이템(AN-94) 기획·시뮬레이터 검증과, 아크레이더스의 개체별 생태계 및 부위 파괴 시청각 피드백(Look&Feel) 역기획을 담았습니다.",
+        roleBoard: null,
+        desc: "글로벌 타깃 PC/콘솔 멀티플레이 경쟁 게임 2종을 다룬 슬롯입니다. 실제 풀리 메커니즘 고증을 통해 입문자와 숙련자를 잇는 신규 아이템(AN-94 2점사 총기) 기획·시뮬레이터 검증과, 아크레이더스의 개체별 상성 생태계 및 실시간 부위 파괴 시청각 피드백(Look&Feel) 분석을 담았습니다.",
         bullets: [
-          "[배틀그라운드] 초기 이탈률(39.6%) 완화를 위한 고증 기반 2점사 아이템 기획 및 웹/VBA 시뮬 검증",
-          "[아크레이더스] 경쟁 피로도를 보완하는 협동 레이드 생태계 및 관절·장갑 파쇄 시청각 피드백 도식화"
+          "[배틀그라운드] 초기 이탈률(39.6%) 완화를 위한 고증 기반 2점사 브릿지 총기 기획 및 웹/VBA 시뮬 검증",
+          "[아크레이더스] 하드코어 이탈을 방어하는 협동 생태계 및 관절·장갑 부위 파괴 시청각 피드백 도식화"
         ],
         achievements: [
-          { title: "아이템의 세계관적 고증과 명확한 컨셉 표현", desc: "단순 수치 변주가 아닌 초탄·차탄 동점 타격 메커니즘을 아이템 고유 기믹으로 설득력 있게 풀어내 상품성과 존재 이유를 확립했습니다." },
-          { title: "시청각 타격 피드백(Look&Feel)과 코어 루프 연결", desc: "부위 파괴 시 즉각적인 물리·사운드·모션 변화가 전술적 공략과 아이템 크래프팅으로 이어지는 글로벌 콘솔/PC 감각을 구조화했습니다." },
-          { title: "웹 & VBA 시뮬레이터 기반 테이블 사전 검증", desc: "거리·숙련도별 아이템 효율을 즉시 검증하는 시뮬레이터를 구축해 기존 메타 붕괴 리스크를 사전에 차단했습니다." }
+          { title: "실제 고증을 살린 아이템 컨셉 표현과 포지셔닝", desc: "초탄·차탄이 동일 지점에 박히는 실제 하이퍼 버스트 메커니즘을 아이템 고유 기믹으로 풀어내어 명확한 개성과 상품 존재 이유를 확보했습니다." },
+          { title: "물리 파쇄 피드백(Look&Feel)과 성장 코어 루프 분석", desc: "부위 파괴 시 즉각적인 모션·사운드·외형 변화가 공략의 재미와 거점 아이템 제작으로 이어지는 글로벌 콘솔/PC 문법을 구조화했습니다." },
+          { title: "웹 & Excel VBA 시뮬레이터 기반 사전 밸런스 검증", desc: "거리·숙련도별 교전 효율(TTK)을 전수 비교하는 시뮬레이터를 통해 숙련자 남용 리스크를 사전에 제어했습니다." }
         ],
         assets: [
-          { type: "pdf", title: "배그 신규 아이템(AN-94) 제안서", url: "P7_1.pdf", portrait: false },
+          { type: "pdf", title: "배그 신규 총기(AN-94) 제안서", url: "P7_1.pdf", portrait: false },
           { type: "pdf", title: "아크레이더스 생태계·피드백 분석", url: "P9.pdf", portrait: true },
-          { type: "excel-combined", title: "VBA 아이템 TTK 시뮬레이터", videoUrl: "https://www.youtube.com/embed/-xaOORJoAKg", downloadUrl: "./AN94_Weapon_Simulator.xlsm" },
-          { type: "websim-ttk", title: "⚡ 웹 아이템 효율 시뮬레이터" }
+          { type: "excel-combined", title: "TTK 엑셀 시뮬레이터", videoUrl: "https://www.youtube.com/embed/-xaOORJoAKg", downloadUrl: "./AN94_Weapon_Simulator.xlsm" },
+          { type: "websim-ttk", title: "⚡ 웹 TTK 시뮬레이터 체험" }
         ]
       },
       {
         pos: "GK", posGroup: "gk", colGroup: "gk", tooltipBelow: false,
-        isCore: false, workMode: "solo", chipText: "👤 1인 100% · 통합 2종", listBadge: "👤 개인 100% (테이블·데이터 2종)",
-        cats: "solo table",
-        docLabel: "⚡ 테이블·데이터 4종",
-        title: "테이블 자동 검증 & 시장 데이터 모델링",
-        metric: "테이블 검증 70%↓ · Python 수요 분석",
-        tipSub: "👤 개인 100% · 최후방 데이터 테이블 수문장 (2종 통합)",
-        tipDesc: "테이블 수치 변경 시 즉시 기댓값을 검증하는 자동화 시뮬레이터(검토 70% 단축) 및 Python 시장 수요 모델링",
-        tag: "GK · 최후방 수문장 · 아이템·밸런스 테이블 검증 자동화 & 시장 수요 정량 모델링 (2종 통합)",
+        isCore: false, isTeam: false,
+        cats: "table",
+        docLabel: "⚡ 테이블·분석 4종",
+        title: "테이블 자동 검증 & 수요 데이터 분석",
+        metric: "테이블 검증 70%↓ · Python 정량 모델",
+        tipSub: "DATA & TABLE GUARDIAN // 시뮬레이터 & Python 분석",
+        tipDesc: "테이블 수치 변경 시 기댓값을 자동 검증하는 시뮬레이터(검토 70% 단축) 및 Python·QGIS 복합 가중치 수요 분석",
+        tag: "GK // DATA GUARDIAN · 테이블 검증 자동화 시뮬레이터 & 수요 정량 모델링",
         img: "P6_1.PNG",
-        roleBoard: {
-          badge: "👤 1인 단독 테이블 검증·데이터 모델링", total: "전체 기여도 100%",
-          bars: [
-            ["정규분포 기반 테이블 자동 검증 VBA/웹 시뮬레이터 구축", 100, "100% (단독)"],
-            ["Python·QGIS 7개 복합 변수 가중치 시장/수요 정량 분석", 100, "100% (단독)"]
-          ]
-        },
-        desc: "라이브 서비스의 최후방을 지키는 골키퍼 슬롯으로, 대량의 테이블 수정 시 결과를 자동 검증해 검토 시간을 70% 단축한 VBA·웹 시뮬레이터와 정성적 불만을 7개 복합 지표로 정량화해 최적 타깃을 도출한 Python·QGIS 데이터 분석을 통합했습니다.",
+        roleBoard: null,
+        desc: "라이브 데이터 정합성을 지키는 최후방 슬롯으로, 테이블 수치 변경 시 통계 기댓값과 승률을 자동 산출해 검토 시간을 70% 단축한 VBA·웹 시뮬레이터와 정성적 불만을 7개 복합 변수 가중치로 정량화해 최적 입지를 도출한 Python·QGIS 데이터 분석 보고서를 통합했습니다.",
         bullets: [
-          "테이블 수치 변경 즉시 기댓값·분포를 자동 산출하는 VBA/웹 시뮬레이터로 검토 시간 70% 절감",
-          "유저(시민) 니즈를 Python 가중치 정규화 및 시각화로 수치화해 객관적 의사결정 근거 도출"
+          "정규분포 기반 기댓값 수식화 및 반복 검증 자동화 시뮬레이터로 테이블 검토 시간 70% 단축",
+          "정성적 니즈를 Python 7개 복합 변수 가중치 정규화 및 QGIS 시각화로 전환해 최적 타깃 도출"
         ],
         achievements: [
-          { title: "테이블 패치 리스크를 막는 자동 검증 파이프라인", desc: "수작업 계산 실수를 방지하고 테이블 파라미터 변경 즉시 1,000회 모의 검증 결과를 확인하는 자동화 환경을 구축했습니다." },
-          { title: "감에 의존하지 않는 시장 · 타깃 수요 정량화", desc: "공급 공백과 이용자 불편을 다변수 가중치 모델로 정규화하여 신규 상품·컨텐츠 기획 시 명확한 근거를 제시합니다." },
-          { title: "팀 생산성을 높이는 실무형 매크로 툴 개발", desc: "기획 팀원 누구나 클릭 한 번으로 테이블 정합성과 밸런스 추이를 점검할 수 있는 도구를 직접 제작·배포합니다." }
+          { title: "테이블 수정 리스크를 줄이는 자동 검증 환경", desc: "테이블 파라미터 변경 즉시 이론 기댓값과 1,000회 반복 모의전투 승률이 연동되어 밸런스 결함을 패치 전에 차단합니다." },
+          { title: "주관을 배제한 다변수 가중치 데이터 모델링", desc: "공급 불균형과 이용자 불편을 Python 데이터 전처리·정규화로 수치화하여 설득력 있는 의사결정 근거를 도출했습니다." },
+          { title: "실무 생산성을 높이는 검증 도구 설계 역량", desc: "반복적인 테이블 수치 검토 업무를 매크로와 시뮬레이터로 자동화해 기획 완성도와 협업 속도를 함께 높입니다." }
         ],
         assets: [
-          { type: "excel-combined", title: "VBA 테이블 검증 시뮬레이터", videoUrl: "https://www.youtube.com/embed/1uGaO8PXr3k", downloadUrl: "./Weapon_Balance_Simulator.xlsm.xlsm" },
-          { type: "pdf", title: "검증 시뮬레이터 설계 기획서", url: "P6_1_1.pdf", portrait: false },
-          { type: "websim-combat", title: "⚡ 웹 테이블 시뮬레이터 체험" },
-          { type: "pdf", title: "Python·QGIS 수요 데이터 분석서", url: "P5_데이터분석.pdf", portrait: false }
+          { type: "excel-combined", title: "VBA 밸런스 시뮬레이터 시연 & 파일", videoUrl: "https://www.youtube.com/embed/1uGaO8PXr3k", downloadUrl: "./Weapon_Balance_Simulator.xlsm.xlsm" },
+          { type: "pdf", title: "시뮬레이터 설계 기획서", url: "P6_1_1.pdf", portrait: false },
+          { type: "websim-combat", title: "⚡ 웹 밸런스 시뮬레이터 체험" },
+          { type: "pdf", title: "Python·QGIS 데이터 분석 보고서", url: "P5_데이터분석.pdf", portrait: false }
         ]
       }
     ];
 
     var masterPortfolioDoc = {
-      tag: "MASTER PORTFOLIO · 36 PAGES PDF",
+      tag: "MASTER PORTFOLIO // 36 PAGES PDF",
       title: "이재영 종합 게임 기획 포트폴리오 (36p)",
-      desc: "이력 및 EA Korea·컴투스 실무 경력부터 사운드 축구 리듬 'RHYTHM ELEVEN' 1인 기획·개발, 10인 협업 '코코두기'(초기 컨셉·레벨·PM·VBA 테이블 툴), 라이브 BM 상품 및 축구 물리/모션 개선안, 데이터 분석까지 한 권으로 집약한 종합 포트폴리오 원본입니다.",
+      desc: "이력 및 EA Korea·컴투스 실무 경력부터 사운드 축구 리듬 'RHYTHM ELEVEN' 자체 개발, 10인 팀 협업 '코코두기'(초기 컨셉·레벨·PM·VBA 테이블 툴), 라이브 BM 상품 및 축구 물리/모션 개선안, 데이터 분석까지 한 권으로 집약한 종합 포트폴리오 원본입니다.",
       achievements: [
-        { title: "Part 1 · 사운드 축구 리듬 1인 개발 & 10인 팀 협업", desc: "음원·판정 엔진 직접 적용작 'RHYTHM ELEVEN' 및 10인 협업 '코코두기'(초기 컨셉·레벨·PM·오입력 방지 VBA 테이블 툴) 수록" },
-        { title: "Part 2 · 라이브 BM 상품 기획 & 축구 Look&Feel 개선", desc: "시즌패스·패키지 투트랙 BM 설계, 축구 물리·수비 모션 상호작용 개선안, 글로벌 PC/콘솔 아이템 고증 기획 수록" },
-        { title: "Part 3 · 테이블 검증 시뮬레이터 & 시장 데이터 모델링", desc: "데이터 검토 시간을 70% 단축한 자동화 시뮬레이터 및 Python·QGIS 복합 가중치 정량 분석 수록" }
+        { title: "Part 1 · 사운드 축구 리듬 자체 개발 & 10인 팀 협업", desc: "음원·판정 엔진 적용작 'RHYTHM ELEVEN' 및 10인 팀 협업 '코코두기'(초기 컨셉·전체 레벨·PM·오입력 방지 VBA 테이블 툴) 수록" },
+        { title: "Part 2 · 라이브 BM 상품 기획 & 축구 Look&Feel 개선", desc: "시즌패스·패키지 투트랙 BM 제안서, 축구 물리·수비 모션 상호작용 개선안, 배그 신규 총기(AN-94) 고증 기획 수록" },
+        { title: "Part 3 · 테이블 검증 시뮬레이터 & 정량 데이터 분석", desc: "데이터 검토 시간을 70% 단축한 자동화 시뮬레이터 및 Python·QGIS 복합 가중치 분석 수록" }
       ],
       assets: [
         { type: "pdf", title: "종합 포트폴리오 원본 (36p)", url: "포트폴리오.pdf", altUrls: ["Portfolio.pdf", "portfolio.pdf", "P0.pdf"], portrait: false }
       ]
-    };
-
-    /* ★ 프리스타일 풋볼 2 맞춤형 오리지널 기획서 (4개 서브탭 인터랙티브 뷰어) */
-    function renderFsf2SpecHtml() {
-      return '<div class="websim-wrap"><div class="websim-board">' +
-        '<div class="websim-head">' +
-          '<div>' +
-            '<span class="fsf2-tag gold" style="margin-bottom:5px;display:inline-block;">WOORE · FREESTYLE FOOTBALL 2 ORIGINAL DESIGN SPEC</span>' +
-            '<h3>⚽ 신규 캐릭터 [KAI] 세계관·성우 디렉팅·사운드웨이브 BM 번들 &amp; 테이블 명세</h3>' +
-            '<p>언리얼 엔진 5 기반 5v5 캐릭터 축구 환경(Non-P2W)에 맞춰 캐릭터 설정·성우 대본·코스메틱 상품·테이블 구조를 통합 설계했습니다.</p>' +
-          '</div>' +
-          '<div class="fsf2-subnav">' +
-            '<button type="button" class="fsf2-subbtn active" onclick="switchFsf2SubTab(0, this)">01. 캐릭터 설정·스토리</button>' +
-            '<button type="button" class="fsf2-subbtn" onclick="switchFsf2SubTab(1, this)">02. 성우 대본·연기 디렉팅</button>' +
-            '<button type="button" class="fsf2-subbtn" onclick="switchFsf2SubTab(2, this)">03. BM 번들·세계관 아이템</button>' +
-            '<button type="button" class="fsf2-subbtn" onclick="switchFsf2SubTab(3, this)">04. 아이템·사운드 테이블</button>' +
-          '</div>' +
-        '</div>' +
-
-        /* SUB-TAB 0: 캐릭터 설정 & 스토리 (Look&Feel) */
-        '<div class="fsf2-sec active" id="fsf2Sec0">' +
-          '<div class="fsf2-grid-2">' +
-            '<div class="fsf2-box">' +
-              '<h4><i class="fas fa-user-astronaut"></i> 캐릭터 프로파일 : 카이 벨로소 (KAI VELOSO)</h4>' +
-              '<div class="fsf2-kv-row">' +
-                '<span class="fsf2-tag green">포지션: MF (중원 배급·탈압박)</span>' +
-                '<span class="fsf2-tag">국적: 브라질 (상파울루)</span>' +
-                '<span class="fsf2-tag gold">아키타입: 피치 위의 비트메이커</span>' +
-              '</div>' +
-              '<p><strong>[배경 스토리 &amp; 결핍]</strong> 명문 유스 아카데미에서 "감독의 메트로놈처럼 정해진 박자에만 패스하라"는 기계적 전술에 반발해 방출된 천재 미드필더. 상파울루 고가도로 밑 빗물 고인 스트리트 코트에서 디제잉 브레이크 비트에 맞춰 볼을 끄는 독창적 리듬 축구를 완성해 글로벌 리그 FSF에 입성했습니다.</p>' +
-              '<div class="fsf2-quote">"전술판 위엔 정해진 선만 있지? 내 발밑엔 엇박자(Off-beat)가 있어. 따라올 테면 박자부터 맞춰 봐."</div>' +
-              '<p><strong>[언리얼 5 Look &amp; Feel / 모션캡처 디렉팅]</strong> 178cm·낮은 무게중심. 정통 축구 선수의 스프린트 자세에 브라질 풋살 특유의 <strong>발바닥 볼 롤링(Sole Roll)</strong>과 어깨 웨이크 페인팅을 결합해, 백뷰(Back-View) 카메라에서도 등·어깨 실루엣만으로 탈압박 방향이 읽히도록 설계했습니다.</p>' +
-            '</div>' +
-            '<div class="fsf2-box">' +
-              '<h4><i class="fas fa-bolt"></i> 시그니처 프리스타일 무브 2종 (Non-P2W 전술 개성)</h4>' +
-              '<p>과금 스탯 강화 없이 <strong>2-1-2 / 2-2-1 포메이션의 허리 단절</strong>을 풀어주는 고유 메커니즘과 시청각 손맛에 집중했습니다.</p>' +
-              '<div class="fsf2-quote" style="border-left-color:var(--accent-sky);color:#E0F2FE;font-style:normal;">' +
-                '<strong>① [Active] 오프비트 턴 (Off-Beat Turn)</strong><br>' +
-                '• <strong>발동/기믹:</strong> 상대 DF 태클 판정 직전 발바닥으로 공을 반 박자 늦게 끌어당기며 역방향 180도 탈압박.<br>' +
-                '• <strong>사운드/연출:</strong> 묵직한 로우패스 필터(Low-pass) 서브베이스 효과음 후 정박 스냅 사운드 출력으로 역동작 쾌감 극대화.' +
-              '</div>' +
-              '<div class="fsf2-quote" style="border-left-color:var(--accent-green-bright);color:#D1FAE5;font-style:normal;">' +
-                '<strong>② [Passive/Link] 드롭 더 스루 (Drop the Through)</strong><br>' +
-                '• <strong>발동/기믹:</strong> 중원에서 전방 FW에게 노룩(No-look) 아웃프런트 스루패스 연결 시 시선 페이크 모션 발동.<br>' +
-                '• <strong>시인성 UX:</strong> 아군 FW에게만 보이는 청록색 비트 펄스 낙구 링 표시(혼전 중 패스 타겟 인지율 개선).' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-
-        /* SUB-TAB 1: 성우 대본 & 연기 디렉팅 시트 */
-        '<div class="fsf2-sec" id="fsf2Sec1">' +
-          '<div class="fsf2-hud-preview playing" id="fsf2VoiceHud">' +
-            '<div>' +
-              '<span style="font-size:0.71rem;font-weight:800;color:var(--accent-green-bright);display:block;">🎧 IN-GAME VOICE &amp; SUBTITLE HUD PREVIEW (아래 대사 행을 클릭해 테스트하세요)</span>' +
-              '<strong id="fsf2HudLine" style="font-size:0.95rem;color:#FFFFFF;">[VO_KAI_PICK_01] "볼륨 올려! 오늘 중원 템포는 내가 쥐고 흔든다."</strong>' +
-              '<span id="fsf2HudDir" style="font-size:0.76rem;color:#A7F3D0;display:block;margin-top:2px;">연기 디렉팅: 여유로운 미소 섞인 미드톤, 첫 음절("볼륨")에 탄력 있는 악센트 · 헤드폰을 고쳐 쓰는 모션 18f 싱크</span>' +
-            '</div>' +
-            '<div class="fsf2-wave"><i></i><i></i><i></i><i></i></div>' +
-          '</div>' +
-          '<div class="fsf2-table-wrap">' +
-            '<table class="fsf2-table">' +
-              '<thead><tr><th>Voice_ID / 상황</th><th>한국어 대본 &amp; 글로벌(EN) 로컬라이징</th><th>성우 연기 디렉팅 노트</th><th>엔진 오디오 규칙 (UE5)</th></tr></thead>' +
-              '<tbody>' +
-                '<tr class="voice-row" onclick="previewFsf2Voice(\'VO_KAI_PICK_01\', \'볼륨 올려! 오늘 중원 템포는 내가 쥐고 흔든다.\', \'여유로운 미소 섞인 미드톤, 헤드폰을 고쳐 쓰는 드래프트 모션 18f 싱크\')">' +
-                  '<td><code>VO_KAI_PICK_01</code><br>드래프트 픽 확정</td>' +
-                  '<td><strong>"볼륨 올려! 오늘 중원 템포는 내가 쥐고 흔든다."</strong><br><span style="color:var(--text-muted);">"Turn it up! I own the tempo in this midfield."</span></td>' +
-                  '<td>자신감 넘치되 가볍지 않은 미드톤. "볼륨 올려!" 직후 0.2초 짧은 숨 고르기 후 매끄럽게 연결.</td>' +
-                  '<td>UI 2D Stereo / 로비 BGM -4dB 사이드체인 덕킹</td>' +
-                '</tr>' +
-                '<tr class="voice-row" onclick="previewFsf2Voice(\'VO_KAI_PASS_SIG\', \'박자 맞춰 뛰어들어! 드롭!\', \'짧고 날카로운 호흡, 패스 임팩트 프레임 직전 투사하듯 외침\')">' +
-                  '<td><code>VO_KAI_PASS_SIG</code><br>드롭 더 스루 발동</td>' +
-                  '<td><strong>"박자 맞춰 뛰어들어! 드롭!"</strong><br><span style="color:var(--text-muted);">"Catch the beat—Drop!"</span></td>' +
-                  '<td>전력 질주 호흡이 살짝 섞인 실전 콜 플레이 톤. 아군 FW가 즉시 반응할 수 있도록 "드롭!" 발음을 명료하게 끊어 발성.</td>' +
-                  '<td>Team_Radio 버스 우선순위 P1 / 상대 팀에는 3D 감쇠 출력</td>' +
-                '</tr>' +
-                '<tr class="voice-row" onclick="previewFsf2Voice(\'VO_KAI_TURN_01\', \'엇박이라고 했잖아? 발목 조심해.\', \'낮게 깔리는 도발 톤, 탈압박 성공 직후 가벼운 코웃음 호흡 포함\')">' +
-                  '<td><code>VO_KAI_TURN_01</code><br>오프비트 턴 성공</td>' +
-                  '<td><strong>"엇박이라고 했잖아? 발목 조심해."</strong><br><span style="color:var(--text-muted);">"Told you, off-beat. Watch your ankles."</span></td>' +
-                  '<td>상대 태클을 흘려보낸 직후 가벼운 코웃음 호흡(Heh)으로 시작해 여유롭게 툭 던지는 스트리트 감성.</td>' +
-                  '<td>3D Spatial (반경 18m) / 연속 발동 시 쿨타임 12s 제한</td>' +
-                '</tr>' +
-                '<tr class="voice-row" onclick="previewFsf2Voice(\'VO_KAI_CLUTCH\', \'아직 트랙 안 끝났어! 숨 고르고 내 쪽으로 벌려!\', \'다급한 고함이 아닌 팀을 진정시키는 단단한 리더십 톤\')">' +
-                  '<td><code>VO_KAI_CLUTCH</code><br>후반 1점 차 열세</td>' +
-                  '<td><strong>"아직 트랙 안 끝났어! 숨 고르고 내 쪽으로 벌려!"</strong><br><span style="color:var(--text-muted);">"Track\'s not over! Breathe, and open up to me!"</span></td>' +
-                  '<td>짜증이나 다급함을 배제하고 솔로 큐 팀원의 멘탈을 잡아주는 단단하고 리드미컬한 발성.</td>' +
-                  '<td>아군 5인 전용 무전 EQ 필터 살짝 가미 (가독성 확보)</td>' +
-                '</tr>' +
-              '</tbody>' +
-            '</table>' +
-          '</div>' +
-        '</div>' +
-
-        /* SUB-TAB 2: BM 상품 기획 & 아이템의 세계관적 표현 */
-        '<div class="fsf2-sec" id="fsf2Sec2">' +
-          '<div class="fsf2-box" style="padding:11px 15px;">' +
-            '<div class="fsf2-kv-row" style="margin-bottom:4px;">' +
-              '<span class="fsf2-tag gold">번들명: 카이 사운드웨이브 프레스티지 팩</span>' +
-              '<span class="fsf2-tag green">가격: 2,400 F-Coin (단품 합산 대비 25% 할인)</span>' +
-              '<span class="fsf2-tag">무료 재화(리얄) 연계: 기본 컬러 스킨 &amp; 팬 등급 달성 보이스 해금 분리</span>' +
-            '</div>' +
-            '<p style="margin:0;">공정한 경쟁(Non-P2W) 기조를 지키면서 <strong>백뷰 시점·리플레이·세리머니 순간의 자기표현 욕구</strong>를 극대화한 4종 코스메틱 상품 설계입니다.</p>' +
-          '</div>' +
-          '<div class="fsf2-bm-cards">' +
-            '<div class="fsf2-bm-item">' +
-              '<span class="fsf2-tag gold">01 · 레전더리 스킨 (Skin)</span>' +
-              '<h5>상파울루 언더브릿지 윈드브레이커 킷</h5>' +
-              '<div class="fsf2-quote">"고가도로 아래 빗물 튀는 아스팔트 코트, 낡은 붐박스 옆에서 그의 첫 번째 교향곡이 태어났다."</div>' +
-              '<ul>' +
-                '<li><strong>Look&amp;Feel:</strong> UE5 Chaos Cloth 물성이 적용된 크롭 윈드브레이커 + 전력 질주 시 등판 이퀄라이저 라인 발광 기믹.</li>' +
-                '<li><strong>피아식별 보호:</strong> 팀 컬러(홈/어웨이) 외곽 림 라이트 및 하의 컬러 팔레트 자동 동기화 규칙 적용.</li>' +
-              '</ul>' +
-            '</div>' +
-            '<div class="fsf2-bm-item">' +
-              '<span class="fsf2-tag">02 · 세리머니 모션 (Motion)</span>' +
-              '<h5>턴테이블 스크래치 슬라이드 (4.2s)</h5>' +
-              '<div class="fsf2-quote">"골망이 흔들리는 순간, 잔디는 그의 새로운 바이닐(Vinyl) 레코드가 된다."</div>' +
-              '<ul>' +
-                '<li><strong>모션·카메라 연출:</strong> 무릎 슬라이딩 진입 후 잔디 위를 턴테이블처럼 스크래치하며 카메라 로우앵글 줌인(FOV 65→42).</li>' +
-                '<li><strong>팀 협동 트리거:</strong> 어시스트한 아군이 반경 3m 내 접근 시 하이파이브 합동 피니시 포즈로 자동 분기.</li>' +
-              '</ul>' +
-            '</div>' +
-            '<div class="fsf2-bm-item">' +
-              '<span class="fsf2-tag green">03 · 전용 보이스 팩 (Voice)</span>' +
-              '<h5>언더그라운드 파이럿 라디오 보이스팩 (18종)</h5>' +
-              '<div class="fsf2-quote">"해적 방송 주파수 90.5MHz—지금부터 피치의 주인이 바뀝니다."</div>' +
-              '<ul>' +
-                '<li><strong>사운드 차별화:</strong> 세리머니·드래프트·MVP 선정 대사에 아날로그 라디오 워밍 필터와 전용 스크래치 징글 결합.</li>' +
-                '<li><strong>경쟁 공정성:</strong> 인게임 전술 콜(패스 요청/수비 경고)은 명확한 원음 명료도를 유지해 팀 플레이 전달력 보장.</li>' +
-              '</ul>' +
-            '</div>' +
-            '<div class="fsf2-bm-item">' +
-              '<span class="fsf2-tag gold">04 · 홀로그램 이펙트 (VFX)</span>' +
-              '<h5>베이스 드롭 골 홀로그램 &amp; 어시스트 트레일</h5>' +
-              '<div class="fsf2-quote">"결정적 패스가 골문을 여는 순간, 스타디움 전체가 하나의 우퍼로 공명한다."</div>' +
-              '<ul>' +
-                '<li><strong>연출 포인트:</strong> 득점 확정 시 골포스트 주변으로 청록·골드 음파 홀로그램 파동 및 전광판 전용 시그니처 송출.</li>' +
-                '<li><strong>시인성 QA 예외 처리:</strong> 문전 혼전 시야 방해를 막기 위해 <strong>인플레이 중 과도한 파티클을 금지</strong>하고 득점 확정/리플레이 상태에서만 출력.</li>' +
-              '</ul>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-
-        /* SUB-TAB 3: 아이템 & 사운드 테이블 관리 */
-        '<div class="fsf2-sec" id="fsf2Sec3">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
-            '<span style="font-size:0.82rem;color:var(--text-sub);">스킨·모션·음성·이펙트 에셋 참조와 인게임 시인성 마스크(`Visibility_Mask`)를 통합 관리하는 마스터 테이블 명세입니다.</span>' +
-            '<button type="button" class="sim-run-btn" onclick="runFsf2TableCheck()"><i class="fas fa-shield-halved"></i> 테이블 정합성 자동 검증 실행</button>' +
-          '</div>' +
-          '<div class="fsf2-valid-log" id="fsf2ValidLog"></div>' +
-          '<div class="fsf2-table-wrap">' +
-            '<table class="fsf2-table">' +
-              '<thead><tr><th>Item_ID</th><th>Category</th><th>Char_Ref</th><th>Currency / Price</th><th>UE5_Asset &amp; SoundCue_Ref</th><th>Visibility_Mask</th><th>Excl_Rule (예외 규칙)</th></tr></thead>' +
-              '<tbody>' +
-                '<tr><td><code>ITM_SKN_KAI_004</code></td><td>SKIN_BODY</td><td><code>CHR_MF_KAI</code></td><td>F_COIN / 1,200</td><td><code>/Game/Chars/Kai/SK_Underbridge</code></td><td><code>INPLAY_ALL</code></td><td>Team Rim-Light 강제 활성</td></tr>' +
-                '<tr><td><code>ITM_MOT_KAI_002</code></td><td>CEREMONY</td><td><code>CHR_MF_KAI</code></td><td>F_COIN / 800</td><td><code>/Game/Anim/Kai/AM_VinylSlide</code></td><td><code>POST_GOAL_ONLY</code></td><td>아군 3m 진입 시 Coop_Branch</td></tr>' +
-                '<tr><td><code>ITM_VOX_KAI_002</code></td><td>VOICE_PACK</td><td><code>CHR_MF_KAI</code></td><td>F_COIN / 600</td><td><code>/Game/Audio/Cue/SC_Kai_PiratePack</code></td><td><code>TEAM_PRIORITY_1</code></td><td>동시 발화 시 쿨타임 8,000ms</td></tr>' +
-                '<tr><td><code>ITM_VFX_KAI_003</code></td><td>GOAL_HOLO</td><td><code>CHR_MF_KAI</code></td><td>F_COIN / 900</td><td><code>/Game/VFX/Niagara/NS_BassDropGoal</code></td><td><code>REPLAY_CEREMONY</code></td><td>인플레이 박스 혼전 중 출력 차단</td></tr>' +
-                '<tr><td><code>PKG_BND_KAI_SW1</code></td><td>BUNDLE_4X</td><td><code>CHR_MF_KAI</code></td><td>F_COIN / 2,400</td><td><code>REF_ARRAY[4] (25% Discount)</code></td><td><code>STORE_FEATURED</code></td><td>보유 단품 존재 시 차액 자동 차감</td></tr>' +
-              '</tbody>' +
-            '</table>' +
-          '</div>' +
-        '</div>' +
-
-      '</div></div>';
-    }
-
-    window.switchFsf2SubTab = function(idx, btnEl) {
-      var btns = document.querySelectorAll('.fsf2-subbtn');
-      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', i === idx);
-      for (var j = 0; j < 4; j++) {
-        var sec = document.getElementById('fsf2Sec' + j);
-        if (sec) sec.classList.toggle('active', j === idx);
-      }
-    };
-
-    window.previewFsf2Voice = function(id, line, dir) {
-      var lEl = document.getElementById('fsf2HudLine');
-      var dEl = document.getElementById('fsf2HudDir');
-      var box = document.getElementById('fsf2VoiceHud');
-      if (lEl) lEl.textContent = '[' + id + '] "' + line + '"';
-      if (dEl) dEl.textContent = '연기 디렉팅: ' + dir;
-      if (box) {
-        box.classList.remove('playing');
-        void box.offsetWidth;
-        box.classList.add('playing');
-      }
-      try {
-        var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) {
-          var ctx = new Ctx();
-          var osc = ctx.createOscillator();
-          var gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(520, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.09);
-          gain.gain.setValueAtTime(0.06, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(); osc.stop(ctx.currentTime + 0.15);
-        }
-      } catch (e) {}
-    };
-
-    window.runFsf2TableCheck = function() {
-      var log = document.getElementById('fsf2ValidLog');
-      if (!log) return;
-      log.classList.add('show');
-      log.innerHTML = '✓ [검증 완료 · 0 Errors] Primary Key(Item_ID) 중복 없음 · CHR_MF_KAI 외래키 참조 정상 · UE5 Niagara/SoundCue 경로 규칙 일치 · VFX 인플레이 시인성 간섭 차단(REPLAY_CEREMONY 마스크) 및 번들 보유 차액 차감 예외 로직 정상 확인.';
-    };
-
-    window.openFsf2Spec = function(subIdx) {
-      openModal(0, 0);
-      if (typeof subIdx === 'number') {
-        setTimeout(function() {
-          var btns = document.querySelectorAll('.fsf2-subbtn');
-          if (btns[subIdx]) switchFsf2SubTab(subIdx, btns[subIdx]);
-        }, 30);
-      }
     };
 
     function buildPitchAndList() {
@@ -1876,32 +1698,33 @@
 
       for (var i = 0; i < projectsData.length; i++) {
         var p = projectsData[i];
-        var cardCls = 'player-card' +
-          (p.isCore ? ' captain-card' : '') +
-          (p.workMode === 'team' ? ' team-collab-card' : '') +
+        var cardCls = 'player-card role-' + p.posGroup +
+          (p.isTeam ? ' team-collab-card' : '') +
           (p.tooltipBelow ? ' tooltip-below' : '');
-        var coreArmband = p.isCore ? '<span class="captain-armband">[C] 핵심</span>' : '';
+        var coreArmband = p.isCore ? '<span class="captain-armband">★ MAIN</span>' : '';
+        /* 개인 프로젝트는 배지 미표시, 팀 프로젝트만 명시 */
+        var teamThumbChip = p.isTeam ? '<span class="work-type-chip team">' + p.teamChipText + '</span>' : '';
 
         var cardHtml =
           '<div class="pitch-slot">' +
             '<div class="' + cardCls + '" data-idx="' + i + '" data-cats="' + p.cats + '" onclick="openModal(' + i + ')">' +
               '<div class="pc-hover-tooltip">' +
-                '<span class="tip-sub">' + p.tipSub + '</span>' +
+                '<span class="tip-sub tactical-font">' + p.tipSub + '</span>' +
                 '<p class="tip-desc">' + p.tipDesc + '</p>' +
               '</div>' +
               '<div class="pc-header-row">' +
                 '<span class="pc-pos-cluster"><span class="pos-badge ' + p.posGroup + '">' + p.pos + '</span>' + coreArmband + '</span>' +
-                '<span class="doc-badge gold">' + p.docLabel + '</span>' +
+                '<span class="doc-badge">' + p.docLabel + '</span>' +
               '</div>' +
               '<div class="pc-thumb">' +
-                '<span class="work-type-chip ' + p.workMode + '">' + p.chipText + '</span>' +
+                teamThumbChip +
                 '<span class="viewed-check-chip">✓ 열람함</span>' +
                 '<img src="' + p.img + '" alt="' + p.title + '">' +
               '</div>' +
               '<h3 class="pc-title">' + p.title + '</h3>' +
               '<div class="pc-bottom-line">' +
                 '<p class="pc-metric">' + p.metric + '</p>' +
-                '<span class="pc-arrow">열람 ▶</span>' +
+                '<span class="pc-arrow">SELECT ▶</span>' +
               '</div>' +
             '</div>' +
           '</div>';
@@ -1910,22 +1733,22 @@
 
         var bList = '';
         for (var j = 0; j < p.bullets.length; j++) bList += '<li>' + p.bullets[j] + '</li>';
-        var listCore = p.isCore ? '<span class="captain-armband" style="margin-left:6px;">[C] 핵심</span>' : '';
-        var workChip = '<span class="list-work-chip ' + p.workMode + '">' + p.listBadge + '</span>';
-        var multiBadge = '<span class="doc-badge gold" style="margin-left:6px;">' + p.docLabel + '</span>';
-        var listExtraCls = (p.workMode === 'team') ? ' team-list-card' : '';
+        var listCore = p.isCore ? '<span class="captain-armband" style="margin-left:6px;">★ MAIN</span>' : '';
+        var listTeamBadge = p.isTeam ? '<span class="list-team-chip">' + p.teamChipText + '</span>' : '';
+        var multiBadge = '<span class="doc-badge" style="margin-left:6px;">' + p.docLabel + '</span>';
+        var listExtraCls = p.isTeam ? ' team-list-card' : '';
 
         listHtml +=
           '<article class="list-card' + listExtraCls + '" data-idx="' + i + '" data-cats="' + p.cats + '" onclick="openModal(' + i + ')">' +
             '<div class="list-thumb"><img src="' + p.img + '" alt="' + p.title + '"></div>' +
             '<div class="list-body">' +
               '<div>' +
-                '<span class="pos-badge ' + p.posGroup + '">' + p.pos + '</span>' + listCore + workChip + multiBadge +
+                '<span class="pos-badge ' + p.posGroup + '">' + p.pos + '</span>' + listCore + listTeamBadge + multiBadge +
                 '<span class="list-viewed-chip">✓ 열람함</span>' +
                 '<h3>' + p.title + '</h3>' +
                 '<ul class="list-bullets">' + bList + '</ul>' +
               '</div>' +
-              '<div style="text-align:right; font-size:0.82rem; font-weight:800; color:var(--accent-gold); margin-top:4px;">통합 기획서 · 자료 ' + p.assets.length + '종 열람 ▶</div>' +
+              '<div class="tactical-font" style="text-align:right; font-size:0.82rem; font-weight:900; color:var(--arcade-cyan); margin-top:4px;">OPEN DOCS (' + p.assets.length + ') ▶</div>' +
             '</div>' +
           '</article>';
       }
@@ -1941,7 +1764,7 @@
 
     function loadViewedState() {
       try {
-        var raw = localStorage.getItem('ljy_fsf2_viewed_v2');
+        var raw = localStorage.getItem('ljy_fsf2_arcade_v1');
         if (raw) viewedMap = JSON.parse(raw) || {};
       } catch (e) { viewedMap = {}; }
       refreshViewedBadges();
@@ -1949,13 +1772,13 @@
 
     function markProjectViewed(idx) {
       viewedMap[String(idx)] = true;
-      try { localStorage.setItem('ljy_fsf2_viewed_v2', JSON.stringify(viewedMap)); } catch (e) {}
+      try { localStorage.setItem('ljy_fsf2_arcade_v1', JSON.stringify(viewedMap)); } catch (e) {}
       refreshViewedBadges();
     }
 
     window.resetViewedProjects = function() {
       viewedMap = {};
-      try { localStorage.removeItem('ljy_fsf2_viewed_v2'); } catch (e) {}
+      try { localStorage.removeItem('ljy_fsf2_arcade_v1'); } catch (e) {}
       refreshViewedBadges();
       showCopyToast('열람 표시가 초기화되었습니다.');
     };
@@ -2064,15 +1887,18 @@
       btn.textContent = collapsed ? '▶ 좌측 요약 펼치기' : '◀ 좌측 요약 접기';
     };
 
+    /* 팀 프로젝트(roleBoard가 있을 때)만 표시하고 개인 프로젝트는 깔끔하게 숨김 */
     function renderRoleBoard(rb) {
       var box = document.getElementById('modalRoleBox');
       if (!box) return;
-      if (!rb) { box.style.display = 'none'; box.innerHTML = ''; return; }
+      if (!rb) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
       box.style.display = 'flex';
-      box.classList.toggle('is-team', !!rb.isTeam);
-
       var html = '<div class="rb-head-row"><span class="rb-mode-badge">' + rb.badge + '</span><span class="rb-total-pill">' + rb.total + '</span></div>';
-      if (rb.meta) html += '<div class="rb-team-meta"><span><i class="fas fa-sliders" style="color:var(--accent-gold);margin-right:5px;"></i>' + rb.meta + '</span></div>';
+      if (rb.meta) html += '<div class="rb-team-meta"><span><i class="fas fa-users" style="color:var(--arcade-lime);margin-right:6px;"></i>' + rb.meta + '</span></div>';
       if (rb.bars && rb.bars.length) {
         html += '<div class="rb-gauge-list">';
         for (var i = 0; i < rb.bars.length; i++) {
@@ -2087,26 +1913,26 @@
 
     function renderTtkSimHtml() {
       return '<div class="websim-wrap"><div class="websim-board">' +
-        '<div class="websim-head"><div><h3>⚡ 신규 아이템(AN-94) 포지셔닝 — 거리·숙련도별 실효 효율 시뮬레이터</h3>' +
-        '<p>거리와 조작 숙련도 변수를 조절해 신규 아이템의 브릿지 효용 구간을 실시간 검증합니다.</p></div></div>' +
+        '<div class="websim-head"><div><h3>⚡ AN-94 브릿지 포지셔닝 — 거리·숙련도별 실효 TTK 비교 시뮬레이터</h3>' +
+        '<p>엑셀(.xlsm) 다운로드 없이 웹에서 거리와 사격 숙련도 변수를 조절해 AR · AN-94(2점사) · DMR 간 교전 효율 역전 구간을 검증합니다.</p></div></div>' +
         '<div class="websim-controls">' +
           '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>교전 거리 (m)</span><strong id="ttkDistVal">75m</strong></div>' +
           '<input type="range" id="ttkDistInput" min="15" max="180" step="5" value="75" oninput="updateTtkSim()"></div>' +
-          '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>유저 조작 숙련도 (%)</span><strong id="ttkSkillVal">45% (입문~중급)</strong></div>' +
+          '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>유저 반동 제어 숙련도 (%)</span><strong id="ttkSkillVal">45% (입문~중급)</strong></div>' +
           '<input type="range" id="ttkSkillInput" min="25" max="90" step="5" value="45" oninput="updateTtkSim()"></div>' +
         '</div>' +
         '<div class="websim-metrics">' +
-          '<div class="sim-kpi-card gold"><span>AN-94 (2점사 고증 기믹)</span><strong id="ttkAnVal">0.58s</strong><small>초탄·차탄 동점 명중 보정</small></div>' +
-          '<div class="sim-kpi-card"><span>기존 연사형 AR (Beryl 기준)</span><strong id="ttkArVal">0.84s</strong><small>중장거리 반동 탄퍼짐 발생</small></div>' +
-          '<div class="sim-kpi-card"><span>기존 정밀형 DMR (Mini14 기준)</span><strong id="ttkDmrVal">0.69s</strong><small>고숙련 단발 광클·리드샷 요구</small></div>' +
+          '<div class="sim-kpi-card orange"><span>AN-94 (2점사 하이퍼 버스트)</span><strong id="ttkAnVal">0.58s</strong><small>초탄·차탄 동점 명중 보정</small></div>' +
+          '<div class="sim-kpi-card"><span>7.62mm 연사 AR (Beryl 기준)</span><strong id="ttkArVal">0.84s</strong><small>중장거리 반동 탄퍼짐 발생</small></div>' +
+          '<div class="sim-kpi-card"><span>5.56mm DMR (Mini14 기준)</span><strong id="ttkDmrVal">0.69s</strong><small>단발 광클·리드샷 요구</small></div>' +
         '</div>' +
         '<div class="sim-bars-panel">' +
-          '<div class="sim-bar-row"><div class="sim-bar-top"><span>신규 아이템 실효 우위도</span><strong id="ttkVerdict" style="color:var(--accent-gold);">중거리 브릿지 최적 구간</strong></div>' +
-          '<div class="sim-bar-track"><div class="sim-bar-fill" id="ttkBarAn" style="width:78%; background:var(--accent-gold);"></div></div></div>' +
+          '<div class="sim-bar-row"><div class="sim-bar-top"><span>AN-94 실효 교전 우위도 (낮은 TTK일수록 우세)</span><strong id="ttkVerdict" style="color:var(--arcade-lime);">중거리 브릿지 최적 구간</strong></div>' +
+          '<div class="sim-bar-track"><div class="sim-bar-fill" id="ttkBarAn" style="width:78%; background:var(--arcade-lime);"></div></div></div>' +
           '<div class="sim-bar-row"><div class="sim-bar-top"><span>연사 AR 교전 효율</span><span id="ttkArPct">54%</span></div>' +
-          '<div class="sim-bar-track"><div class="sim-bar-fill" id="ttkBarAr" style="width:54%; background:var(--accent-red);"></div></div></div>' +
+          '<div class="sim-bar-track"><div class="sim-bar-fill" id="ttkBarAr" style="width:54%; background:var(--arcade-orange);"></div></div></div>' +
           '<div class="sim-bar-row"><div class="sim-bar-top"><span>DMR 교전 효율</span><span id="ttkDmrPct">66%</span></div>' +
-          '<div class="sim-bar-track"><div class="sim-bar-fill" id="ttkBarDmr" style="width:66%; background:var(--accent-sky);"></div></div></div>' +
+          '<div class="sim-bar-track"><div class="sim-bar-fill" id="ttkBarDmr" style="width:66%; background:var(--arcade-cyan);"></div></div></div>' +
         '</div>' +
       '</div></div>';
     }
@@ -2144,33 +1970,33 @@
       document.getElementById('ttkDmrPct').textContent = dmrScore + '%';
 
       document.getElementById('ttkVerdict').textContent =
-        dist < 40 ? '근거리: 연사 AR 우세 (남용 방지 페널티 작동)' :
-        (dist <= 115 && skill <= 0.7 ? '중거리 입문~중급: AN-94 브릿지 아이템 최적 효율 구간' : '장거리/고숙련: DMR 정밀 사격 우세 (생태계 유지)');
+        dist < 40 ? '근거리: 연사 AR 우세 (AN-94 낮은 기본 DPS 페널티 작동)' :
+        (dist <= 115 && skill <= 0.7 ? '중거리 입문~중급: AN-94 브릿지 총기 최고 효율 구간!' : '장거리/고숙련: DMR 정밀 사격 우세 (밸런스 생태계 유지)');
     };
 
     function renderCombatSimHtml() {
       return '<div class="websim-wrap"><div class="websim-board">' +
-        '<div class="websim-head"><div><h3>⚡ 아이템·스탯 테이블 기댓값 &amp; 1,000회 자동 검증 시뮬레이터</h3>' +
-        '<p>테이블 파라미터 변경 시 이론 기댓값과 1,000회 난수 검증 분포를 즉시 산출합니다.</p></div>' +
+        '<div class="websim-head"><div><h3>⚡ 테이블 밸런스 기댓값 &amp; 1,000회 반복 검증 시뮬레이터</h3>' +
+        '<p>테이블 스탯 변경 시 이론 기댓값과 1,000회 난수 전투 승률·평균 처치 턴 수를 즉시 산출해 사전 정합성을 검증합니다.</p></div>' +
         '<button type="button" class="sim-run-btn" onclick="updateCombatSim()"><i class="fas fa-play"></i> 1,000회 재검증</button></div>' +
         '<div class="websim-controls">' +
-          '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>공격 수치 (ATK)</span><strong id="cbAtkVal">145</strong></div>' +
+          '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>캐릭터 공격력 (ATK)</span><strong id="cbAtkVal">145</strong></div>' +
           '<input type="range" id="cbAtkInput" min="80" max="240" step="5" value="145" oninput="updateCombatSim()"></div>' +
-          '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>크리티컬 확률 (CRIT %)</span><strong id="cbCritVal">35%</strong></div>' +
+          '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>치명타 확률 (CRIT %)</span><strong id="cbCritVal">35%</strong></div>' +
           '<input type="range" id="cbCritInput" min="5" max="85" step="5" value="35" oninput="updateCombatSim()"></div>' +
-          '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>상대 방어 수치 (DEF)</span><strong id="cbDefVal">55</strong></div>' +
+          '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>몬스터 방어력 (DEF)</span><strong id="cbDefVal">55</strong></div>' +
           '<input type="range" id="cbDefInput" min="20" max="140" step="5" value="55" oninput="updateCombatSim()"></div>' +
-          '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>상대 차단율 (EVA %)</span><strong id="cbEvaVal">15%</strong></div>' +
+          '<div class="sim-ctrl-box"><div class="sim-ctrl-label"><span>몬스터 회피율 (EVA %)</span><strong id="cbEvaVal">15%</strong></div>' +
           '<input type="range" id="cbEvaInput" min="0" max="45" step="5" value="15" oninput="updateCombatSim()"></div>' +
         '</div>' +
         '<div class="websim-metrics">' +
-          '<div class="sim-kpi-card gold"><span>회당 유효 기댓값</span><strong id="cbEdmgVal">116.8</strong><small>정규 기댓값 산출</small></div>' +
-          '<div class="sim-kpi-card"><span>목표(900) 달성 평균 횟수</span><strong id="cbTurnVal">7.7 회</strong><small>권장 기준: 7.0 ~ 8.5회</small></div>' +
-          '<div class="sim-kpi-card gold"><span>1,000회 시뮬 성공률</span><strong id="cbWinVal">64.2%</strong><small id="cbStateNote">적정 밸런스 구간</small></div>' +
+          '<div class="sim-kpi-card orange"><span>턴당 유효 기대 피해량 (E-DMG)</span><strong id="cbEdmgVal">116.8</strong><small>회피·치명타(1.75x) 정규 기댓값</small></div>' +
+          '<div class="sim-kpi-card"><span>보스(HP 900) 평균 처치 턴</span><strong id="cbTurnVal">7.7 턴</strong><small>권장 테이블 기준: 7.0 ~ 8.5턴</small></div>' +
+          '<div class="sim-kpi-card orange"><span>1,000회 모의전투 승률 (8턴 제한)</span><strong id="cbWinVal">64.2%</strong><small id="cbStateNote">적정 긴장감 밸런스 구간</small></div>' +
         '</div>' +
         '<div class="sim-bars-panel">' +
-          '<div class="sim-bar-row"><div class="sim-bar-top"><span>1,000회 자동 검증 성공률 분포</span><strong id="cbWinBarTxt" style="color:var(--accent-gold);">64.2%</strong></div>' +
-          '<div class="sim-bar-track"><div class="sim-bar-fill" id="cbWinBar" style="width:64%; background:var(--accent-gold);"></div></div></div>' +
+          '<div class="sim-bar-row"><div class="sim-bar-top"><span>1,000회 시뮬레이션 승률 분포</span><strong id="cbWinBarTxt" style="color:var(--arcade-lime);">64.2%</strong></div>' +
+          '<div class="sim-bar-track"><div class="sim-bar-fill" id="cbWinBar" style="width:64%; background:var(--arcade-lime);"></div></div></div>' +
         '</div>' +
       '</div></div>';
     }
@@ -2204,19 +2030,19 @@
       var winRate = (wins / 10).toFixed(1);
 
       document.getElementById('cbEdmgVal').textContent = expectedDmg.toFixed(1);
-      document.getElementById('cbTurnVal').textContent = avgTurns.toFixed(1) + ' 회';
+      document.getElementById('cbTurnVal').textContent = avgTurns.toFixed(1) + ' 턴';
       document.getElementById('cbWinVal').textContent = winRate + '%';
       document.getElementById('cbWinBarTxt').textContent = winRate + '%';
       document.getElementById('cbWinBar').style.width = Math.min(100, Math.round(wins / 10)) + '%';
       document.getElementById('cbStateNote').textContent =
-        winRate > 82 ? '수치 과다 경고 (조정 권장)' : (winRate < 35 ? '박탈감 위험 구간 (보정 필요)' : '적정 테이블 밸런스 유지 중');
+        winRate > 82 ? '난이도 과도 하락 (스탯 하향 또는 DEF 상향 권장)' : (winRate < 35 ? '성장 절벽 위험 구간 (보상 또는 ATK 보정 필요)' : '적정 도전 난이도 밸런스 유지 중');
     };
 
     window.finishIntro = function(instant) {
       if (introFinished) return;
       introFinished = true;
       if (introStepTimer) clearTimeout(introStepTimer);
-      try { sessionStorage.setItem('ljy_fsf2_intro_seen', '1'); } catch (e) {}
+      try { sessionStorage.setItem('ljy_fsf2_arcade_intro', '1'); } catch (e) {}
       var splash = document.getElementById('introSplash');
       var splashText = document.getElementById('introTypingName');
       if (splashText) splashText.textContent = "LEE JAE YOUNG";
@@ -2228,7 +2054,7 @@
     };
 
     window.replayIntro = function() {
-      try { sessionStorage.removeItem('ljy_fsf2_intro_seen'); } catch (e) {}
+      try { sessionStorage.removeItem('ljy_fsf2_arcade_intro'); } catch (e) {}
       introFinished = false;
       var splash = document.getElementById('introSplash');
       if (splash) { splash.style.transition = 'none'; splash.classList.remove('is-hidden'); }
@@ -2239,9 +2065,9 @@
 
     function runIntroSequence(forcePlay) {
       var hash = window.location.hash || '';
-      var isDeepLink = (hash === '#portfolio' || hash === '#fsf2' || /^#project-\d+/.test(hash));
+      var isDeepLink = (hash === '#portfolio' || /^#project-\d+/.test(hash));
       var alreadySeen = false;
-      try { alreadySeen = sessionStorage.getItem('ljy_fsf2_intro_seen') === '1'; } catch (e) {}
+      try { alreadySeen = sessionStorage.getItem('ljy_fsf2_arcade_intro') === '1'; } catch (e) {}
       if (!forcePlay && (isDeepLink || alreadySeen)) { finishIntro(true); return; }
 
       var splashText = document.getElementById('introTypingName');
@@ -2329,13 +2155,7 @@
       document.getElementById('modalCockpitBody').classList.remove('sidebar-collapsed');
       document.getElementById('toggleSidebarBtn').textContent = '◀ 좌측 요약 접기';
 
-      renderRoleBoard({
-        badge: "📑 포트폴리오 통합 원본", total: "전체 프로젝트 수록",
-        bars: [
-          ["개인 프로젝트 10종 (BM·컨셉·사운드 1인 개발·테이블)", 100, "100% (단독)"],
-          ["10인 협업 '코코두기' (초기 컨셉·레벨·PM·VBA 입력기)", 100, "핵심 파트 전담"]
-        ]
-      });
+      renderRoleBoard(null);
 
       document.getElementById('modalPosTag').textContent = p.tag;
       document.getElementById('modalTitle').textContent = p.title;
@@ -2360,7 +2180,7 @@
       document.getElementById('modalViewerBox').innerHTML =
         '<div class="asset-view-pane active" id="' + paneId + '">' +
           '<div class="stage-control-bar">' +
-            '<div class="stage-doc-info"><i class="fas fa-file-pdf" style="color:var(--accent-gold);"></i><span>' + as.title + '</span></div>' +
+            '<div class="stage-doc-info"><i class="fas fa-file-pdf" style="color:var(--arcade-orange);"></i><span>' + as.title + '</span></div>' +
             '<div class="stage-right-actions">' +
               '<div class="fit-mode-switch">' +
                 '<button type="button" class="fit-mode-btn active" onclick="setPdfViewMode(\'' + paneId + '\', \'' + escapedRawUrl + '\', false, \'full\', this)">한 페이지 전체</button>' +
@@ -2468,15 +2288,13 @@
         tabsHtml += '<button type="button" class="asset-tab-btn ' + isAct + '" onclick="activateModalAsset(' + k + ')">' +
                       '<span class="tab-num-box">0' + (k + 1) + '</span><span class="tab-main-title">' + as.title + '</span></button>';
 
-        if (as.type === 'websim-fsf2') {
-          panesHtml += '<div class="asset-view-pane ' + isAct + '" id="' + paneId + '">' + renderFsf2SpecHtml() + '</div>';
-        } else if (as.type === 'pdf') {
+        if (as.type === 'pdf') {
           var escapedRawUrl = as.url.replace(/'/g, "\\'");
           var frameCls = 'pdf-embed-frame' + (as.portrait ? ' portrait-default' : '');
           var isPortStr = as.portrait ? 'true' : 'false';
           panesHtml += '<div class="asset-view-pane ' + isAct + '" id="' + paneId + '">' +
                          '<div class="stage-control-bar">' +
-                           '<div class="stage-doc-info"><i class="fas fa-file-pdf" style="color:var(--accent-gold);"></i><span>' + as.title + '</span></div>' +
+                           '<div class="stage-doc-info"><i class="fas fa-file-pdf" style="color:var(--arcade-orange);"></i><span>' + as.title + '</span></div>' +
                            '<div class="stage-right-actions">' +
                              '<div class="fit-mode-switch">' +
                                '<button type="button" class="fit-mode-btn active" onclick="setPdfViewMode(\'' + paneId + '\', \'' + escapedRawUrl + '\', ' + isPortStr + ', \'default\', this)">기본 보기</button>' +
@@ -2493,26 +2311,26 @@
                        '</div>';
         } else if (as.type === 'video') {
           panesHtml += '<div class="asset-view-pane ' + isAct + '" id="' + paneId + '">' +
-                         '<div class="stage-control-bar"><div class="stage-doc-info"><i class="fas fa-circle-play" style="color:var(--accent-gold);"></i><span>' + as.title + '</span></div></div>' +
+                         '<div class="stage-control-bar"><div class="stage-doc-info"><i class="fas fa-circle-play" style="color:var(--arcade-lime);"></i><span>' + as.title + '</span></div></div>' +
                          '<div class="video-stage-inner"><div class="video-embed-box"><iframe src="' + as.url + '" allowfullscreen></iframe></div></div>' +
                        '</div>';
         } else if (as.type === 'excel-combined') {
           var safeDl = encodeURI(as.downloadUrl);
           panesHtml += '<div class="asset-view-pane ' + isAct + '" id="' + paneId + '">' +
-                         '<div class="stage-control-bar"><div class="stage-doc-info"><i class="fas fa-file-excel" style="color:var(--accent-gold);"></i><span>' + as.title + ' (시연 영상 &amp; 엑셀 원본)</span></div></div>' +
+                         '<div class="stage-control-bar"><div class="stage-doc-info"><i class="fas fa-file-excel" style="color:var(--arcade-lime);"></i><span>' + as.title + ' (시연 영상 &amp; 엑셀 원본)</span></div></div>' +
                          '<div class="video-stage-inner">' +
                            '<div class="video-embed-box with-dl"><iframe src="' + as.videoUrl + '" allowfullscreen></iframe></div>' +
                            '<div class="file-action-card">' +
-                             '<div class="file-action-text"><h4><i class="fas fa-file-excel" style="color:var(--accent-green-bright);"></i> Excel / VBA 테이블 관리·시뮬레이터 원본 (.xlsm)</h4><p>아이템·데이터 테이블 오입력 방지 및 자동 검증에 사용된 실제 매크로 원본 파일입니다.</p></div>' +
+                             '<div class="file-action-text"><h4><i class="fas fa-file-excel" style="color:var(--arcade-lime);"></i> Excel / VBA 테이블 관리·시뮬레이터 원본 (.xlsm)</h4><p>데이터 테이블 오입력 방지 및 밸런스 자동 검증에 사용된 실제 매크로 원본 파일입니다.</p></div>' +
                              '<a href="' + safeDl + '" download class="btn-large-orig"><i class="fas fa-download"></i> 원본 파일 다운로드</a>' +
                            '</div>' +
                          '</div>' +
                        '</div>';
         } else if (as.type === 'link') {
           panesHtml += '<div class="asset-view-pane ' + isAct + '" id="' + paneId + '">' +
-                         '<div class="stage-control-bar"><div class="stage-doc-info"><i class="fas fa-database" style="color:var(--accent-gold);"></i><span>' + as.title + '</span></div></div>' +
+                         '<div class="stage-control-bar"><div class="stage-doc-info"><i class="fas fa-database" style="color:var(--arcade-cyan);"></i><span>' + as.title + '</span></div></div>' +
                          '<div class="video-stage-inner"><div class="file-action-card">' +
-                           '<div class="file-action-text"><h4><i class="fas fa-database" style="color:var(--accent-sky);"></i> 외부 상세 설정·테이블 데이터베이스 (Notion)</h4><p>세계관 설정, 세부 데이터 테이블 명세, 협업 히스토리가 아카이빙된 노션 페이지로 이동합니다.</p></div>' +
+                           '<div class="file-action-text"><h4><i class="fas fa-database" style="color:var(--arcade-cyan);"></i> 외부 상세 기획·테이블 데이터베이스 (Notion)</h4><p>세부 테이블 명세와 협업 히스토리가 아카이빙된 노션 페이지로 이동합니다.</p></div>' +
                            '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" class="btn-large-orig"><i class="fas fa-up-right-from-square"></i> 새 창에서 Notion 열기</a>' +
                          '</div></div>' +
                        '</div>';
@@ -2549,7 +2367,7 @@
       isMasterPortfolioOpen = false;
       document.getElementById('modalViewerBox').innerHTML = '';
       document.body.style.overflow = 'auto';
-      if (window.history && window.history.replaceState && (window.location.hash.indexOf('#project-') === 0 || window.location.hash === '#portfolio' || window.location.hash === '#fsf2')) {
+      if (window.history && window.history.replaceState && (window.location.hash.indexOf('#project-') === 0 || window.location.hash === '#portfolio')) {
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
       }
     };
@@ -2557,7 +2375,6 @@
     function checkDeepLinkOnLoad() {
       var hash = window.location.hash || '';
       if (hash === '#portfolio') { openMasterPortfolio(); return; }
-      if (hash === '#fsf2') { openFsf2Spec(0); return; }
       var match = hash.match(/^#project-(\d+)(?:-(\d+))?$/);
       if (match) {
         var pIdx = parseInt(match[1], 10);
